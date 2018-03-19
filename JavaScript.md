@@ -1,0 +1,611 @@
+## Basics
+- **Automatic semicolon insertion (ASI)** will take effect in the presence of a newline.
+
+### Variables, constants and scopes
+- Any variable that you declare is by default defined in global scope.
+- As a global variable is visible in all other scopes, a global variable can be modified by any scope.
+- No block-level scope; instead, **function-level scope**.
+```javascript
+var a = 1;
+(function() {
+  var a = 2;
+  console.log( a ); // 2
+})();
+console.log( a ); // 1
+```
+- `let` keyword to introduce traditional **block scope** (ES6).
+```javascript
+var myv = 1;
+let myl = "a";
+const myc = true;
+{
+    var myv = 2;
+    let myl = "b";
+    const myc = false;
+
+    console.log(myv + " " + myl + " " + myc);
+
+    myv = 3;
+    myl = "c";
+    // myc = true;  /* cannot redefine a constant */
+
+    console.log(myv + " " + myl + " " + myc);
+}
+console.log(myv + " " + myl + " " + myc);
+```
+prints:
+```
+2 b false
+3 c false
+3 a true
+```
+#### Special values `null` and `undefined`
+Absence of meaningful values is indicated by two special values — `null`, when the non-value is deliberate, and `undefined`, when the value is not assigned to the variable yet.
+```
+> var xl;  // undefined
+> xl;      // undefined
+> xl;      // undefined
+> null==undefined;  // true
+```
+
+### The Strict Mode (ES5)
+- Variables must be explicitly declared
+- The with statement is not allowed.
+- Octal literals are not allowed (eg. `010 === 8 true`)
+```
+'use strict';
+```
+
+### Numbers
+```
+var decimal = 6;
+var hex = 0xf00d;
+var binary = 0b1010;
+var octal = 0o744;
+```
+#### Special constants and methods
+- `Number.MIN_VALUE` and `Number.MAX_VALUE`
+- `Number.parseInt' and `Number.parseFloat'
+- `Number.NaN` and `Number.isNaN`
+```
+> isNaN(NaN);  // true
+> NaN==NaN;    // false
+> isNaN("elephant"); // true
+> NaN+5; // NaN
+```
+#### Special math constants and functions
+- `Math.E`, `Math.PI`, `Math.LOG10E`, `Math.LOG2E`
+- `Math.abs`, `Math.pow`, `Math.sqrt`, `Math.min`, `Math.max`, `Math.trunc`, `Math.round`, `Math.ceil`, `Math.floor`
+- `Math.random` <0;1)
+```
+> Math.random(); // 0.24329434322856125
+> Math.floor(Math.random() * Math.floor(5));  // 0,1,2,3,4
+```
+
+### Strings
+- Sequence of Unicode characters (each 16 bit)
+- Quotes `'` and double quotes `"` are equivalent.
+- Apostrophes (Grave accent) allows multiline-strings and variables resolution.
+```javascript
+console.log(`Value: ${obj.value}`);
+```
+
+### Booleans
+The following rules govern what becomes false and what turns out to be true:
+- `false`, `0` (and `"0"`), the empty string (`""`), `NaN`, `null`, and `undefined `are represented as `false`
+- everything else is `true`
+```
+> var oFalse = new Boolean(false);
+> var pFalse = false;
+> oFalse;   // [Boolean: false]
+> pFalse;   // false
+
+> oFalse == pFalse;   // true
+> oFalse === pFalse;  // false
+
+> if (pFalse) "It's true!"  // undefined
+> if (oFalse) "It's true (but don't believe it)!"  // It's true (but don't believe it)!
+> if (oFalse.valueOf()) "It false!" // undefined
+
+> typeof oFalse;             // object
+> oFalse instanceof Boolean; // true
+> typeof pFalse;             // boolean
+> pFalse instanceof Boolean; // false
+```
+
+### Dates
+JavaScript store dates as the number of milliseconds since January 1, 1970, 00:00:00.
+```
+> new Date(); /* today */     // 2018-03-11T14:05:50.094Z
+> new Date(2000, 1, 25);      // 2000-02-24T23:00:00.000Z
+> new Date(2000, 1, 25, 10, 20, 30, 444); // 2000-02-25T09:20:30.444Z
+
+> Date.now();  // 1520777339877
+> Date.now();  // 1520777340140
+```
+#### Special date methods
+- `get/setFullYear`, `get/setMonth`, `get/setDate`, `get/setHours`, `get/setMinutes`, `get/setSeconds` (and sets)
+- `get/setTime`
+
+### Functions, Closures, and Modules
+There are many ways how to create a function:
+- named function declaration: `function first(...) {...};`
+- anonymous function expression: `var second = function(...) {...};`
+- named function expression: `var third = function someName(...) {...};`
+- function constructor: `var fifth = new Function(...);`
+- arrow function: `var sixth = (...) => {...};`
+
+- Immediately invoked function expression (IIFE)
+```javascript
+// prints `hello!` immediately.
+(function() {
+  console.log("hello!");
+})();
+```
+- The `this` parameter refers to an object that's implicitly associated with the function invocation, termed as a *function context*.
+
+#### Anonymous functions
+```javascript
+var santa = {
+  say: function() {
+    console.log("ho ho ho");
+  }
+}
+santa.say();
+```
+```javascript
+function eventHandler(event){
+  event();
+}
+eventHandler(function(){
+  console.log("Event fired");
+});
+```
+#### Default parameters (ES6)
+```javascript
+function sum(a=0, b=0){
+  return (a + b);
+}
+console.log(sum(9,9)); // 18
+console.log(sum(9));   // 9
+```
+#### Arrow functions (ES6)
+```javascript
+console.log(( x => x * 3 )( 3 )); // 9
+
+var f1 = () => console.log("Hello!"); 
+f1(); // Hello!
+
+var multiply = (a,b) => a * b;
+console.log(multiply(2,2)); // 4
+
+var multiply = (x,y) => {
+  if(x != 0 && y != 0) {
+    return x * y;
+  }
+}
+console.log(multiply(2,2));  // 4
+```
+#### Spread and rest (ES6)
+The spread operator expands an expression in places where you would otherwise require multiple arguments, elements, or variables.
+```javascript
+function sum3(a, b, c) { return a + b + c; }
+const x = [1, 2, 3];
+const y = sum3(...x);  // 6
+
+const numbers = [2, 2, 9, 6, 0, 1, 2, 4, 5, 6];
+const maxArray = arr => Math.max(...arr);
+const maxA = maxArray(numbers); // 9
+```
+#### Generators (function*)
+```javascript
+function* dummyGenerator() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+var gen = dummyGenerator();
+gen.next().value; // 1
+gen.next().value; // 2
+gen.next().value; // 3
+gen.next().value; // undefined
+```
+#### Closures
+The key concept is that when you define a function, it can refer to not only its own local variables, but also to everything outside of the context of the function:
+```javascript
+function newCounter() {
+  let count = 0;
+  return function() {
+    return ++count;
+  };
+} 
+const nc = newCounter();
+console.log(nc()); // 1
+console.log(nc()); // 2
+console.log(nc()); // 3
+```
+##### Variable capturing quirks
+```javascript
+for (var i = 0; i < 10; i++) {
+  setTimeout(function() { console.log(i); }, 100 * i);
+}
+// 10 10 10 10 10 10 10 10 10 10
+```
+```javascript
+for (let i = 0; i < 10 ; i++) {
+  setTimeout(function() { console.log(i); }, 100 * i);
+}
+// 0 1 2 3 4 5 6 7 8 9
+```
+#### Currying
+```javascript
+sum3 = x => y => z => x + y + z;
+sum3(1)(2)(3); // 6
+```
+#### Promises
+```javascript
+const promisify = fn => (...args) => new Promise((resolve, reject) =>
+  fn(...args, (err, data) => (err ? reject(err) : resolve(data)))
+);
+
+promisify(/* do something expensive */)
+  .then(data => /* success */)
+  .catch(err => /* error */)
+;
+```
+#### async/await functions
+- The `async` function declaration defines an **asynchronous function**, which returns an `AsyncFunction` object.
+- The `await` operator is used to **wait for a Promise**. It can only be used inside an `async` function.
+```javascript
+function resolveAfter2Seconds(x) { 
+  return new Promise(resolve => {
+    setTimeout(() => { resolve(x); }, 2000);
+  });
+}
+
+async function f1() {
+  var x = await resolveAfter2Seconds(10);
+  console.log(x); // 10
+}
+f1();
+```
+#### Modules
+Modules are used to mimic classes and focus on public and private access to variables and functions.
+```javascript
+var moduleName = function() {
+  // private state
+  // private functions
+  return {
+    // public state
+    // public variables
+  }
+}
+```
+### `this`
+```javascript
+function say(thing) {
+  console.log(this + ' says ' + thing);
+}
+
+say.call("John", "hello");   // John says hello
+
+say("hello"); // [object global] says hello - Node.js      == say.call(global, "hello");
+              // [object Window] says hello - HTML browser == say.call(window, "hello");
+
+var person = {
+  say: function(thing) {
+    console.log(this + ' says ' + thing);
+  }
+  say2: (thing) => {
+    console.log(this + ' says ' + thing);
+  }
+};
+person.say("hello");  // [object Object] says hello                == person.say.call(person, "hello");
+person.say2("hello"); // [object global] says hello - Node.js      == person.say.call(global, "hello");
+                      // [object Window] says hello - HTML browser == person.say.call(window, "hello");
+
+class Person {
+  say(thing) {
+    console.log(this + ' says ' + thing);
+  }
+}
+var person = new Person();
+person.say("hello");  // [object Object] says hello  == person.say.call(person, "hello");
+```
+
+### Arrays
+```javascript
+var arr = new Array(1,2,3);
+var arr = Array(1,2,3);
+var arr = [1,2,3];
+```
+```javascript
+var myArray = new Array("1", "2", "3");
+var last = myArray.pop();
+// myArray = ["1", "2"], last = "3"
+```
+```javascript
+var myArray = new Array("1", "2");
+myArray.push("3");
+// myArray = ["1", "2", "3"]
+```
+```javascript
+var colors = ['Red', 'Blue', 'Yellow'];
+console.log(colors.length); // 3
+colors.length = 2;
+console.log(colors); // ["Red","Blue"] - Yellow has been removed
+colors.length = 0;
+console.log(colors); // [] the colors array is empty
+colors.length = 3;
+console.log(colors); // [undefined, undefined, undefined]
+```
+```javascript
+colors.forEach(function(color) {
+  console.log(color);
+});
+```
+```javascript
+var myArray = new Array("33", "44", "55");
+myArray = myArray.concat("3", "2", "1");
+console.log(myArray);
+// ["33", "44", "55", "3", "2", "1"]
+```
+```javascript
+var myArray = new Array('Red','Blue','Yellow');
+var list = myArray.join(", ");
+console.log(list);
+// "Red, Blue, Yellow"
+```
+```javascript
+var myArray = new Array ("1", "2", "3");
+myArray.reverse();
+// transposes the array so that myArray = [ "3", "2", "1" ]
+```
+```javascript
+var myArray = new Array("A", "C", "B");
+myArray.sort();
+// sorts the array so that myArray = [ "A","B","c" ]
+```
+```javascript
+var a = ['a', 'b', 'a', 'b', 'a','c','a'];
+console.log(a.indexOf('b')); // 1
+// Now try again, starting from after the last match
+console.log(a.indexOf('b', 2)); // 3
+console.log(a.indexOf('1')); // -1, 'q' is not found
+```
+#### Streaming
+```javascript
+[1, 2, 3].map(x => x * 10).reduce((sum,x) => sum + x) // 60
+
+// reduceRight is starting at the end and looping until the beginning of the array
+["a","b","c"].reduce((sum,x) => sum + x)       // abc
+["a","b","c"].reduceRight((sum,x) => sum + x)  // cba
+
+[1,2,3,4,5].filter(x => x > 2)  // 3,4,5
+[1,2,3,4,5].find(x => x > 2)    // 3
+
+[1,2,3,4,5].some(x => x > 2)   // true
+[1,2,3,4,5].every(x => x > 2)  // false
+```
+### Maps and Sets (ES6)
+```javascript
+var founders = new Map();
+founders.set("facebook", "mark");
+founders.set("google", "larry");
+founders.size; // 2
+founders.get("twitter"); // undefined
+founders.has("yahoo"); // false
+
+for (var [key, value] of founders) {
+  console.log(key + " founded by " + value);
+}
+// "facebook founded by mark"
+// "google founded by larry"
+```
+```javascript
+var mySet = new Set();
+mySet.add(1);
+mySet.add("Howdy");
+mySet.add("foo");
+mySet.has(1); // true
+mySet.delete("foo");
+mySet.size; // 2
+
+for (let item of mySet) console.log(item);
+// 1
+// "Howdy"
+```
+#### Array destructuring (ES6)
+```javascript
+let input = [1, 2];
+let [first, second] = input;
+console.log(first); // outputs 1
+console.log(second); // outputs 2
+// swap variables
+[first, second] = [second, first];
+```
+
+### Control Blocks
+#### For loops (ES6)
+```javascript
+var list = ['Apple','Orange','Banana'];
+for (let i in list){
+  console.log(i); // 0 1 2
+}
+for (let i of list){
+  console.log(i); // Apple Orange Banana
+}
+```
+
+### Regular Expressions
+```javascript
+var pattern = /test/flag;
+var pattern = new RegExp("test", flag); /* alternatively */
+```
+#### Flags
+- `i`: case-insensitive.
+- `g`: matches all the instances of the pattern as opposed to the default of local, which matches the first occurrence only.
+- `m`: allows matches across multiple lines.
+#### Methods
+##### `test`
+```
+> /orange/ig.test("Orange Juice") // true
+```
+##### `exec`
+```
+/Toy/g.exec('A Toyota! Race fast, safe car! A Toyota!');
+```
+##### `match`
+```
+'A Toyota! Race fast, safe car! A Toyota!'.match(/Toy/g);
+```
+
+### Exceptions
+```javascript
+try {
+  var a = doesnotexist; // throws a runtime exception
+} catch(e) {
+  console.log(e.message); // doesnotexist is not defined
+} finally {
+  // will be always executed
+}
+```
+#### Throwing an exception
+```javascript
+function willThrowException(){
+  throw new Error("Invalid State");
+}
+```
+
+### JSON (JavaScript Object Notation)
+```javascript
+let json = JSON.stringify({ name:"Tomas", surname:"Tulka"}) 
+json // {"name":"Tomas","surname":"Tulka"}
+let obj = JSON.parse(json)
+```
+
+## Object-Oriented JavaScript
+```javascript
+// a direct object
+var author = {
+  firstname : "Douglas",
+  lastname : "Crockford",
+  book : {
+    title:"JavaScript- The Good Parts",
+    pages:"172"
+  }
+};
+Object.keys(author);  // [ 'firstname', 'lastname', 'book' ]
+```
+### Prototypes
+There is one default property for almost all objects, called a **prototype**.
+```javascript
+function Person() {}
+Person.prototype.cry = function() { console.log("Crying"); }
+var bob = new Person()
+bob.cry()  // Crying
+```
+### Constructors
+```javascript
+var Person = function(name) {
+  this.name = name;
+};
+var albert = new Person('Albert Einstein');
+console.log(albert.name); // Albert Einstein
+```
+### Inheritance
+```javascript
+function Child() {}
+Child.prototype = new Person();
+var aChild = new Child();
+console.log(aChild instanceof Child); //true
+console.log(aChild instanceof Person); //true
+console.log(aChild instanceof Object); //true
+```
+### Getters and setters (ES5)
+```javascript
+var person = {
+  firstname: "Albert",
+  lastname: "Einstein",
+  get fullname() {
+    return this.firstname +" "+this.lastname;
+  },
+  set fullname(_name){
+    var words = _name.toString().split(' ');
+    this.firstname = words[0];
+    this.lastname = words[1];
+  }
+};
+person.fullname = "Issac Newton";
+console.log(person.firstname); // "Issac"
+console.log(person.lastname);  // "Newton"
+console.log(person.fullname);  // "Issac Newton"
+```
+### Classes (ES6)
+- Class declarations are not hoisted (you first need to declare your class and then access it) - in opposite of functions.
+```javascript
+class Rectangle {
+  // Attributes have an implicit getter/setter.
+  constructor(height, width) { 
+    this.height = height;
+    this.width = width;
+  }
+  // Getter
+  get area() {
+    return this.calcArea();
+  }
+  // Method
+  calcArea() {
+    return this.height * this.width;
+  }
+  // Static method
+  static calcDiagonal(h, w) {
+    return Math.sqrt(Math.pow(h,2) + Math.pow(w,2))
+  }
+}
+
+const square = new Rectangle(10, 10);
+console.log(square.area); // 100
+console.log(Rectangle.calcDiagonal(2,3)); // 3.605551275463989
+```
+#### Subclasses
+```javascript
+class Human {
+  speak() { console.log('Ecce homo!'); }
+}
+class Physicist extends Human {
+  speak() { 
+    super.speak();
+    console.log('E=m*c^2'); }
+}
+var albert = new Physicist();
+albert.speak();  // Ecce homo!\nE=m*c^2
+```
+### Object destructuring (ES6)
+```javascript
+let obj = {
+  a: "foo",
+  b: 12,
+  c: "bar"
+};
+let { a, b } = obj;
+// Property renaming
+let { a: newName1, b: newName2 } = obj;
+```
+
+## Libraries & Frameworks
+- **Jasmine**: Behavior-driven testing (https://jasmine.github.io)
+- **Node.js**: Server-side JavaScript runtime engine (https://nodejs.org)
+- **Express**: Minimalist web framework for Node.js (https://expressjs.com)
+- **Underscore.js**: Library for functional features and utilities (http://underscorejs.org)
+- **jQuery**: Library for DOM traversal and manipulation (https://jquery.com)
+- **Backbone.js**: MVC-framework for JavaScript applications (http://backbonejs.org)
+- **AngularJS**: Framework for builing interactive single-page web applications (https://angularjs.org)
+- **React**: Library for building user reactive interfaces (https://reactjs.org)
+- **Redux**: State container for JavaScript apps (https://redux.js.org)
+- **CommonJS**: Modularity framework (http://requirejs.org/docs/commonjs.html)
+
+## References
+- Ved Antani: Mastering JavaScript
+- Federico Kereki: Mastering JavaScript Functional Programming
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference
