@@ -28,6 +28,98 @@ Global object `process` holds information about the environment:
 - `process.argv[N]` - program arguments.
 - `process.env.ENV_VAR` - environment variables.
 
+## Core Modules
+Core modules are a part of Node.js and doesn't have to be declared as a dependency.
+
+`assert`, `buffer`, `c/c++_addons`, `child_process`, `cluster`, `console`, `crypto`, `deprecated_apis`, `dns`, `domain`, `Events`, `fs`, `http`, `https`, `module`, `net`, `os`, `path`, `punycode`, `querystring`, `readline`, `repl`, `stream`, `string_decoder`
+
+## Node Package Manager (npm)
+- Online repositories for Node.js packages/modules.
+- Command line utility to install Node.js packages.
+
+### Behind a Proxy Server
+```
+npm config set proxy http://<username>:<password>@<proxy-server-url>:<port>
+npm config set https-proxy http://<username>:<password>@<proxy-server-url>:<port>
+```
+
+### Setting Up a Package Configuration
+Node.js package configurations are contained in a file called `package.json` that you can find at the root of each project.
+```
+npm init
+npm init --yes # with default values
+```
+https://docs.npmjs.com/files/package.json
+
+#### Versioning a package
+npm supports semantic versioning, this means there are **patch**, **minor** and **major** releases.
+```
+npm version patch # 1.0.0 => 1.0.1
+npm version minor # 1.0.1 => 1.1.0
+npm version major # 1.1.0 => 2.0.0
+npm version 3.1.4 # 2.0.0 => 3.1.4
+```
+
+### Installing Packages
+```
+npm install <package-name>[,<package-name>,...]
+# or 
+npm i ...
+```
+```
+# packages available locally
+npm install <local path>
+# packages available as a git repository
+npm install <git remote url>
+# packages from a specific repository
+npm install --registry=http://myreg.mycompany.com <package name>
+```
+If you already have a `package.json` file in your current working directory and dependencies are defined in it, then `npm install` will automatically resolve and install all dependencies listed in the file.
+
+#### Install a specific version of a package
+```
+npm install <package-name>@<version>
+```
+```
+npm install <package-name>@<version range>
+# eg.: npm install lodash@">=4.10.1 <4.11.1"
+```
+```
+npm install <name>@latest
+```
+#### Add the installed package to your package.json as a dependency
+```
+npm install --save <name> # Install dependencies
+# or
+npm install -S <name> # shortcut version --save
+# or
+npm i -S <name>
+```
+```
+npm install --save-dev <name> # Install dependencies for development purposes
+# or
+npm install -D <name> # shortcut version --save-dev
+# or
+npm i -D <name>
+``` 
+#### Install binaries intended to be used via the command line
+```
+npm install --global <name>
+# or
+npm install -g <name>
+# or
+npm i -g <name>
+```
+#### List of all the installed packages
+```
+npm list
+npm list <package-name>
+```
+### Uninstall a package
+```
+npm uninstall <package-name>
+```
+
 ## References
 - David Herron: Node.JS Web Development
 - Sandro Pasquali: Mastering Node.js
