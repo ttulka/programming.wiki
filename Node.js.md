@@ -33,6 +33,43 @@ Core modules are a part of Node.js and doesn't have to be declared as a dependen
 
 `assert`, `buffer`, `c/c++_addons`, `child_process`, `cluster`, `console`, `crypto`, `deprecated_apis`, `dns`, `domain`, `Events`, `fs`, `http`, `https`, `module`, `net`, `os`, `path`, `punycode`, `querystring`, `readline`, `repl`, `stream`, `string_decoder`
 
+### Filesystem I/O
+```javascript
+const fs = require('fs');
+```
+
+All the methods have an *async* and *sync* variant. 
+
+```javascript
+fs.readFile('/tmp/hello.txt', { encoding: 'utf8' }, (err, content) => {
+  if(err) return console.error(err);
+  console.log(content);
+});
+fs.readFile('binary.dat', (err, binaryContent) => {
+  if(err) return console.error(err);
+  console.log(binaryContent.toString('hex'));
+});
+```
+
+#### Relative Paths
+`__dirname` and `__filename`
+
+#### Listing Directory Contents
+```javascript
+fs.readdir('/usr/local/bin', (err, files) => {
+  if(err) return console.error(err);
+  console.log(files.join(' '));
+}
+```
+
+### Piping Streams
+```javascript
+var readable = fs.createReadStream(__dirname + '/node.txt', { encoding: 'utf8', highWaterMark: 16 * 1024 });
+var writable = fs.createWriteStream(__dirname + '/nodePipe.txt');
+// use pipe to copy readable to writable
+readable.pipe(writable);
+```
+
 ## Node Package Manager (npm)
 - Online repositories for Node.js packages/modules.
 - Command line utility to install Node.js packages.
