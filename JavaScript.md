@@ -604,6 +604,8 @@ let { a: newName1, b: newName2 } = obj;
 - **React**: Library for building user reactive interfaces (https://reactjs.org)
 - **Redux**: State container for JavaScript apps (https://redux.js.org)
 - **CommonJS**: Modularity framework (http://requirejs.org/docs/commonjs.html)
+- **Vue.js**: Framework for building user interfaces (https://vuejs.org)
+- **Polymer**: Library for building web applications using **Web Components** (https://www.polymer-project.org, https://www.webcomponents.org)
 
 ## References
 - Ved Antani: Mastering JavaScript
