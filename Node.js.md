@@ -45,12 +45,28 @@ fs.readFile('/tmp/hello.txt', { encoding: 'utf8' }, (err, content) => {
   if(err) return console.error(err);
   console.log(content);
 });
-fs.readFile('binary.dat', (err, binaryContent) => {
-  if(err) return console.error(err);
+try {
+  let binaryContent = fs.readFileSync('binary.dat');
   console.log(binaryContent.toString('hex'));
-});
+} catch(err) {
+  console.error(err);
+}
 ```
 
+```javascript
+fs.writeFile('/tmp/hello.txt', 'Hello world!', function(err) {
+  if(err) return console.error(err);
+  // Successfully wrote to the file!
+});
+
+var buffer = new Buffer([ 0x48, 0x65, 0x6c, 0x6c, 0x6f ]);
+try {
+  fs.writeFileSync('binary.txt', buffer);
+} catch(err) {
+  console.error(err);
+}
+```
+   
 #### Relative Paths
 `__dirname` and `__filename`
 
@@ -62,12 +78,76 @@ fs.readdir('/usr/local/bin', (err, files) => {
 }
 ```
 
-### Piping Streams
+#### Streaming Files
+```javascript
+var readable = fs.createReadStream(__dirname + '/node.txt', { encoding: 'utf8', highWaterMark: 16 * 1024 });
+var writable = fs.createWriteStream(__dirname + '/nodeCopy.txt');
+
+readable.once('error', (err) => console.error(err));
+readable.once('end', () => console.log("EOF reached."));
+readable.on('data', (chunk) => writable.write(chunk));
+```
+
+#### Piping Streams
 ```javascript
 var readable = fs.createReadStream(__dirname + '/node.txt', { encoding: 'utf8', highWaterMark: 16 * 1024 });
 var writable = fs.createWriteStream(__dirname + '/nodePipe.txt');
 // use pipe to copy readable to writable
 readable.pipe(writable);
+```
+
+### Exporting and Consuming Modules
+A **module** encapsulates related code into a single unit of code.
+
+Node provides the `module.exports` interface to expose functions and variables to other files.
+
+- Every module injected only once.
+- Modules can be required without using relative paths by putting them in `node_modules`.
+
+```javascript
+// export only one object
+module.exports = function(subject) {
+  console.log('Hello ' + subject);
+};
+// load it
+var hw = require('./hello-world.js');
+hw('World!');
+
+// the function definition is done separately then added 
+function hello(subject) {
+  console.log('Hello ' + subject);
+}
+module.exports = {
+  hello: hello
+};
+// load it
+var hw = require('./hello-world.js');
+hw.hello('World!');
+
+// the function definition are directly put
+module.exports = {
+  hello: function(subject) {
+    console.log('Hello ' + subject);
+  }
+};
+// load it
+var hw = require('./hello-world.js');
+hw.hello('World!');
+
+// the function definition is directly declared
+exports.hello = function(subject) {   // exports is a short version of module.exports
+  console.log('Hello ' + subject);
+};
+// load it
+var hw = require('./hello-world.js');
+hw.hello('World!');
+```
+
+#### Exporting with ES6 syntax
+```javascript
+export function printHelloWorld() {
+  console.log("Hello World!");
+}
 ```
 
 ## Node Package Manager (npm)
