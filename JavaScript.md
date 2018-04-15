@@ -253,6 +253,14 @@ promisify(/* do something expensive */)
   .catch(err => /* error */)
 ;
 ```
+```javascript
+function wait(ms) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(resolve, ms)
+  })
+}
+```
+
 #### async/await functions
 - The `async` function declaration defines an **asynchronous function**, which returns an `AsyncFunction` object.
 - The `await` operator is used to **wait for a Promise**. It can only be used inside an `async` function.
