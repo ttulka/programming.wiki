@@ -593,6 +593,21 @@ let { a, b } = obj;
 let { a: newName1, b: newName2 } = obj;
 ```
 
+## Console
+
+- `console.trace()`
+- `console.time()` && `console.timeEnd()`
+- `console.memory`
+- `console.count('STUFF I COUNT')`
+- `console.assert(false, 'Log me!')`
+- `console.clear()`
+- `console.table({name:"Tomas", age:33}, {name:"John", age:26},)`
+
+### String Substitutions
+`%s` = string, `%i` = integer, `%o` = object, `%f` = float
+
+`console.log("Hello, %s. Your numer is %i.", "Tomas", 123)`
+
 ## Libraries & Frameworks
 - **Jasmine**: Behavior-driven testing (https://jasmine.github.io)
 - **Node.js**: Server-side JavaScript runtime engine (https://nodejs.org)
