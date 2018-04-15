@@ -39,6 +39,14 @@ santasLittleHelper.emit('bark', 'Ned Flanders');
 santasLittleHelper.removeListener('bark', subject);
 ```
 
+#### Graceful Shutdown - SIGTERM
+```javascript
+process.on('SIGTERM', function() {
+  // graceful shutdown... 
+  process.exit(0);
+});
+```
+
 ### Environment
 The `process.env` property returns an object containing the user environment.
 
