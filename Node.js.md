@@ -28,10 +28,43 @@ Global object `process` holds information about the environment:
 - `process.argv[N]` - program arguments.
 - `process.env.ENV_VAR` - environment variables.
 
+### Event Emitters
+```javascript
+const EventEmitter = require('events').EventEmitter;
+
+class Dog extends EventEmitter {};
+let santasLittleHelper = new Dog();
+
+santasLittleHelper.on('bark', subject => {
+  console.log(`Santa's Little Helper is barking at ${subject}`);
+});
+
+santasLittleHelper.emit('bark', 'Ned Flanders'); 
+// prints: "Santa's Little Helper is barking at Ned Flanders"
+
+santasLittleHelper.removeListener('bark', subject);
+```
+
+### Environment
+The `process.env` property returns an object containing the user environment.
+
+### Command-Line Arguments
+The `process.argv` is an array containing the command line arguments.
+
+The first element will be node, the second element will be the name of the JavaScript file. The next elements will be any additional command line arguments.
+
+### Unhanded Exception Management
+```javascript
+process.on('uncaughtException', function (err) {
+  console.log(err);// some logging mechanisam ...
+  process.exit(1); // terminates process
+});
+```
+
 ## Core Modules
 Core modules are a part of Node.js and doesn't have to be declared as a dependency.
 
-`assert`, `buffer`, `c/c++_addons`, `child_process`, `cluster`, `console`, `crypto`, `deprecated_apis`, `dns`, `domain`, `Events`, `fs`, `http`, `https`, `module`, `net`, `os`, `path`, `punycode`, `querystring`, `readline`, `repl`, `stream`, `string_decoder`
+`assert`, `buffer`, `c/c++_addons`, `child_process`, `cluster`, `console`, `crypto`, `deprecated_apis`, `dns`, `domain`, `Events`, `fs`, `http`, `https`, `http2`, `module`, `net`, `os`, `path`, `punycode`, `querystring`, `readline`, `repl`, `stream`, `string_decoder`
 
 ### Filesystem I/O
 ```javascript
@@ -94,6 +127,140 @@ var readable = fs.createReadStream(__dirname + '/node.txt', { encoding: 'utf8', 
 var writable = fs.createWriteStream(__dirname + '/nodePipe.txt');
 // use pipe to copy readable to writable
 readable.pipe(writable);
+```
+
+### Readline
+```javascript
+const fs = require('fs');
+const readline = require('readline');
+
+const rl = readline.createInterface({
+  input: fs.createReadStream('text.txt')
+});
+
+// Each new line emits an event - every time the stream receives \r, \n, or \r\n
+rl.on('line', (line) => {
+  console.log(line);
+});
+rl.on('close', () => {
+  console.log('Done reading file');
+});
+```
+
+#### Prompting user input via CLI
+```javascript
+const readline = require('readline');
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+rl.question('What is your name?', (name) => {
+  console.log(`Hello ${name}!`);
+  rl.close();
+});
+```
+
+### HTTP 
+
+#### HTTP Server
+```javascript
+var http = require('http');
+http.createServer(handler).listen(8080, start_callback);
+
+function handler(req, res) {
+  var clientIP = req.connection.remoteAddress;
+  var connectUsing = req.connection.encrypted ? 'SSL' : 'HTTP';
+  console.log('Request received: '+ connectUsing + ' ' + req.method + ' ' + req.url);
+  console.log('Client IP: ' + clientIP);
+
+  res.writeHead(200, "OK", {'Content-Type': 'text/plain'});
+  res.write("OK");
+  res.end();
+  return;
+}
+function start_callback(){
+  console.log('Start HTTP on port ' + httpPort)
+}
+```
+
+#### HTTP Client
+```javascript
+var http = require('http');
+var options = {
+  hostname: '127.0.0.1',
+  port: 80,
+  path: '/',
+  method: 'GET'
+};
+var req = http.request(options, function(res) {
+  console.log('STATUS: ' + res.statusCode);
+  console.log('HEADERS: ' + JSON.stringify(res.headers));
+    
+  res.setEncoding('utf8');
+  
+  res.on('data', function (chunk) {
+    console.log('Response: ' + chunk);
+  });
+  res.on('end', function (chunk) {
+    console.log('Response ENDED');
+  });
+});
+req.on('error', function(e) {
+  console.log('problem with request: ' + e.message);
+});
+req.end();
+```
+
+### HTTP/2
+```javascript
+const http2 = require('http2');
+const server = http2.createServer();
+server.on('stream', (stream, requestHeaders) => {
+  stream.respond({ ':status': 200, 'content-type': 'text/plain' });
+  stream.write('hello ');
+  stream.end('world');
+});
+server.listen(8080);
+```
+
+### Child Processes
+
+#### Spawning a new process to execute a command
+```javascript
+const spawn = require('child_process').spawn;
+const ls = spawn('ls', ['-lh', '/usr']);
+
+ls.stdout.on('data', (data) => {
+  console.log(`stdout: ${data}`);
+});
+ls.stderr.on('data', (data) => {
+  console.log(`stderr: ${data}`);
+});
+ls.on('close', (code) => {
+  console.log(`child process exited with code ${code}`);
+});
+```
+
+#### Spawning a shell to execute a command
+```javascript
+const exec = require('child_process').exec; 
+exec('cat *.js file | wc -l', (err, stdout, stderr) => {
+  if (err) {
+    return console.error(`exec error: ${err}`);
+  }
+  console.log(`stdout: ${stdout}`);
+  console.log(`stderr: ${stderr}`);
+});
+```
+
+#### Spawning a process to run an executable
+```javascript
+const execFile = require('child_process').execFile;
+const child = execFile('node', ['--version'], (err, stdout, stderr) => {
+  if (err) throw err;
+  console.log(stdout);
+});
 ```
 
 ### Exporting and Consuming Modules
@@ -235,6 +402,72 @@ npm list <package-name>
 ### Uninstall a package
 ```
 npm uninstall <package-name>
+```
+
+### `package.json`
+
+#### Scripts
+```json
+{
+  "scripts": {
+    "pretest": "scripts/pretest.js",
+    "test": "scripts/test.js",
+    "posttest": "scripts/posttest.js"
+} }
+```
+```
+npm run <command-name>
+# or npm run-script <command-name>
+```
+| Pre-defined scripts | Description |
+| ------------------- | ----------- |
+| prepublish | Run before the package is published. |
+| publish, postpublish | Run after the package is published. |
+| preinstall | Run before the package is installed. |
+| install, postinstall | Run after the package is installed. |
+| preuninstall, uninstall | Run before the package is uninstalled. |
+| postuninstall | Run after the package is uninstalled. |
+| preversion, version | Run before bump the package version. |
+| postversion | Run after bump the package version. |
+| pretest, test, posttest | Run by the `npm test` command. |
+| prestop, stop, poststop | Run by the `npm stop` command. |
+| prestart, start, poststart | Run by the `npm start` command. |
+| prerestart, restart, postrestart | Run by the `npm restart` command. |
+
+#### User-defined scripts
+```json
+{
+  "scripts": {
+    "preci": "scripts/preci.js",
+    "ci": "scripts/ci.js",
+    "postci": "scripts/postci.js"
+} }
+```
+```
+npm run ci
+```
+
+### Node Version Manager
+```
+# install a remote version
+nvm install <version>
+# list available local versions of node
+nvm ls
+# switch to a version
+nvm use <version>
+```
+
+### Deploying in Production
+```javascript
+if(process.env.NODE_ENV === 'production') {
+  // We are running in production mode
+} else {
+  // We are running in development mode
+}
+```
+```
+npm install --production
+# or set NODE_ENV=production
 ```
 
 ## References
