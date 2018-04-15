@@ -16,6 +16,8 @@ Node.js imagines JavaScript as a systems language. As a systems language, JavaSc
 - **A single execution thread** (less overhead than thread-based architectures - no waiting on I/O or context switching).
 - **Callbacks**-based simpler concurrency model.
 
+![Node.js Architecture](https://raw.githubusercontent.com/ttulka/programming/master/asserts/nodejs_architecture.png)
+
 Global object `process` holds information about the environment:
 - `process.argv[N]` - program arguments.
 - `process.env.ENV_VAR` - environment variables.
@@ -202,6 +204,22 @@ req.on('error', function(e) {
   console.log('problem with request: ' + e.message);
 });
 req.end();
+```
+
+### HTTPS
+```javascript
+const https = require('https');
+const fs = require('fs');
+
+const httpsOptions = {
+  key: fs.readFileSync('path/to/server-key.pem'),
+  cert: fs.readFileSync('path/to/server-crt.pem')
+};
+const app = function (req, res) {
+  res.writeHead(200);
+  res.end("hello world\n");
+}
+https.createServer(httpsOptions, app).listen(4433);
 ```
 
 ### HTTP/2
