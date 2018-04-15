@@ -459,7 +459,7 @@ nvm use <version>
 
 ### Deploying in Production
 ```javascript
-if(process.env.NODE_ENV === 'production') {
+if (process.env.NODE_ENV === 'production') {
   // We are running in production mode
 } else {
   // We are running in development mode
