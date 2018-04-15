@@ -68,6 +68,54 @@ Core modules are a part of Node.js and doesn't have to be declared as a dependen
 
 `assert`, `buffer`, `c/c++_addons`, `child_process`, `cluster`, `console`, `crypto`, `deprecated_apis`, `dns`, `domain`, `Events`, `fs`, `http`, `https`, `http2`, `module`, `net`, `os`, `path`, `punycode`, `querystring`, `readline`, `repl`, `stream`, `string_decoder`
 
+### REPL (Read-Eval-Print-Loop)
+- `.editor` - Enter editor mode (<ctrl>-D to finish, <ctrl>-C to cancel)
+- `.exit` - Close the I/O stream, causing the REPL to exit.
+- `.save` - Save the current REPL session to a file: > .save ./file/to/save.js
+- `.load` - Load a file into the current REPL session. > .load ./file/to/load.js
+- `.break` - When in the process of inputting a multi-line expression, entering the .break command (or pressing the <ctrl>-C key combination) will abort further input or processing of that expression.
+- `.clear` - Resets the REPL context to an empty object and clears any multi-line expression currently being input.
+- `.help` - Show this list of special commands.
+
+### Streams
+There are many stream objects provided by Node.js. For instance, a request to an HTTP server and `process.stdout` are both stream instances.
+
+Streams can be readable, writable, or both. All streams are instances of `EventEmitter`.
+
+#### Readable Streams
+Readable streams effectively operate in one of two modes: *flowing* and *paused*.
+
+When in flowing mode, data is read from the underlying system automatically and provided to an application as quickly as possible using events via the EventEmitter interface.
+
+In paused mode, the stream.read() method must be called explicitly to read chunks of data from the stream.
+
+All Readable streams begin in paused mode but can be switched to flowing mode in one of the following ways:
+
+- Adding a `'data'` event handler.
+- Calling the `stream.resume()` method.
+- Calling the `stream.pipe()` method to send the data to a Writable.
+
+```javascript
+const readable = getReadableStreamSomehow();
+readable.on('data', (chunk) => {
+  console.log(`Received ${chunk.length} bytes of data.`);
+});
+```
+
+#### Writable Streams
+```javascript
+const myStream = getWritableStreamSomehow();
+myStream.write('some data');
+myStream.write('some more data');
+myStream.end('done writing data');
+```
+
+#### Duplex and Transform Streams
+Duplex streams are streams that implement both the `Readable` and `Writable` interfaces.
+- `stream.Duplex`
+Transform streams are `Duplex` streams where the output is in some way related to the input.
+- `stream.Transform`
+
 ### Filesystem I/O
 ```javascript
 const fs = require('fs');
@@ -240,8 +288,32 @@ server.on('stream', (stream, requestHeaders) => {
   stream.end('world');
 });
 server.listen(8080);
-```
+```   
 
+### URL
+```
+┌─────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                            href                                             │
+├──────────┬──┬─────────────────────┬─────────────────────┬───────────────────────────┬───────┤
+│ protocol │  │        auth         │        host         │           path            │ hash  │
+│          │  │                     ├──────────────┬──────┼──────────┬────────────────┤       │
+│          │  │                     │   hostname   │ port │ pathname │     search     │       │
+│          │  │                     │              │      │          ├─┬──────────────┤       │
+│          │  │                     │              │      │          │ │    query     │       │
+"  https:   //    user   :   pass   @ sub.host.com : 8080   /p/a/t/h  ?  query=string   #hash "
+│          │  │          │          │   hostname   │ port │          │                │       │
+│          │  │          │          ├──────────────┴──────┤          │                │       │
+│ protocol │  │ username │ password │        host         │          │                │       │
+├──────────┴──┼──────────┴──────────┼─────────────────────┤          │                │       │
+│   origin    │                     │       origin        │ pathname │     search     │ hash  │
+├─────────────┴─────────────────────┴─────────────────────┴──────────┴────────────────┴───────┤
+│                                            href                                             │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+```javascript
+const { URL } = require('url');
+const myURL = new URL('https://user:pass@sub.host.com:8080/p/a/t/h?query=string#hash');
+```
 ### Child Processes
 
 #### Spawning a new process to execute a command
@@ -491,3 +563,4 @@ npm install --production
 ## References
 - David Herron: Node.JS Web Development
 - Sandro Pasquali: Mastering Node.js
+- https://nodejs.org/dist/latest/docs/api
