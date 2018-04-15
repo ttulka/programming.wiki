@@ -16,14 +16,6 @@ Node.js imagines JavaScript as a systems language. As a systems language, JavaSc
 - **A single execution thread** (less overhead than thread-based architectures - no waiting on I/O or context switching).
 - **Callbacks**-based simpler concurrency model.
 
-```
-$ node
-> var myEmitter = new events.EventEmitter();
-> myEmitter.on('myevent', (data) => console.log('myevent received: ' + data))
-> myEmitter.emit('myevent', "my data")
-myevent received: my data
-```
-
 Global object `process` holds information about the environment:
 - `process.argv[N]` - program arguments.
 - `process.env.ENV_VAR` - environment variables.
