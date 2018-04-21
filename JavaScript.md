@@ -691,6 +691,8 @@ asyncFuncPromise1()
   .then((result) => console.log(result))
   .catch((err) => console.error(err))
 ```
+### Prefer `undefined` to `null`
+- `null` is a bad idea - doesn't use it!
 
 ## Libraries & Frameworks
 - **Jasmine**: Behavior-driven testing (https://jasmine.github.io)
