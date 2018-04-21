@@ -260,6 +260,11 @@ function wait(ms) {
   })
 }
 ```
+```javascript
+Promise.resolve('Success').then(function(value) {
+  console.log(value); // "Success"
+});
+```
 
 #### async/await functions
 - The `async` function declaration defines an **asynchronous function**, which returns an `AsyncFunction` object.
