@@ -42,10 +42,10 @@ prints:
 #### Special values `null` and `undefined`
 Absence of meaningful values is indicated by two special values — `null`, when the non-value is deliberate, and `undefined`, when the value is not assigned to the variable yet.
 ```
-> var xl;  // undefined
-> xl;      // undefined
-> xl;      // undefined
-> null == undefined;  // true
+var xl;  // undefined
+xl;      // undefined
+xl;      // undefined
+null == undefined;  // true
 ```
 - Prefer `undefined` to `null` (`null` is a bad idea).
 
@@ -69,10 +69,10 @@ var octal = 0o744;
 - `Number.parseInt' and `Number.parseFloat'
 - `Number.NaN` and `Number.isNaN`
 ```
-> isNaN(NaN);  // true
-> NaN==NaN;    // false
-> isNaN("elephant"); // true
-> NaN+5; // NaN
+isNaN(NaN);  // true
+NaN = =NaN;  // false
+isNaN("elephant"); // true
+NaN + 5;     // NaN
 ```
 #### Special math constants and functions
 - `Math.E`, `Math.PI`, `Math.LOG10E`, `Math.LOG2E`
