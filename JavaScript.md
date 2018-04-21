@@ -230,6 +230,17 @@ console.log(multiply(2,2));  // 4
 ```
 Inside an arrow function `this` is always the calling context.
 
+##### Returning an object from an arrow function
+```javascript
+let f = () => {
+  return { name: "Tomas" };
+}
+// could be written:
+let f = () => ({ name: "Tomas" })
+
+f()  // { name: 'Tomas' }
+```
+
 #### Spread and rest (ES6)
 The spread operator expands an expression in places where you would otherwise require multiple arguments, elements, or variables.
 ```javascript
