@@ -70,7 +70,7 @@ var octal = 0o744;
 - `Number.NaN` and `Number.isNaN`
 ```
 isNaN(NaN);  // true
-NaN = =NaN;  // false
+NaN == NaN;  // false
 isNaN("elephant"); // true
 NaN + 5;     // NaN
 ```
@@ -156,12 +156,12 @@ console.log(deepEqual({a:123},{a:123})); // true
 ### Dates
 JavaScript store dates as the number of milliseconds since January 1, 1970, 00:00:00.
 ```
-> new Date(); /* today */     // 2018-03-11T14:05:50.094Z
-> new Date(2000, 1, 25);      // 2000-02-24T23:00:00.000Z
-> new Date(2000, 1, 25, 10, 20, 30, 444); // 2000-02-25T09:20:30.444Z
+new Date() /* today */     // 2018-03-11T14:05:50.094Z
+new Date(2000, 1, 25)      // 2000-02-24T23:00:00.000Z
+new Date(2000, 1, 25, 10, 20, 30, 444) // 2000-02-25T09:20:30.444Z
 
-> Date.now();  // 1520777339877
-> Date.now();  // 1520777340140
+Date.now()  // 1520777339877
+Date.now()  // 1520777340140
 ```
 #### Special date methods
 - `get/setFullYear`, `get/setMonth`, `get/setDate`, `get/setHours`, `get/setMinutes`, `get/setSeconds` (and sets)
