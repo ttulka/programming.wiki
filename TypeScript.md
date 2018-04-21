@@ -171,6 +171,16 @@ doorStatus = DoorState.Closed;
 console.log(`doorStatus is: ${DoorState[doorStatus]}`); // doorStatus is: Closed
 ```
 
+Enums are compatible with numbers, and numbers are compatible with enums.
+```typescript
+enum Status { Ready, Waiting };
+let status = Status.Ready;
+let num = 0;
+
+status = num; // OKAY
+num = status; // OKAY
+```
+
 ## Tuples
 ```typescript
 let x: [string, number];
@@ -255,6 +265,26 @@ interface Foo {
 }
 let a: Foo = ...;
 console.log(a.x + a.y); // OK
+```
+
+### Assertion vs. Casting
+The compiler will not protect you from forgetting to actually add the properties you promised:
+```typescript
+interface Foo {
+  bar: number;
+  bas: string;
+}
+var foo = {} as Foo;
+```
+
+The compiler will provide autocomplete for properties of `Foo`:
+```typescript
+interface Foo {
+  bar: number;
+  bas: string;
+}
+var foo1 = <Foo>{ };
+var foo1: Foo = { };
 ```
 
 ## Classes
