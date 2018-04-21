@@ -123,6 +123,19 @@ pFalse instanceof Boolean; // false
 0 === ""   // false
 ```
 - Always use `===` and `!==` except for null checks
+```javascript
+null == null       // true
+null == undefined  // true
+0 == null          // false
+'' == null         // false
+false == null      // false
+
+null === null      // true
+null === undefined // false
+0 === null         // false
+'' === null        // false
+false === null     // false
+```
 
 ##### Structural Equality
 ```javascript
