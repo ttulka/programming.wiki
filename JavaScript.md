@@ -45,8 +45,9 @@ Absence of meaningful values is indicated by two special values — `null`, when
 > var xl;  // undefined
 > xl;      // undefined
 > xl;      // undefined
-> null==undefined;  // true
+> null == undefined;  // true
 ```
+- Prefer `undefined` to `null` (`null` is a bad idea).
 
 ### The Strict Mode (ES5)
 - Variables must be explicitly declared
@@ -64,7 +65,7 @@ var binary = 0b1010;
 var octal = 0o744;
 ```
 #### Special constants and methods
-- `Number.MIN_VALUE` and `Number.MAX_VALUE`
+- `Number.MIN_VALUE` and `Number.MAX_VALUE`; `Number.MAX_SAFE_INTEGER` and `Number.MIN_SAFE_INTEGER`
 - `Number.parseInt' and `Number.parseFloat'
 - `Number.NaN` and `Number.isNaN`
 ```
@@ -77,10 +78,15 @@ var octal = 0o744;
 - `Math.E`, `Math.PI`, `Math.LOG10E`, `Math.LOG2E`
 - `Math.abs`, `Math.pow`, `Math.sqrt`, `Math.min`, `Math.max`, `Math.trunc`, `Math.round`, `Math.ceil`, `Math.floor`
 - `Math.random` <0;1)
+```javascript
+Math.random(); // 0.24329434322856125
+Math.floor(Math.random() * Math.floor(5));  // 0,1,2,3,4
 ```
-> Math.random(); // 0.24329434322856125
-> Math.floor(Math.random() * Math.floor(5));  // 0,1,2,3,4
+In JavaScript, binary floating point numbers do not map correctly to Decimal numbers:
+```javascript
+.1 + .2   // 0.30000000000000004
 ```
+- For true decimal math use `big.js`
 
 ### Strings
 - Sequence of Unicode characters (each 16 bit)
@@ -691,8 +697,6 @@ asyncFuncPromise1()
   .then((result) => console.log(result))
   .catch((err) => console.error(err))
 ```
-### Prefer `undefined` to `null`
-- `null` is a bad idea - doesn't use it!
 
 ## Libraries & Frameworks
 - **Jasmine**: Behavior-driven testing (https://jasmine.github.io)
