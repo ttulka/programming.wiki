@@ -94,23 +94,44 @@ console.log(`Value: ${obj.value}`);
 The following rules govern what becomes false and what turns out to be true:
 - `false`, `0` (and `"0"`), the empty string (`""`), `NaN`, `null`, and `undefined `are represented as `false`
 - everything else is `true`
+```javascript
+var oFalse = new Boolean(false);
+var pFalse = false;
+oFalse;   // [Boolean: false]
+pFalse;   // false
+
+oFalse == pFalse;   // true
+oFalse === pFalse;  // false
+
+if (pFalse) "It's true!"  // undefined
+if (oFalse) "It's true (but don't believe it)!"  // It's true (but don't believe it)!
+if (oFalse.valueOf()) "It false!" // undefined
+
+typeof oFalse;             // object
+oFalse instanceof Boolean; // true
+typeof pFalse;             // boolean
+pFalse instanceof Boolean; // false
 ```
-> var oFalse = new Boolean(false);
-> var pFalse = false;
-> oFalse;   // [Boolean: false]
-> pFalse;   // false
 
-> oFalse == pFalse;   // true
-> oFalse === pFalse;  // false
+#### Equality (`==` vs `===`)
+- `==` tries to do type coercion between two variables.
+```javascript
+"" == "0"  // false
+0 == ""    // true
 
-> if (pFalse) "It's true!"  // undefined
-> if (oFalse) "It's true (but don't believe it)!"  // It's true (but don't believe it)!
-> if (oFalse.valueOf()) "It false!" // undefined
+"" === "0" // false
+0 === ""   // false
+```
+- Always use `===` and `!==` except for null checks
 
-> typeof oFalse;             // object
-> oFalse instanceof Boolean; // true
-> typeof pFalse;             // boolean
-> pFalse instanceof Boolean; // false
+##### Structural Equality
+```javascript
+{a:123} == {a:123}   // false
+{a:123} === {a:123}  // false
+```
+```javascript
+import * as deepEqual from "deep-equal";
+console.log(deepEqual({a:123},{a:123})); // true
 ```
 
 ### Dates
