@@ -210,6 +210,8 @@ console.log(sum(9,9)); // 18
 console.log(sum(9));   // 9
 ```
 #### Arrow functions (ES6)
+- Lexically captures the meaning of `this`.
+- Lexically captures the meaning of `arguments`.
 ```javascript
 console.log(( x => x * 3 )( 3 )); // 9
 
@@ -226,6 +228,8 @@ var multiply = (x,y) => {
 }
 console.log(multiply(2,2));  // 4
 ```
+Inside an arrow function `this` is always the calling context.
+
 #### Spread and rest (ES6)
 The spread operator expands an expression in places where you would otherwise require multiple arguments, elements, or variables.
 ```javascript
