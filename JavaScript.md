@@ -493,8 +493,11 @@ console.log(second); // outputs 2
 [first, second] = [second, first];
 ```
 ```javascript
+var [x, y, ...remaining] = [1, 2, 3, 4];
+console.log(x, y, remaining); // 1, 2, [3,4]
+
 var {w, x, ...remaining} = {w: 1, x: 2, y: 3, z: 4};
-console.log(w, x, remaining); // 1, 2, {y:3,z:4}
+console.log(w, x, remaining); // 1, 2, {y:3, z:4}
 ```
 
 ### Control Blocks
