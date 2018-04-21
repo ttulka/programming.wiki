@@ -621,6 +621,43 @@ let { a: newName1, b: newName2 } = obj;
 
 `console.log("Hello, %s. Your numer is %i.", "Tomas", 123)`
 
+## Best Practises
+
+### Avoid long argument list
+```javascript
+// DON'T
+function getRegisteredUsers (fields, include, fromDate, toDate) { /* implementation */ }
+getRegisteredUsers(['firstName', 'lastName', 'email'], ['invitedUsers'], '2016-09-26', '2016-12-13')
+
+// DO
+function getRegisteredUsers ({ fields, include, fromDate, toDate }) { /* implementation */ }
+getRegisteredUsers({
+  fields: ['firstName', 'lastName', 'email'],
+  include: ['invitedUsers'],
+  fromDate: '2016-09-26',
+  toDate: '2016-12-13'
+})
+```
+
+### Prefer Promises to Callbacks
+```javascript
+// AVOID
+asyncFunc1((err, result1) => {
+  asyncFunc2(result1, (err, result2) => {
+    asyncFunc3(result2, (err, result3) => {
+      console.lor(result3)
+    })
+  })
+})
+
+// PREFER
+asyncFuncPromise1()
+  .then(asyncFuncPromise2)
+  .then(asyncFuncPromise3)
+  .then((result) => console.log(result))
+  .catch((err) => console.error(err))
+```
+
 ## Libraries & Frameworks
 - **Jasmine**: Behavior-driven testing (https://jasmine.github.io)
 - **Node.js**: Server-side JavaScript runtime engine (https://nodejs.org)
@@ -639,3 +676,4 @@ let { a: newName1, b: newName2 } = obj;
 - Ved Antani: Mastering JavaScript
 - Federico Kereki: Mastering JavaScript Functional Programming
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference
+- https://blog.risingstack.com/javascript-clean-coding-best-practices-node-js-at-scale
