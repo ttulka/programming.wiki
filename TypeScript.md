@@ -260,6 +260,12 @@ console.log(a.x + a.y); // OK
 ## Classes
 
 ### Access modifiers (`private`, `protected` and `public`)
+| accessible on   | `public` | `protected` | `private` |
+| --------------- | -------- | ----------- | --------- |
+| class           |   yes    |    yes      |    yes    |
+| class children  |   yes    |    yes      |    no     |
+| class instances |   yes    |    no       |    no     |
+
 - `public` by default
 ```typescript
 class ClassWithPrivateProperty {
@@ -635,3 +641,4 @@ TODO
 ## References
 - Nathan Rozentals: Mastering TypeScript
 - https://www.typescriptlang.org/docs
+- https://legacy.gitbook.com/book/basarat/typescript
