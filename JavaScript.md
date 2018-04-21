@@ -496,6 +496,11 @@ console.log(second); // outputs 2
 var [x, y, ...remaining] = [1, 2, 3, 4];
 console.log(x, y, remaining); // 1, 2, [3,4]
 
+// destructuring with ignore
+var [x, , ...remaining] = [1, 2, 3, 4];
+console.log(x, remaining); // 1, [3,4]
+
+// object destructuring
 var {w, x, ...remaining} = {w: 1, x: 2, y: 3, z: 4};
 console.log(w, x, remaining); // 1, 2, {y:3, z:4}
 ```
