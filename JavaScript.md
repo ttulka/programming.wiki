@@ -483,7 +483,7 @@ for (let item of mySet) console.log(item);
 // 1
 // "Howdy"
 ```
-#### Array destructuring (ES6)
+#### Destructuring (ES6)
 ```javascript
 let input = [1, 2];
 let [first, second] = input;
@@ -491,6 +491,10 @@ console.log(first); // outputs 1
 console.log(second); // outputs 2
 // swap variables
 [first, second] = [second, first];
+```
+```javascript
+var {w, x, ...remaining} = {w: 1, x: 2, y: 3, z: 4};
+console.log(w, x, remaining); // 1, 2, {y:3,z:4}
 ```
 
 ### Control Blocks
