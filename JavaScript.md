@@ -47,6 +47,17 @@ xl;      // undefined
 xl;      // undefined
 null == undefined;  // true
 ```
+
+With default parameters, undefined will use the default while null does not:
+```javascript
+let logHi = (str = 'hi') => {
+  console.log(str);
+}
+logHi(undefined);
+// hi
+logHi(null);
+// null
+```
 - Prefer `undefined` to `null` (`null` is a bad idea).
 
 ### The Strict Mode (ES5)
