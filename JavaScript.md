@@ -514,6 +514,22 @@ console.log(x, remaining); // 1, [3,4]
 // object destructuring
 var {w, x, ...remaining} = {w: 1, x: 2, y: 3, z: 4};
 console.log(w, x, remaining); // 1, 2, {y:3, z:4}
+
+// destructuring for array items
+var csvFileLine = '1997,John Doe,US,john@doe.com,New York';
+var { 2: country, 4: state } = csvFileLine.split(',');
+```
+
+##### Simulating named parameters with object destructuring
+```javascript
+function doSomething({ foo = 'Hi', bar = 'Yo!', baz = 13 }) {
+  // ... 
+}
+
+// make the parameters optional
+function doSomething({ foo = 'Hi', bar = 'Yo!', baz = 13 } = {}) {
+  // ...
+}
 ```
 
 ### Control Blocks
@@ -525,6 +541,20 @@ for (let i in list){
 }
 for (let i of list){
   console.log(i); // Apple Orange Banana
+}
+```
+
+#### Switch with ranges
+```javascript
+switch (true) {
+  case (tempInCelsius <= 0): 
+    state = 'Solid';
+    break;
+  case (tempInCelsius > 0 && tempInCelsius < 100): 
+    state = 'Liquid';
+    break;
+  default: 
+    state = 'Gas';
 }
 ```
 
@@ -755,3 +785,4 @@ asyncFuncPromise1()
 - Federico Kereki: Mastering JavaScript Functional Programming
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference
 - https://blog.risingstack.com/javascript-clean-coding-best-practices-node-js-at-scale
+- https://medium.freecodecamp.org/9-neat-javascript-tricks-e2742f2735c3
