@@ -1,3 +1,9 @@
+- In functional languages, a name is only ever associated with one value.
+- In functional languages, there is no necessary execution order.
+- Functional languages allow functions to be treated as values.
+
+In functional languages, because there is no assignment, it is not possible to change independently sub-structures of global structures. Instead, entire data structures are passed explicitly as actual parameters to functions for substructure changes and the entire changed structure is then passed back again to the calling function. This means that function calls in a functional program are larger than their equivalents in an imperative program because of these additional parameters. However, it has the advantage of ensuring that structure manipulation by functions is always explicit in the function definitions and calls. This makes it easier to see the flow of data in programs.
+
 *OO makes code understandable by encapsulating mutable state. FP makes code understandable by minimizing mutable state.* (Michael Feathers)
 
 **Pure function** is one that has no side effects: it references no other mutable class fields, doesn’t set any values other than the return value, and relies only on the parameters for input.
@@ -141,7 +147,29 @@ def adder = { x, y -> x + y}
 def incrementer = adder.curry(1)
 ```
 
+## Origins
+
+The propositional calculus is a system with `true` and `false` as basic values and with `and`, `or`, `not` and so on as basic operations. Names are used to stand for arbitrary truth values. Within propositional calculus it is possible to **prove** whether or not an arbitrary expression is a **theorem**, always true, by starting with **axioms**, elementary expressions which are always true, and applying **rules of inference** to construct new theorems from axioms and existing theorems. Propositional calculus provides a foundation for more powerful logical systems. It is also used to describe digital electronics where on and off signals are represented as true and false, and electronic circuits are represented as logical expressions.
+
+The predicate calculus extends propositional calculus to enable expressions involving non-logical values like numbers or sets or strings. This is through the introduction of **predicates** to generalise logical expressions to describe properties of non-logical values, and functions to generalise operations on non-logical values. It also introduces the idea of **quantifiers** to describe properties of sequences of values, for example all of a sequence having a property, **universal quantification**, or one of a sequence having a property, **existential quantification**. Additional axioms and rules of inference are provided for quantified expressions.
+
+An important difference between Turing machines, and recursive functions and &#955; calculus is that the Turing machine approach concentrated on computation as mechanised symbol manipulation based on assignment and time ordered evaluation. Recursive function theory and &#955; calculus emphasised computation as structured function application. They both are evaluation order independent.
+
+Today, &#955; calculus and recursive function theory are the backbones of functional programming but they have wider applications throughout computing.
+
+### Lambda calculus syntax
+```
+<expression> ::= <name> | <function> | <application>
+<name> ::= non-blank character sequence`
+<function> ::= l <name> . <body>
+<body> ::= <expression>
+<application> ::= ( <function expression> <argument expression> )
+<function expression> ::= <expression>
+<argument expression> ::= <expression>
+```
+
 ## References 
+- Greg Michaelson: An Introduction to Functional Programming Through Lambda Calculus
 - Neal Ford: Functional Thinking
 - Dean Wampler: Functional Programming for Java Developers
 - https://deanwampler.github.io/polyglotprogramming/papers/ReactiveDesignLanguagesAndParadigms.pdf
