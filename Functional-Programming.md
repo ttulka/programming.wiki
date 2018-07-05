@@ -1,3 +1,9 @@
+Functions are:
+
+1. *Total*: They return an output for every input.
+2. *Deterministic*: They return the same output for the same input.
+3. *Pure*: Their only effect is computing the output.
+
 - In functional languages, a name is only ever associated with one value.
 - In functional languages, there is no necessary execution order.
 - Functional languages allow functions to be treated as values.
