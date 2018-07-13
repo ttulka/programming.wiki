@@ -9,6 +9,7 @@ Haskell is a **purely functional statically typed lazy** programming language.
 ```
 :l <source-file-without-.hs-suffix>  -- load a source code
 :r                                   -- reload the file
+:t <expression>                      -- type of the expression
 ```
 
 ## Basics
@@ -24,6 +25,21 @@ doubleMe 4         -- 8
 doubleUs x y = x * 2 + y * 2
 doubleUs 4 9       -- 26
 doubleUs 2.3 34.2  -- 73.0
+```
+
+#### Pattern Matching
+Pattern matching is used to specify patterns to which some data should conform and to deconstruct the data according to those patterns.
+```haskell
+lucky :: Int -> String
+lucky 7 = "LUCKY NUMBER SEVEN!"
+lucky x = "Sorry, you're out of luck, pal!"
+lucky 1   -- "Sorry, you're out of luck, pal!"
+lucky 7   -- "LUCKY NUMBER SEVEN!"
+
+factorial :: Int -> Int
+factorial 0 = 1
+factorial n = n * factorial (n - 1)
+factorial 8  -- 40320
 ```
 
 ### Lists
@@ -109,7 +125,20 @@ length' xs = sum [1 | _ <- xs]  -- underscore `_` is a temporary variable we don
 ### Tuples
 Tuples are used to store several heterogeneous elements as a single value.
 ```haskell
-(1, 3)
+(1, 3)                   -- (1,3)
+(3, 'a', "hello")        -- (3,'a',"hello")
+(1, 50.4, "hello", 'b')  -- (1,50.4,"hello",'b')
+
+[(1,2),(8,11,5),(4,5)]   -- error: Couldn't match expected type `(a, b)`
+```
+### Pairs
+```haskell
+fst (8, 11)  -- 8
+snd (8, 11)  -- 11
+
+zip [1,2,3] [5,5,5]       -- [(1,5),(2,5),(3,5)]
+zip [1,2,3,4,5] ["a","b"] -- [(1,"a"),(2,"b")]
+zip ["a","b","c"] [1..]   -- [("a",1),("b",2),("c",3)]
 ```
 
 ## Resources
