@@ -13,8 +13,26 @@ Haskell is a **purely functional statically typed lazy** programming language.
 ```
 
 ## Basics
+
+### If
+- the `else` clause is mandatory
 ```haskell
-if x > 100 then x else x * 2 -- the `else` clause is mandatory
+if x > 100 then x else x * 2
+```
+### Guards
+```haskell
+bmiTell :: Int -> String  
+bmiTell bmi  
+  | bmi <= 50 = "You're underweight, you emo, you!"  
+  | bmi <= 75 = "You're supposedly normal. Pffft, I bet you're ugly!"  
+  | bmi <= 95 = "You're fat! Lose some weight, fatty!"  
+  | otherwise   = "You're a whale, congratulations!"
+bmiTell 60  -- "You're supposedly normal. Pffft, I bet you're ugly!"
+
+max' a b
+  | a <= b = b
+  | otherwise = a
+max' 2 5  -- 5
 ```
 
 ### Functions
