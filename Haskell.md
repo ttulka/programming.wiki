@@ -16,7 +16,7 @@ Haskell is a **purely functional statically typed lazy** programming language.
 if x > 100 then x else x * 2 -- the `else` clause is mandatory
 ```
 
-## Functions
+### Functions
 ```haskell
 doubleMe x = x + x
 doubleMe 4         -- 8
@@ -26,7 +26,7 @@ doubleUs 4 9       -- 26
 doubleUs 2.3 34.2  -- 73.0
 ```
 
-## List
+### Lists
 Lists in Haskell are homogeneous data structure.
 - strings are just lists of chars
 - `[1,2,3]` is just syntactic sugar for `1:2:3:[]`
@@ -78,6 +78,38 @@ sum [1,2,3,4]     -- 10
 product [1,2,3,4] -- 24
 elem 2 [1,2,3]    -- True
 elem 2 [3,4,5]    -- False
+```
+```haskell
+[1..10]          -- [1,2,3,4,5,6,7,8,9,10]
+['a'..'z']       -- "abcdefghijklmnopqrstuvwxyz"
+[2, 4..10]       -- [2,4,6,8,10]
+take 5 [13, 26..]       -- [13,26,39,52,65]
+take 10 (cycle [1,2,3]) -- [1,2,3,1,2,3,1,2,3,1]
+take 12 (cycle "LOL ")  -- "LOL LOL LOL "
+take 10 (repeat 5)      -- [5,5,5,5,5,5,5,5,5,5]
+replicate 3 10          -- [10,10,10]
+[0.1, 0.3 .. 1]         -- [0.1,0.3,0.5,0.7,0.8999999999999999,1.0999999999999999]
+```
+
+#### List comprehensions
+```haskell
+[x*2 | x <- [1..10]]            -- [2,4,6,8,10,12,14,16,18,20]
+[x*2 | x <- [1..10], x*2 >= 12] -- [12,14,16,18,20]
+
+boomBangs xs = [ if x < 10 then "BOOM!" else "BANG!" | x <- xs, odd x]
+boomBangs [7..13]  -- ["BOOM!","BOOM!","BANG!","BANG!"]
+
+[ x | x <- [10..20], x /= 13, x /= 15, x /= 19] -- [10,11,12,14,16,17,18,20]
+
+[x+y | x <- [10,100], y <- [1,2,3]]  -- [11,12,13,101,102,103]
+
+length' xs = sum [1 | _ <- xs]  -- underscore `_` is a temporary variable we don't care about
+```
+
+### Tuples
+Tuples are used to store several heterogeneous elements as a single value.
+```haskell
+(1, 3)
 ```
 
 ## Resources
