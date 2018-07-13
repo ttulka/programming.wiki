@@ -40,6 +40,20 @@ factorial :: Int -> Int
 factorial 0 = 1
 factorial n = n * factorial (n - 1)
 factorial 8  -- 40320
+
+addVectors (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
+addVectors (1,2) (10,20)  -- (11,22)
+
+first (x, _, _) = x
+first (1,2,3)  -- 1
+```
+
+##### As-patterns
+As-patterns allow you to break up an item according to a pattern, while still keeping a reference to the entire original item.
+```haskell
+firstLetter "" = "Empty string, whoops!"
+firstLetter myParam@(x:xs) = "The first letter of " ++ myParam ++ " is " ++ [x]
+firstLetter "Dracula" -- "The first letter of Dracula is D"
 ```
 
 ### Lists
