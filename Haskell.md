@@ -21,18 +21,26 @@ if x > 100 then x else x * 2
 ```
 ### Guards
 ```haskell
-bmiTell :: Int -> String  
-bmiTell bmi  
-  | bmi <= 50 = "You're underweight, you emo, you!"  
-  | bmi <= 75 = "You're supposedly normal. Pffft, I bet you're ugly!"  
-  | bmi <= 95 = "You're fat! Lose some weight, fatty!"  
-  | otherwise   = "You're a whale, congratulations!"
-bmiTell 60  -- "You're supposedly normal. Pffft, I bet you're ugly!"
-
 max' a b
   | a <= b = b
   | otherwise = a
 max' 2 5  -- 5
+
+weightTell :: Int -> String  
+weightTell weight
+  | weight <= 50 = "You're underweight, you emo, you!"  
+  | weight <= 75 = "You're supposedly normal. Pffft, I bet you're ugly!"  
+  | weight <= 95 = "You're fat! Lose some weight, fatty!"  
+  | otherwise   = "You're a whale, congratulations!"
+weightTell 60  -- "You're supposedly normal. Pffft, I bet you're ugly!"
+
+bmiTell :: Double -> Double -> String
+bmiTell weight height
+  | bmi <= 18.5 = "You're underweight, you emo, you!"
+  | bmi <= 25.0 = "You're supposedly normal. Pffft, I bet you're ugly!"
+  | bmi <= 30.0 = "You're fat! Lose some weight, fatty!"
+  | otherwise = "You're a whale, congratulations!"
+  where bmi = weight / height ^ 2
 ```
 
 ### Functions
