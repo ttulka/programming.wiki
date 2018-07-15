@@ -277,6 +277,10 @@ quicksort (x:xs) =
         larger = [a | a <- xs, a > x]
     in quicksort smallerOrEqual ++ [x] ++ quicksort larger
 ```
+```haskell
+quicksort "the quick brown fox jumps over the lazy dog"
+"        abcdeeefghhijklmnoooopqrrsttuuvwxyz"
+```
 
 ## Resources
 - Miran Lipovača: Learn You a Haskell for Great Good!
