@@ -30,111 +30,6 @@ doubleUs 2.3 34.2  -- 73.0
 if x > 100 then x else x * 2
 ```
 
-### Guards
-```haskell
-max' a b
-  | a <= b = b
-  | otherwise = a
-max' 2 5  -- 5
-
-weightTell :: Int -> String  
-weightTell weight
-  | weight <= 50 = "You're underweight, you emo, you!"  
-  | weight <= 75 = "You're supposedly normal. Pffft, I bet you're ugly!"  
-  | weight <= 95 = "You're fat! Lose some weight, fatty!"  
-  | otherwise   = "You're a whale, congratulations!"
-weightTell 60  -- "You're supposedly normal. Pffft, I bet you're ugly!"
-
-bmiTell :: Double -> Double -> String
-bmiTell weight height
-  | bmi <= 18.5 = "You're underweight, you emo, you!"
-  | bmi <= 25.0 = "You're supposedly normal. Pffft, I bet you're ugly!"
-  | bmi <= 30.0 = "You're fat! Lose some weight, fatty!"
-  | otherwise = "You're a whale, congratulations!"
-  where bmi = weight / height ^ 2
-```
-
-### Pattern Matching
-Pattern matching is used to specify patterns to which some data should conform and to deconstruct the data according to those patterns.
-```haskell
-lucky :: Int -> String
-lucky 7 = "LUCKY NUMBER SEVEN!"
-lucky x = "Sorry, you're out of luck, pal!"
-lucky 1   -- "Sorry, you're out of luck, pal!"
-lucky 7   -- "LUCKY NUMBER SEVEN!"
-
-factorial :: Int -> Int
-factorial 0 = 1
-factorial n = n * factorial (n - 1)
-factorial 8  -- 40320
-
-addVectors (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
-addVectors (1,2) (10,20)  -- (11,22)
-
-first (x, _, _) = x
-first (1,2,3)  -- 1
-```
-
-### Cases
-```
-case expression of pattern -> result
-     pattern -> result
-     ...
-```
-```haskell
-head' :: [a] -> a
-head' xs = case xs of [] -> error "No head for empty lists!"
-                      (x:_) -> x
-```
-Pattern matching on function parameters can be done only when defining functions, but case expressions can be used anywhere:
-```haskell
-describeList :: [a] -> String
-describeList ls = "The list is " ++ case ls of [] -> "empty."
-                                               [x] -> "a singleton list."
-                                               xs -> "a longer list."
-```
-Because pattern matching in function definitions is the same as using case expressions, we could have also defined the `describeList` function like this:
-```haskell
-describeList ls = "The list is " ++ what ls
-    where what [] = "empty."
-          what [x] = "a singleton list."
-          what xs = "a longer list."
-```
-
-#### As-patterns
-As-patterns allow you to break up an item according to a pattern, while still keeping a reference to the entire original item.
-```haskell
-firstLetter "" = "Empty string, whoops!"
-firstLetter myParam@(x:xs) = "The first letter of " ++ myParam ++ " is " ++ [x]
-firstLetter "Dracula" -- "The first letter of Dracula is D"
-```
-
-#### Where
-```haskell
-initials :: String -> String -> String
-initials firstname lastname = [f] ++ ". " ++ [l] ++ "."
-where (f:_) = firstname
-      (l:_) = lastname
-```
-
-#### Expressions `let..in` 
-```haskell
-cylinder :: Double -> Double -> Double
-cylinder r h =
-    let sideArea = 2 * pi * r * h
-        topArea = pi * r ^ 2
-    in sideArea + 2 * topArea
-```
-- can be used anywhere in the code:
-```haskell
-4 * (let a = 9 in a + 1) + 2   -- 42
-[let square x = x * x in (square 5, square 3, square 2)]  -- [(25,9,4)]
-```
-- can be separated with semicolons:
-```haskell
-(let a = 2; b = 5 in a*b, let foo="Hey "; bar = "there!" in foo ++ bar)  -- (10,"Hey there!")
-```
-
 ### Lists
 Lists in Haskell are homogeneous data structure.
 - strings are just lists of chars
@@ -232,6 +127,111 @@ snd (8, 11)  -- 11
 zip [1,2,3] [5,5,5]       -- [(1,5),(2,5),(3,5)]
 zip [1,2,3,4,5] ["a","b"] -- [(1,"a"),(2,"b")]
 zip ["a","b","c"] [1..]   -- [("a",1),("b",2),("c",3)]
+```
+
+### Pattern Matching
+Pattern matching is used to specify patterns to which some data should conform and to deconstruct the data according to those patterns.
+```haskell
+lucky :: Int -> String
+lucky 7 = "LUCKY NUMBER SEVEN!"
+lucky x = "Sorry, you're out of luck, pal!"
+lucky 1   -- "Sorry, you're out of luck, pal!"
+lucky 7   -- "LUCKY NUMBER SEVEN!"
+
+factorial :: Int -> Int
+factorial 0 = 1
+factorial n = n * factorial (n - 1)
+factorial 8  -- 40320
+
+addVectors (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
+addVectors (1,2) (10,20)  -- (11,22)
+
+first (x, _, _) = x
+first (1,2,3)  -- 1
+```
+
+#### As-patterns
+As-patterns allow you to break up an item according to a pattern, while still keeping a reference to the entire original item.
+```haskell
+firstLetter "" = "Empty string, whoops!"
+firstLetter myParam@(x:xs) = "The first letter of " ++ myParam ++ " is " ++ [x]
+firstLetter "Dracula" -- "The first letter of Dracula is D"
+```
+
+#### Where
+```haskell
+initials :: String -> String -> String
+initials firstname lastname = [f] ++ ". " ++ [l] ++ "."
+where (f:_) = firstname
+      (l:_) = lastname
+```
+
+#### Expressions `let..in` 
+```haskell
+cylinder :: Double -> Double -> Double
+cylinder r h =
+    let sideArea = 2 * pi * r * h
+        topArea = pi * r ^ 2
+    in sideArea + 2 * topArea
+```
+- can be used anywhere in the code:
+```haskell
+4 * (let a = 9 in a + 1) + 2   -- 42
+[let square x = x * x in (square 5, square 3, square 2)]  -- [(25,9,4)]
+```
+- can be separated with semicolons:
+```haskell
+(let a = 2; b = 5 in a*b, let foo="Hey "; bar = "there!" in foo ++ bar)  -- (10,"Hey there!")
+```
+
+### Guards
+```haskell
+max' a b
+  | a <= b = b
+  | otherwise = a
+max' 2 5  -- 5
+
+weightTell :: Int -> String  
+weightTell weight
+  | weight <= 50 = "You're underweight, you emo, you!"  
+  | weight <= 75 = "You're supposedly normal. Pffft, I bet you're ugly!"  
+  | weight <= 95 = "You're fat! Lose some weight, fatty!"  
+  | otherwise   = "You're a whale, congratulations!"
+weightTell 60  -- "You're supposedly normal. Pffft, I bet you're ugly!"
+
+bmiTell :: Double -> Double -> String
+bmiTell weight height
+  | bmi <= 18.5 = "You're underweight, you emo, you!"
+  | bmi <= 25.0 = "You're supposedly normal. Pffft, I bet you're ugly!"
+  | bmi <= 30.0 = "You're fat! Lose some weight, fatty!"
+  | otherwise = "You're a whale, congratulations!"
+  where bmi = weight / height ^ 2
+```
+
+### Cases
+```
+case expression of pattern -> result
+     pattern -> result
+     ...
+```
+```haskell
+head' :: [a] -> a
+head' xs = case xs of [] -> error "No head for empty lists!"
+                      (x:_) -> x
+```
+Pattern matching on function parameters can be done only when defining functions, but case expressions can be used anywhere:
+```haskell
+describeList :: [a] -> String
+describeList ls = "The list is " ++ case ls of [] -> "empty."
+                                               [x] -> "a singleton list."
+                                               xs -> "a longer list."
+```
+Because pattern matching in function definitions is the same as using case expressions, we could have also defined the `describeList` function like this:
+```haskell
+describeList ls = "The list is " ++ what ls
+    where what [] = "empty."
+          what [x] = "a singleton list."
+          what xs = "a longer list."
 ```
 
 ## Resources
