@@ -82,6 +82,32 @@ firstLetter myParam@(x:xs) = "The first letter of " ++ myParam ++ " is " ++ [x]
 firstLetter "Dracula" -- "The first letter of Dracula is D"
 ```
 
+##### Where
+```haskell
+initials :: String -> String -> String
+initials firstname lastname = [f] ++ ". " ++ [l] ++ "."
+where (f:_) = firstname
+      (l:_) = lastname
+```
+
+##### Expressions `let..in` 
+```haskell
+cylinder :: Double -> Double -> Double
+cylinder r h =
+    let sideArea = 2 * pi * r * h
+        topArea = pi * r ^ 2
+    in sideArea + 2 * topArea
+```
+- can be used anywhere in the code:
+```haskell
+4 * (let a = 9 in a + 1) + 2   -- 42
+[let square x = x * x in (square 5, square 3, square 2)]  -- [(25,9,4)]
+```
+- can be separated with semicolons:
+```haskell
+(let a = 2; b = 5 in a*b, let foo="Hey "; bar = "there!" in foo ++ bar)  -- (10,"Hey there!")
+```
+
 ### Lists
 Lists in Haskell are homogeneous data structure.
 - strings are just lists of chars
