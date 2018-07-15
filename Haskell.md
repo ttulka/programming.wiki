@@ -14,11 +14,22 @@ Haskell is a **purely functional statically typed lazy** programming language.
 
 ## Basics
 
+### Functions
+```haskell
+doubleMe x = x + x
+doubleMe 4         -- 8
+
+doubleUs x y = x * 2 + y * 2
+doubleUs 4 9       -- 26
+doubleUs 2.3 34.2  -- 73.0
+```
+
 ### If
 - the `else` clause is mandatory
 ```haskell
 if x > 100 then x else x * 2
 ```
+
 ### Guards
 ```haskell
 max' a b
@@ -43,16 +54,6 @@ bmiTell weight height
   where bmi = weight / height ^ 2
 ```
 
-### Functions
-```haskell
-doubleMe x = x + x
-doubleMe 4         -- 8
-
-doubleUs x y = x * 2 + y * 2
-doubleUs 4 9       -- 26
-doubleUs 2.3 34.2  -- 73.0
-```
-
 ### Pattern Matching
 Pattern matching is used to specify patterns to which some data should conform and to deconstruct the data according to those patterns.
 ```haskell
@@ -72,6 +73,32 @@ addVectors (1,2) (10,20)  -- (11,22)
 
 first (x, _, _) = x
 first (1,2,3)  -- 1
+```
+
+### Cases
+```
+case expression of pattern -> result
+     pattern -> result
+     ...
+```
+```haskell
+head' :: [a] -> a
+head' xs = case xs of [] -> error "No head for empty lists!"
+                      (x:_) -> x
+```
+Pattern matching on function parameters can be done only when defining functions, but case expressions can be used anywhere:
+```haskell
+describeList :: [a] -> String
+describeList ls = "The list is " ++ case ls of [] -> "empty."
+                                               [x] -> "a singleton list."
+                                               xs -> "a longer list."
+```
+Because pattern matching in function definitions is the same as using case expressions, we could have also defined the `describeList` function like this:
+```haskell
+describeList ls = "The list is " ++ what ls
+    where what [] = "empty."
+          what [x] = "a singleton list."
+          what xs = "a longer list."
 ```
 
 #### As-patterns
