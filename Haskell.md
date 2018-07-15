@@ -234,5 +234,49 @@ describeList ls = "The list is " ++ what ls
           what xs = "a longer list."
 ```
 
+### Recursion
+
+#### Maximum in a list
+```haskell
+maximum' :: (Ord a) => [a] -> a
+maximum' [] = error "maximum of empty list!"
+maximum' [x] = x
+maximum' (x:xs) = max x (maximum' xs)
+```
+
+#### `reverse`
+```haskell
+reverse' :: [a] -> [a]
+reverse' [] = []
+reverse' (x:xs) = reverse' xs ++ [x]
+```
+
+#### `replicate`
+```haskell
+replicate' :: Int -> a -> [a]
+replicate' n x
+    | n <= 0 = []
+    | otherwise = x : replicate' (n-1) x
+```
+
+#### `take`
+```haskell
+take' :: (Num i, Ord i) => i -> [a] -> [a]
+take' n _
+    | n <= 0 = []
+take' _ [] = []
+take' n (x:xs) = x : take' (n-1) xs
+```
+
+#### Quicksort
+```haskell
+quicksort :: (Ord a) => [a] -> [a]
+quicksort [] = []
+quicksort (x:xs) =
+    let smallerOrEqual = [a | a <- xs, a <= x]
+        larger = [a | a <- xs, a > x]
+    in quicksort smallerOrEqual ++ [x] ++ quicksort larger
+```
+
 ## Resources
 - Miran Lipovača: Learn You a Haskell for Great Good!
