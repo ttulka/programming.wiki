@@ -26,7 +26,7 @@ doubleUs 2.3 34.2  -- 73.0
 
 Every function in Haskell officially takes only one parameter. All the functions that accepted multiple parameters are *curried functions*.
 ```
--- These functions are equivalent:
+-- These two calls are equivalent:
 max 4 5
 (max 4) 5
 ```
