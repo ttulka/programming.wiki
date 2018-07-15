@@ -53,7 +53,7 @@ doubleUs 4 9       -- 26
 doubleUs 2.3 34.2  -- 73.0
 ```
 
-#### Pattern Matching
+### Pattern Matching
 Pattern matching is used to specify patterns to which some data should conform and to deconstruct the data according to those patterns.
 ```haskell
 lucky :: Int -> String
@@ -74,7 +74,7 @@ first (x, _, _) = x
 first (1,2,3)  -- 1
 ```
 
-##### As-patterns
+#### As-patterns
 As-patterns allow you to break up an item according to a pattern, while still keeping a reference to the entire original item.
 ```haskell
 firstLetter "" = "Empty string, whoops!"
@@ -82,7 +82,7 @@ firstLetter myParam@(x:xs) = "The first letter of " ++ myParam ++ " is " ++ [x]
 firstLetter "Dracula" -- "The first letter of Dracula is D"
 ```
 
-##### Where
+#### Where
 ```haskell
 initials :: String -> String -> String
 initials firstname lastname = [f] ++ ". " ++ [l] ++ "."
@@ -90,7 +90,7 @@ where (f:_) = firstname
       (l:_) = lastname
 ```
 
-##### Expressions `let..in` 
+#### Expressions `let..in` 
 ```haskell
 cylinder :: Double -> Double -> Double
 cylinder r h =
