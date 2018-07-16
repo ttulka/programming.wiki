@@ -41,7 +41,9 @@ max4 5
 divideByTen :: (Floating a) => a -> a
 divideByTen = (/10)
 
-divideByTen 200 -- 20.0
+divideByTen 200  -- 20.0
+
+(/10) 200  -- 20.0
 ```
 
 ### If
