@@ -53,6 +53,14 @@ isUpperAlphanum 'A'  -- True
 isUpperAlphanum 'a'  -- False
 ```
 
+#### High-order functions
+```haskell
+applyTwice :: (a -> a) -> a -> a
+applyTwice f x = f (f x)
+
+applyTwice (+2) 1  -- 5
+```
+
 ### If
 - the `else` clause is mandatory
 ```haskell
