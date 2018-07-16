@@ -37,6 +37,12 @@ max4 = max 4
 max4 5
 5
 ```
+```
+divideByTen :: (Floating a) => a -> a
+divideByTen = (/10)
+
+divideByTen 200 -- 20.0
+```
 
 ### If
 - the `else` clause is mandatory
