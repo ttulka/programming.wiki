@@ -147,6 +147,37 @@ boomBangs [7..13]  -- ["BOOM!","BOOM!","BANG!","BANG!"]
 length' xs = sum [1 | _ <- xs]  -- underscore `_` is a temporary variable we don't care about
 ```
 
+#### Map
+```haskell
+map (+3) [1,2,3]                -- [4,5,6]
+map (++ "!") ["Bang", "Pow"]    -- ["Bang!","Pow!"]
+map (replicate 3) [3..5]        -- [[3,3,3],[4,4,4],[5,5,5]]
+map (map (^2)) [[1,2],[3,4,5]]  -- [[1,4],[9,16,25]] 
+```
+##### Mapping Functions with Multiple Parameters
+```haskell
+listOfFncs = map (*) [0..]  -- we will get back a list of functions
+(listOfFncs !! 4) 5
+-- Getting the element with the index 4 returns a function equivalent to (4*). 
+-- Then we just apply 5 to that function, which is the same as (4*) 5.
+```
+
+#### Filter
+```haskell
+filter (>3) [5,3,2,4]     -- [5,4]
+filter (==3) [1,2,3,4,5]  -- [3]
+filter (`elem` ['a'..'z']) "u LaUgH aT mE"  -- "uagam"
+filter (<15) (filter even [1..10])  -- [2,4,6,8,10]
+```
+```haskell
+quicksort :: (Ord a) => [a] -> [a]
+quicksort [] = []
+quicksort (x:xs) =
+    let smallerOrEqual = filter (<= x) xs
+        larger = filter (> x) xs
+    in quicksort smallerOrEqual ++ [x] ++ quicksort larger
+```
+
 ### Tuples
 Tuples are used to store several heterogeneous elements as a single value.
 ```haskell
