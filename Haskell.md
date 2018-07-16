@@ -45,6 +45,13 @@ divideByTen 200  -- 20.0
 
 (/10) 200  -- 20.0
 ```
+```
+isUpperAlphanum :: Char -> Bool
+isUpperAlphanum = (`elem` ['A'..'Z'])
+
+isUpperAlphanum 'A'  -- True
+isUpperAlphanum 'a'  -- False
+```
 
 ### If
 - the `else` clause is mandatory
