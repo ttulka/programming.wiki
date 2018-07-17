@@ -61,6 +61,29 @@ applyTwice f x = f (f x)
 applyTwice (+2) 1  -- 5
 ```
 
+### Lambdas
+*Lambdas* are anonymous functions that we use when we need a function only once. 
+- `\<parameters> -> <body>`
+```haskell
+map (\x -> x + 3) [1,2,3]  -- [4,5,6]
+-- is same as `map (+3) [1,6,3,2]`
+
+map (\(a,b) -> a + b) [(1,2),(3,5)]  -- [3,8]
+```
+```haskell
+-- These two functions are equivalent:
+addThree :: Int -> Int -> Int -> Int
+addThree x y z = x + y + z.
+
+addThree :: Int -> Int -> Int -> Int
+addThree' = \x -> \y -> \z -> x + y + z
+```
+- When ommiting parentheses, everything to the right of the arrow `->` belongs to the lambda.
+```haskell
+flip' :: (a -> b -> c) -> b -> a -> c
+flip' f = \x y -> f y x
+```
+
 ### If
 - the `else` clause is mandatory
 ```haskell
