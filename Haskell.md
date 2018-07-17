@@ -205,6 +205,8 @@ quicksort (x:xs) =
 #### Folds
 - Folds allow you to reduce a data structure (like a list) to a single value.
 - A fold takes a binary function (one that takes two parameters, such as + or div), a starting value (often called the accumulator ), and a list to fold up.
+- A right fold over the list [1,2,3], is essentially doing this: `f 1 (f 2 (f 3 acc))`
+
 ```haskell
 sum' :: (Num a) => [a] -> a
 sum' xs = foldl (\acc x -> acc + x) 0 xs
@@ -221,6 +223,25 @@ map' f xs = foldl (\acc x -> acc ++ [f x]) [] xs
 ```haskell
 elem' :: (Eq a) => a -> [a] -> Bool
 elem' y ys = foldr (\x acc -> if x == y then True else acc) False ys
+
+reverse' :: [a] -> [a]
+reverse' = foldl (\acc x -> x : acc) []
+
+product' :: (Num a) => [a] -> a
+product' = foldl (*) 1
+
+filter' :: (a -> Bool) -> [a] -> [a]
+filter' p = foldr (\x acc -> if p x then x : acc else acc) []
+
+last' :: [a] -> a
+last' = foldl1 (\_ x -> x)
+```
+
+##### `foldl` and `foldr1`
+- work much like `foldl` and `foldr`, except assume the first (resp. last) element to be the starting accumulator.
+```haskell
+maximum' :: (Ord a) => [a] -> a
+maximum' = foldl1 max
 ```
 
 ### Tuples
