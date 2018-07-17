@@ -212,6 +212,12 @@ sum' xs = foldl (\acc x -> acc + x) 0 xs
 
 sum' [1,2,3]  -- 6
 ```
+```haskell
+map' :: (a -> b) -> [a] -> [b]
+map' f xs = foldr (\x acc -> f x : acc) [] xs
+-- is much cheaper than the fold-left alternative:
+map' f xs = foldl (\acc x -> acc ++ [f x]) [] xs
+```
 
 ### Tuples
 Tuples are used to store several heterogeneous elements as a single value.
