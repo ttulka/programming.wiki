@@ -52,6 +52,7 @@ isUpperAlphanum = (`elem` ['A'..'Z'])
 isUpperAlphanum 'A'  -- True
 isUpperAlphanum 'a'  -- False
 ```
+Generally, a function like `foo a = bar b a`, can be rewrited as `foo = bar b` because of currying.
 
 #### High-order functions
 ```haskell
@@ -199,6 +200,17 @@ quicksort (x:xs) =
     let smallerOrEqual = filter (<= x) xs
         larger = filter (> x) xs
     in quicksort smallerOrEqual ++ [x] ++ quicksort larger
+```
+
+#### Folds
+- Folds allow you to reduce a data structure (like a list) to a single value.
+- A fold takes a binary function (one that takes two parameters, such as + or div), a starting value (often called the accumulator ), and a list to fold up.
+```haskell
+sum' :: (Num a) => [a] -> a
+sum' xs = foldl (\acc x -> acc + x) 0 xs
+-- alternatively `sum' = foldl (+) 0`
+
+sum' [1,2,3]  -- 6
 ```
 
 ### Tuples
