@@ -218,6 +218,10 @@ map' f xs = foldr (\x acc -> f x : acc) [] xs
 -- is much cheaper than the fold-left alternative:
 map' f xs = foldl (\acc x -> acc ++ [f x]) [] xs
 ```
+```haskell
+elem' :: (Eq a) => a -> [a] -> Bool
+elem' y ys = foldr (\x acc -> if x == y then True else acc) False ys
+```
 
 ### Tuples
 Tuples are used to store several heterogeneous elements as a single value.
