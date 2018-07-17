@@ -62,7 +62,7 @@ applyTwice f x = f (f x)
 applyTwice (+2) 1  -- 5
 ```
 
-### Lambdas
+#### Lambdas
 *Lambdas* are anonymous functions that we use when we need a function only once. 
 - `\<parameters> -> <body>`
 ```haskell
@@ -83,6 +83,31 @@ addThree' = \x -> \y -> \z -> x + y + z
 ```haskell
 flip' :: (a -> b -> c) -> b -> a -> c
 flip' f = \x y -> f y x
+```
+
+#### Function Application Operator `$`
+```haskel
+($) :: (a -> b) -> a -> b
+f $ x = f x
+```
+Function application with a space is left-associative (so `f a b c` is the same as `((f a) b) c)`, while function application with `$` is right-associative.
+- `$` function has the **lowest precedence**:
+```haskell
+sum (map sqrt [1..130])
+sqrt (3 + 4 + 9)
+-- could be rewitten as:
+sum $ map sqrt [1..130]
+sqrt $ 3 + 4 + 9
+```
+- `$` function is **right-associative**: `f $ g $ x` is equivalent to `f $ (g $ x)`:
+```haskell
+sum (filter (> 10) (map (*2) [2..10]))
+-- could be rewitten as:
+sum $ filter (> 10) $ map (*2) [2..10]
+```
+- `$` lets us treat function application like just another function:
+```haskell
+map ($ 3) [(4+), (10*), (^2), sqrt]  -- [7.0,30.0,9.0,1.7320508075688772]
 ```
 
 ### If
@@ -242,6 +267,15 @@ last' = foldl1 (\_ x -> x)
 ```haskell
 maximum' :: (Ord a) => [a] -> a
 maximum' = foldl1 max
+```
+
+##### Scans
+The `scanl` and `scanr` functions are like folds, except they report all the intermediate accumulator states in the form of a list.
+```haskell
+scanl (+) 0 [1,2,3]  -- [0,1,3,6]
+scanr (+) 0 [1,2,3]  -- [6,5,3,0]
+
+scanl (flip (:)) [] [1,2,3]  -- [[],[1],[2,1],[3,2,1]]
 ```
 
 ### Tuples
