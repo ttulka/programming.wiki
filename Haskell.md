@@ -122,6 +122,11 @@ map (\xs -> negate (sum (tail xs))) [[1..5],[3..6]]  -- [-14,-15]
 map (negate . abs) [1,2,-3]
 map (negate . sum . tail) [[1..5],[3..6]]
 ```
+```haskell
+-- these lines are equivalent:
+sum (replicate 3 (max 1 2))  -- can be understood as `(sum . replicate 3) max 1 2`
+sum . replicate 3 $ max 1 2
+```
 
 ### If
 - the `else` clause is mandatory
