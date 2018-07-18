@@ -110,6 +110,19 @@ sum $ filter (> 10) $ map (*2) [2..10]
 map ($ 3) [(4+), (10*), (^2), sqrt]  -- [7.0,30.0,9.0,1.7320508075688772]
 ```
 
+#### Function Composition `.`
+```
+(.) :: (b -> c) -> (a -> b) -> a -> c
+f . g = \x -> f (g x)
+```
+```haskell
+map (\x -> negate (abs x)) [1,2,-3]  -- [-1,-2,3]
+map (\xs -> negate (sum (tail xs))) [[1..5],[3..6]]  -- [-14,-15]
+-- is equivalent to:
+map (negate . abs) [1,2,-3]
+map (negate . sum . tail) [[1..5],[3..6]]
+```
+
 ### If
 - the `else` clause is mandatory
 ```haskell
