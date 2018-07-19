@@ -335,6 +335,22 @@ zip [1,2,3,4,5] ["a","b"] -- [(1,"a"),(2,"b")]
 zip ["a","b","c"] [1..]   -- [("a",1),("b",2),("c",3)]
 ```
 
+### Dictionaries (Association Lists)
+```haskell
+phoneBook = [("betty","555-2938"), ("bonnie","452-2928"), ("wendy","939-8282")]
+--
+findKey :: (Eq k) => k -> [(k, v)] -> v
+findKey key xs = snd . head . filter (\(k, v) -> key == k) $ xs
+
+findKey "wendy" phoneBook  -- "939-8282"
+findKey "diana" phoneBook  -- "*** Exception: head: empty list
+--
+findKey :: (Eq k) => k -> [(k, v)] -> Maybe v
+findKey key xs = foldr (\(k, v) acc -> if key == k then Just v else acc) Nothing xs
+
+findKey "wendy" phoneBook  -- Just "939-8282"
+findKey "diana" phoneBook  -- Nothing
+
 ### Pattern Matching
 Pattern matching is used to specify patterns to which some data should conform and to deconstruct the data according to those patterns.
 ```haskell
