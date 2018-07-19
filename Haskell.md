@@ -52,7 +52,14 @@ isUpperAlphanum = (`elem` ['A'..'Z'])
 isUpperAlphanum 'A'  -- True
 isUpperAlphanum 'a'  -- False
 ```
-Generally, a function like `foo a = bar b a`, can be rewrited as `foo = bar b` because of currying.
+Generally, a function like `foo a = bar b a`, can be rewrited as `foo = bar b` because of currying:
+```
+sum' :: (Num a) => [a] -> a
+sum' xs = foldl (+) 0 xs
+
+sum' :: (Num a) => [a] -> a
+sum' = foldl (+) 0
+```
 
 #### High-order functions
 ```haskell
