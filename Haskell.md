@@ -52,7 +52,7 @@ isUpperAlphanum = (`elem` ['A'..'Z'])
 isUpperAlphanum 'A'  -- True
 isUpperAlphanum 'a'  -- False
 ```
-Generally, a function like `foo a = bar b a`, can be rewrited as `foo = bar b` because of currying:
+Generally, a function like `foo a = bar b a`, can be rewrited as `foo = bar b` because of **currying**:
 ```haskell
 sum' :: (Num a) => [a] -> a
 sum' xs = foldl (+) 0 xs
@@ -133,6 +133,13 @@ map (negate . sum . tail) [[1..5],[3..6]]
 -- these lines are equivalent:
 sum (replicate 3 (max 1 2))  -- can be understood as `(sum . replicate 3) max 1 2`
 sum . replicate 3 $ max 1 2
+```
+
+##### Functions in *point-free style*
+Because of currying we can ommit the parameter in the function definition:
+```haskell
+fn x = ceiling (negate (tan (cos (max 50 x))))  -- definition with the parameter
+fn = ceiling . negate . tan . cos . max 50      -- definition in point-free style
 ```
 
 ### If
