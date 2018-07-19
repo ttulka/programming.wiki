@@ -139,7 +139,7 @@ sum . replicate 3 $ max 1 2
 Because of currying we can ommit the parameter in the function definition:
 ```haskell
 fn x = ceiling (negate (tan (cos (max 50 x))))  -- definition with the parameter
-fn = ceiling . negate . tan . cos . max 50      -- definition in point-free style
+fn = ceiling . negate . tan . cos . max 50      -- same function in point-free style
 ```
 
 ### If
