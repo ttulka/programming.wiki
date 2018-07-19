@@ -10,6 +10,7 @@ Haskell is a **purely functional statically typed lazy** programming language.
 :l <source-file-without-.hs-suffix>  -- load a source code
 :r                                   -- reload the file
 :t <expression>                      -- type of the expression
+:m + <module>,<module>,...           -- import modules
 ```
 
 ## Basics
