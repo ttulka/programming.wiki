@@ -506,6 +506,12 @@ quicksort "the quick brown fox jumps over the lazy dog"
 
 ## Standard Libraries
 
+### `Data.Char`
+```haskell
+digitToInt '2'  -- 2
+digitToInt 'A'  -- 10
+```
+
 ### `Data.List`
 ```haskell
 ord 'a'               -- 97
@@ -521,10 +527,15 @@ find (> 4) [1,2,3]    -- Nothing
 foldl' (+) 0 (replicate 1000000 1)  -- 1000000 (no stack overflow errors)
 ```
 
-### `Data.Char`
+### `Data.Map`
 ```haskell
-digitToInt '2'  -- 2
-digitToInt 'A'  -- 10
+fromList [("MS",1),("MS",2),("MS",3)]  -- fromList [("MS",3)]
+Map.lookup "betty" phoneBook           -- Just "555-2938"
+Map.lookup "diana" phoneBook           -- Nothing
+newBook = Map.insert "diana" "841-9021" phoneBook
+Map.lookup "diana" phoneBook           -- Just "841-9021"
+Map.size phoneBook                     -- 3
+Map.size newBook                       -- 4
 ```
 
 ## Resources
