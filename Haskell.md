@@ -488,5 +488,28 @@ quicksort "the quick brown fox jumps over the lazy dog"
 "        abcdeeefghhijklmnoooopqrrsttuuvwxyz"
 ```
 
+## Standard Libraries
+
+### `Data.List`
+```haskell
+ord 'a'               -- 97
+chr 97                -- 'a'
+words "hello world!"  -- ["hello","world!"]
+sort [2,3,1]          -- [1,2,3]
+tails "abc"           -- ["abc","bc","c",""]
+tails [1,2,3]         -- [[1,2,3],[2,3],[3],[]]
+isPrefixOf "ab" "abc" -- True
+any (> 4) [1,2,3]     -- False
+find (== 'a') "abc"   -- Just 'a'
+find (> 4) [1,2,3]    -- Nothing
+foldl' (+) 0 (replicate 1000000 1)  -- 1000000 (no stack overflow errors)
+```
+
+### `Data.Char`
+```haskell
+digitToInt '2'  -- 2
+digitToInt 'A'  -- 10
+```
+
 ## Resources
 - Miran Lipovača: Learn You a Haskell for Great Good!
