@@ -25,7 +25,7 @@ doubleUs 2.3 34.2  -- 73.0
 ```
 
 Every function in Haskell officially takes only one parameter. All the functions that accepted multiple parameters are *curried functions*.
-```
+```haskell
 -- :t max
 max :: Ord a => a -> a -> a  -- same as `a -> (a -> a)`
 
