@@ -37,7 +37,7 @@ max4 = max 4
 max4 5
 5
 ```
-```
+```haskell
 divideByTen :: (Floating a) => a -> a
 divideByTen = (/10)
 
@@ -45,7 +45,7 @@ divideByTen 200  -- 20.0
 
 (/10) 200  -- 20.0
 ```
-```
+```haskell
 isUpperAlphanum :: Char -> Bool
 isUpperAlphanum = (`elem` ['A'..'Z'])
 
@@ -53,7 +53,7 @@ isUpperAlphanum 'A'  -- True
 isUpperAlphanum 'a'  -- False
 ```
 Generally, a function like `foo a = bar b a`, can be rewrited as `foo = bar b` because of currying:
-```
+```haskell
 sum' :: (Num a) => [a] -> a
 sum' xs = foldl (+) 0 xs
 
