@@ -508,6 +508,21 @@ quicksort "the quick brown fox jumps over the lazy dog"
 ```haskell
 data Bool = False | True
 ```
+```haskell
+data Point = Point Float Float deriving (Show)
+data Shape = Circle Point Float | Rectangle Point Point deriving (Show)
+
+area :: Shape -> Float
+area (Circle _ r) = pi * r ^ 2
+area (Rectangle (Point x1 y1) (Point x2 y2)) = (abs $ x2 - x1) * (abs $ y2 - y1)
+
+area $ Circle (Point 0 0) 10                  -- 314.15927
+area $ Rectangle (Point 0 0) (Point 100 100)  -- 10000.0
+```
+```haskell
+baseRect :: Float -> Float -> Shape
+baseRect width height = Rectangle (Point 0 0) (Point width height)
+```
 
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
