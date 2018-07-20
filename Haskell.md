@@ -504,6 +504,11 @@ quicksort "the quick brown fox jumps over the lazy dog"
 "        abcdeeefghhijklmnoooopqrrsttuuvwxyz"
 ```
 
+## Data Types
+```haskell
+data Bool = False | True
+```
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
