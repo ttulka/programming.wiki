@@ -514,6 +514,14 @@ import Data.List hiding (nub)  -- all the functions except `nub`
 import qualified Data.Map      -- call the function by `Data.Map.nub`
 import qualified Data.Map as M -- call the function by `M.nub`
 ```
+### Export a Module
+```haskell
+module MyDir.MyModule (fce1, fce2, ...) where
+
+fce1 :: Num a => a -> a
+fce1 = (+) 2
+...
+```
 
 ## Standard Libraries
 
