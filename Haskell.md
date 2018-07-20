@@ -504,6 +504,17 @@ quicksort "the quick brown fox jumps over the lazy dog"
 "        abcdeeefghhijklmnoooopqrrsttuuvwxyz"
 ```
 
+## Modules
+A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
+
+```haskell
+import Data.List
+Data.List (nub, sort)          -- only functions `nub` and `sort`
+import Data.List hiding (nub)  -- all the functions except `nub`
+import qualified Data.Map      -- call the function by `Data.Map.nub`
+import qualified Data.Map as M -- call the function by `M.nub`
+```
+
 ## Standard Libraries
 
 ### `Data.Char`
