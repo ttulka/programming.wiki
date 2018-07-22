@@ -183,3 +183,4 @@ Today, &#955; calculus and recursive function theory are the backbones of functi
 - https://en.wikipedia.org/wiki/First-class_function
 - https://dzone.com/articles/whats-wrong-java-8-part-iv
 - https://medium.com/@johnmcclean/monoids-for-java-developers-98e2ba94f708
+- http://codon.com/programming-with-nothing
