@@ -548,7 +548,7 @@ describePerson guy  -- "Person Charles Bukowski is 74"
 data Maybe a = Just a | Nothing  -- the `a` here is the type parameter
 ```
 Depending on what we want this data type to hold when it's not `Nothing`, this type constructor can end up producing a type of `Maybe Int`, `Maybe Person`, and so on. No value can have a type of just `Maybe`, because that’s not a type—it's a type constructor.
-```
+```haskell
 Just "abc"     -- Just "abc"
 :t Just "abc"  -- Just "abc" :: Maybe [Char]
 
