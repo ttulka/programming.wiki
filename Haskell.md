@@ -524,6 +524,46 @@ baseRect :: Float -> Float -> Shape
 baseRect width height = Rectangle (Point 0 0) (Point width height)
 ```
 
+### Record Syntax
+```haskell
+data Person = Person { 
+    firstName :: String, 
+    lastName :: String,
+    age :: Int} deriving (Show)
+
+guy = Person "Charles" "Bukowski" 74  -- alternatively: 
+guy = Person{ age=74, lastName="Bukowski", firstName="Charles" }  -- any order
+
+firstName guy  -- "Charles" // the function is generated automatically
+
+describePerson :: Person -> String
+describePerson (Person {firstName = first, lastName = last, age = age}) =
+    "Person " ++ first ++ " " ++ last ++ " is " ++ show age 
+
+describePerson guy  -- "Person Charles Bukowski is 74"
+```
+
+### Type Parameters
+```haskell
+data Maybe a = Just a | Nothing  -- the `a` here is the type parameter
+```
+Depending on what we want this data type to hold when it's not `Nothing`, this type constructor can end up producing a type of `Maybe Int`, `Maybe Person`, and so on. No value can have a type of just `Maybe`, because that’s not a type—it's a type constructor.
+```
+Just "abc"     -- Just "abc"
+:t Just "abc"  -- Just "abc" :: Maybe [Char]
+
+Just 84        -- Just 84
+:t Just 84     -- Just 84 :: (Num a) => Maybe a
+
+Just 1 :: Maybe Double  -- Just 1.0
+
+:t Nothing     -- Nothing :: Maybe a
+```
+We say that a type is *concrete* if it doesn’t take any type parameters at all (like `Int` or `Bool`), or if it takes type parameters and they’re all filled up (like `Maybe Char`). If you have some value, its type is always a concrete type.
+```haskell
+data IntMaybe = INothing | IJust Int
+```
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
