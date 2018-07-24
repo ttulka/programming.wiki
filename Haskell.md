@@ -634,6 +634,9 @@ Node 2
     (Node 4 EmptyTree 
         (Node 5 EmptyTree EmptyTree)
     )
+
+treeElem 1 numsTree  -- True
+treeElem 8 numsTree  -- False
 ```
 
 ## Modules
