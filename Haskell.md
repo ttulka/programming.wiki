@@ -4,6 +4,7 @@ Haskell is a **purely functional statically typed lazy** programming language.
 - Haskell has *type inference*
 - you can’t set a variable to one value and then set it to something else later on
 - Haskell won’t execute functions until it needs to show you a result
+- Haskell doesn’t have a concept of pointers, just values
 
 ## GHCi
 ```
@@ -581,6 +582,58 @@ maxBound :: Day             -- Sunday
 succ Monday                 -- Tuesday
 pred Saturday               -- Friday
 [Thursday .. Saturday]      -- [Thursday,Friday,Saturday]
+```
+
+### Type Synonyms
+```haskell
+type String = [Char]
+```
+```haskell
+type PhoneNumber = String
+type Name = String
+type PhoneBook = [(Name, PhoneNumber)]
+```
+
+#### Parameterizing Type Synonyms
+```haskell
+type AssocList k v = [(k, v)]
+```
+```haskell
+data Either a b = Left a | Right b 
+    deriving (Eq, Ord, Read, Show)
+
+Right 20     -- Right 20
+:t Left 'a'  -- Left 'a' :: Either Char b
+```
+
+#### Recursive Data Structures
+```haskell
+data Tree a = EmptyTree | Node a (Tree a) (Tree a) deriving (Show)
+
+singleton :: a -> Tree a
+singleton x = Node x EmptyTree EmptyTree
+
+treeInsert :: (Ord a) => a -> Tree a -> Tree a
+treeInsert x EmptyTree = singleton x
+treeInsert x (Node a left right)
+    | x == a = Node x left right
+    | x < a = Node a (treeInsert x left) right
+    | x > a = Node a left (treeInsert x right)
+
+treeElem :: (Ord a) => a -> Tree a -> Bool
+treeElem x EmptyTree = False
+treeElem x (Node a left right)
+    | x == a = True
+    | x < a = treeElem x left
+    | x > a = treeElem x right
+
+numsTree = foldr treeInsert EmptyTree [1,5,4,2]
+numsTree
+Node 2 
+    (Node 1 EmptyTree EmptyTree) 
+    (Node 4 EmptyTree 
+        (Node 5 EmptyTree EmptyTree)
+    )
 ```
 
 ## Modules
