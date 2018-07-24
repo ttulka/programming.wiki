@@ -564,6 +564,25 @@ We say that a type is *concrete* if it doesn’t take any type parameters at all
 data IntMaybe = INothing | IJust Int
 ```
 
+### Derived Instances
+Classes in Haskell are defining a behavior. First we create our type and then we make it an instance of a class depending what behavior we need.
+```haskell
+data Day = Monday | Tuesday | Wednesday | Thursday | Friday | Saturday | Sunday
+    deriving (Eq, Ord, Show, Read, Bounded, Enum)
+
+Wednesday                   -- Wednesday
+show Wednesday              -- "Wednesday"
+read "Wednesday" :: Day     -- Wednesday
+Saturday == Sunday          -- False
+Saturday > Friday           -- True
+Monday `compare` Wednesday  -- LT
+minBound :: Day             -- Monday
+maxBound :: Day             -- Sunday
+succ Monday                 -- Tuesday
+pred Saturday               -- Friday
+[Thursday .. Saturday]      -- [Thursday,Friday,Saturday]
+```
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
