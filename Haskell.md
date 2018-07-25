@@ -695,6 +695,21 @@ We use `==` on the contents of the `Maybe`, so we have the assurance that what t
 (==) :: (Eq m) => Maybe m -> Maybe m -> Bool  -- okay
 ```
 
+### Funktors
+The `Functor` type class is for things that can be mapped over (e.g. list).
+```haskell
+class Functor f where
+    fmap :: (a -> b) -> f a -> f b
+```
+`fmap` takes a function from one type to another and a functor value applied with one type and returns a functor value applied with another type.
+```haskell
+-- `map` is a `fmap` that works only on lists:
+map :: (a -> b) -> [a] -> [b]
+-- the list's instance of the Functor type class:
+instance Functor [] where
+    fmap = map
+```
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
