@@ -639,6 +639,62 @@ treeElem 1 numsTree  -- True
 treeElem 8 numsTree  -- False
 ```
 
+### Type Classes
+```haskell
+-- define a new type class:
+class Eq a where
+    (==) :: a -> a -> Bool
+    (/=) :: a -> a -> Bool
+    x == y = not (x /= y)
+    x /= y = not (x == y)
+
+-- create an instance of that class:
+data TrafficLight = Red | Yellow | Green
+
+instance Eq TrafficLight where
+    Red == Red = True
+    Green == Green = True
+    Yellow == Yellow = True
+    _ == _ = False
+
+Red == Red     -- True
+Red == Yellow  -- False
+
+Red  -- error: No instance for (Show TrafficLight)
+
+instance Show TrafficLight where
+    show Red = "Red light"
+    show Yellow = "Yellow light"
+    show Green = "Green light"
+
+Red  -- Red light
+```
+Because `==` was defined in terms of `/=` and vice versa in the class declaration, we needed to overwrite only one of them in the instance declaration.
+
+#### Subclassing
+```haskell
+class (Eq a) => Num a where
+    ...
+```
+This is just like writing `class Num a where`, but we state that our type a must be an instance of `Eq`.
+That’s all there is to subclassing — it’s just a class constraint on a class declaration!
+
+#### Parameterized Types As Instances of Type Classes
+For example `Maybe` is not a concrete type, it's a type constructor that takes one parameter and then *produces* a concrete type (so you can't have a function of the type `a -> Maybe`, but it's okay to have `a -> Maybe a` or `Maybe Int -> Maybe String`).
+```haskell
+-- instance Eq Maybe where -- doesn't compile
+-- make all types of the form `Maybe something` an instance of `Eq`:
+instance (Eq m) => Eq (Maybe m) where
+    Just x == Just y = x == y
+    Nothing == Nothing = True
+    _ == _ = False
+```
+We use `==` on the contents of the `Maybe`, so we have the assurance that what the `Maybe` contains can be used with `Eq` - that's why we needed to add the class constraint.
+```haskell
+-- (==) :: Maybe -> Maybe -> Bool  -- doesn’t make much sense
+(==) :: (Eq m) => Maybe m -> Maybe m -> Bool  -- okay
+```
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
