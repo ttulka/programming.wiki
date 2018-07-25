@@ -709,6 +709,28 @@ map :: (a -> b) -> [a] -> [b]
 instance Functor [] where
     fmap = map
 ```
+Here’s how `Maybe` is a functor:
+```haskell
+instance Functor Maybe where
+    fmap f (Just x) = Just (f x)
+    fmap f Nothing = Nothing
+-- If it’s an empty value of Nothing, then just return a Nothing.
+-- If it’s a single value packed in a `Just`, then we apply the function on the contents of the `Just`
+
+fmap (*2) Nothing     -- Nothing
+fmap (*2) (Just 200)  -- Just 400
+```
+We wrote `instance Functor Maybe where` instead of `instance Functor (Maybe m) where` because a functor wants a type constructor that takes one type, and not a concrete type.
+
+The `Functor` type class wants a type constructor that takes only one type parameter, but `Either` takes two - we’ll partially apply Either by feeding it only one parameter, so that it has one free parameter:
+```haskell
+data Either a b = Left a | Right b
+
+instance Functor (Either a) where
+    fmap f (Right x) = Right (f x)
+    fmap f (Left x) = Left x
+```
+We can think of the `Left` part as sort of an empty box with an error message written on the side telling us why it’s empty.
 
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
