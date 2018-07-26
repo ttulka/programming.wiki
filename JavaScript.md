@@ -466,6 +466,23 @@ console.log(a.indexOf('1')); // -1, 'q' is not found
 [1,2,3,4,5].some(x => x > 2)   // true
 [1,2,3,4,5].every(x => x > 2)  // false
 ```
+```javascript
+// takes functions as parameters, each function takes x as a parameter
+// await for the promise `y` and apply the next function (`f`)
+// the result becomes the next `y`
+const asyncPipe = (...fns) => x => (
+  fns.reduce(async (y, f) => f(await y), x)
+)
+const uploadFiles = asyncPipe(
+  readUser,
+  getFolderInfo,
+  haveWriteAccess,
+  uploadToFolder
+)
+uploadFiles({user, folder, files})  // a composited param `x` (merged params for all the functions)
+  .then(log)
+```
+
 ### Maps and Sets (ES6)
 ```javascript
 var founders = new Map();
