@@ -11,6 +11,7 @@ Haskell is a **purely functional statically typed lazy** programming language.
 :l <source-file-without-.hs-suffix>  -- load a source code
 :r                                   -- reload the file
 :t <expression>                      -- type of the expression
+:k <type>                            -- kind of the type
 :m + <module>,<module>,...           -- import modules
 ```
 
@@ -732,6 +733,24 @@ instance Functor (Either a) where
     fmap f (Left x) = Left x
 ```
 We can think of the `Left` part as sort of an empty box with an error message written on the side telling us why it’s empty.
+
+### Kinds
+A kind is more or less the *type of a type*.
+- * indicates that the type is a concrete type
+- concrete type is a type that doesn’t take any type parameters
+- values can have only types that are concrete types
+```haskell
+:k Int  -- Int :: *
+
+-- `Maybe` type constructor takes one concrete type (like Int) and returns a concrete type (like Maybe Int):
+:k Maybe      -- Maybe :: * -> *
+:k Maybe Int  -- Maybe Int :: *
+
+-- Either takes two concrete types as type parameters to produce a concrete type:
+:k Either             -- Either :: * -> * -> *
+:k Either Int         -- Either String :: * -> *
+:k Either String Int  -- Either String Int :: *
+```
 
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
