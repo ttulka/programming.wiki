@@ -564,6 +564,7 @@ We say that a type is *concrete* if it doesn’t take any type parameters at all
 ```haskell
 data IntMaybe = INothing | IJust Int
 ```
+Like functions, type constructors can be partially applied.
 
 ### Derived Instances
 Classes in Haskell are defining a behavior. First we create our type and then we make it an instance of a class depending what behavior we need.
