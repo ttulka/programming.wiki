@@ -748,8 +748,8 @@ A kind is more or less the *type of a type*.
 
 -- Either takes two concrete types as type parameters to produce a concrete type:
 :k Either             -- Either :: * -> * -> *
-:k Either Int         -- Either String :: * -> *
-:k Either String Int  -- Either String Int :: *
+:k Either Int         -- Either Int :: * -> *
+:k Either Int String  -- Either Int String :: *
 ```
 
 ## Modules
