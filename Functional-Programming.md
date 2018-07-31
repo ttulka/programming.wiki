@@ -185,3 +185,4 @@ Today, &#955; calculus and recursive function theory are the backbones of functi
 - https://medium.com/@johnmcclean/monoids-for-java-developers-98e2ba94f708
 - http://codon.com/programming-with-nothing
 - https://medium.com/javascript-scene/composing-software-an-introduction-27b72500d6ea
+- https://www.youtube.com/watch?v=449j7oKQVkc
