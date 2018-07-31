@@ -131,6 +131,63 @@ personMap.find("Name")
    .ifPresent(ThisClass::process);
 ```
 
+## Monads
+ 
+- **Monadic value**: wraps a value with a context that talks to the *composer* and possibly accumulates state
+- **Mondaic function**: a pure function returning a *monadic value*
+- **Composer**: a pure function that composes a *monadic value* with a *monadic function*
+
+### Monad Examples
+
+#### The `[]` Monad: *Counter* 
+```
+[x, n]
+
+f(x): x -> [y, k]
+
+[x, n] ([]) f -> [y, k + n]
+```
+```
+f()  = [3, 1]
+g(x) = [x + 1, 2]
+h(x) = [x * 2, 3]
+
+f ([]) g ([]) h  ==>  [8, 6]
+```
+
+#### The `<>` Monad: *Exception*
+```
+<x, E>  (E: success|error)
+
+f(x): x -> <y, E>
+
+<x, E> (<>) f -> success: f(x) | error: <_, error> 
+```
+```
+f(x) = <3, success>
+g(x) = <_, error>
+h(x) = <x * 2, success>
+
+f (<>) g (<>) h  ==>  <_, error>
+f (<>) h         ==>  <6, success> 
+```
+#### The `{]` Monad: *IO*
+```
+{op, x}  (op: print|read|noop)
+
+f(x): x -> {op', y}
+
+{op, x} ({}) f -> print: print x, f(_) | read: read r, f(r) | noop: f(x) 
+```
+```
+p()  = {print, "What's your name?"}
+r()  = {read, _}
+f(x) = {print, "Hello, " + x + "!"}
+
+p ({}) r ({}) f
+```
+Any function that wants to call an IO sequence has to return such an expression as its return value all the way up to the main function of the program and the runtime evaluates it lazily.
+
 ## Design Patterns in Functional Languages
 **Template Method**
 ```groovy
