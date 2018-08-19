@@ -888,5 +888,32 @@ main = forever $ do
     putStrLn $ map toUpper l
 ```
 
+`getContents` reads everything from the standard input until it encounters an end-of-file character. It does lazy I/O.
+```haskell
+import Data.Char
+
+main = do
+    contents <- getContents
+    putStr $ map toUpper contents
+```
+`interact` takes a function of type `String -> String` as a parameter and returns an I/O action that will take some input, run that function on it, and then print out the function’s result.
+```haskell
+main = interact shortLinesOnly
+
+shortLinesOnly :: String -> String
+shortLinesOnly = unlines . filter (\line -> length line < 10) . lines
+```
+
+### Files
+```haskell
+import System.IO
+
+main = do
+    handle <- openFile "data.txt" ReadMode
+    contents <- hGetContents handle
+    putStr contents
+    hClose handle
+```
+
 ## Resources
 - Miran Lipovača: Learn You a Haskell for Great Good!
