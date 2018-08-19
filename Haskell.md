@@ -14,6 +14,9 @@ Haskell is a **purely functional statically typed lazy** programming language.
 :k <type>                            -- kind of the type
 :m + <module>,<module>,...           -- import modules
 ```
+```
+ghc --make <source-file-without-.hs-suffix>  -- compile a program    
+```
 
 ## Basics
 
@@ -803,6 +806,52 @@ newBook = Map.insert "diana" "841-9021" phoneBook
 Map.lookup "diana" phoneBook           -- Just "841-9021"
 Map.size phoneBook                     -- 3
 Map.size newBook                       -- 4
+```
+
+## Input and Output
+```haskell
+:t putStrLn  -- putStrLn :: String -> IO ()
+```
+By putting I/O actions together with `do` syntax, we glued them into one I/O action:
+**helloworld.hs**
+```haskell
+main = do
+    putStrLn "Hello, what's your name?"
+    name <- getLine
+    putStrLn ("Hey " ++ name ++ ", you rock!")
+```
+- If we’re taking data out of an I/O action, we can take it out only when we’re inside another I/O action.
+- To get the value out of an I/O action, you must perform it inside another I/O action by binding it to a name with `<-`
+
+### `return`
+In Haskell (and in I/O actions specifically), `return` makes an I/O action out of a pure value.
+- using `return` doesn’t cause the I/O do block to end in execution
+- `return` is sort of the opposite of `<-`
+
+### I/O Functions
+
+```haskell
+putStr "Hey, "
+putStr "I'm "
+putStrLn "Andy!"
+
+putChar 't'
+
+print True     -- True
+print 2        -- 2
+print "haha"   -- "haha"
+print 3.2      -- 3.2
+print [3,4,3]  -- [3,4,3]
+
+print $ map (++"!") ["hey","ho"]  -- ["hey!","ho!"]
+```
+`when` takes a `Bool` and an I/O action, and if that value is `True`, it returns the same I/O action that we supplied to it. If it’s `False`, it returns the `return ()` action, which doesn’t do anything.
+```haskell
+import Control.Monad
+main = do
+    input <- getLine
+    when (input == "SWORDFISH") $ do
+        putStrLn input
 ```
 
 ## Resources
