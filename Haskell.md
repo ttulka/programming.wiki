@@ -853,6 +853,40 @@ main = do
     when (input == "SWORDFISH") $ do
         putStrLn input
 ```
+`sequence` function takes a list of I/O actions and returns an I/O action that will perform those actions one after the other. The result that this I/O action yields will be a list of the results of all the I/O actions that were performed.
+```haskell
+main = do
+    rs <- sequence [getLine, getLine, getLine]
+    print rs
+```
+```haskell
+sequence $ map print [1,2,3,4,5]
+1
+2
+3
+4
+5
+[(),(),(),(),()]
+```
+`mapM` takes a function and a list, maps the function over the list, and then sequences it. 
+`mapM_` does the same thing, but it throws away the result later.
+```haskell
+mapM print [1,2,3]
+1
+2
+3
+[(),(),()]
+```
+`forever` function takes an I/O action and returns an I/O action that just repeats the I/O action it got forever.
+```haskell
+import Control.Monad
+import Data.Char
+
+main = forever $ do
+    putStr "Give me some input: "
+    l <- getLine
+    putStrLn $ map toUpper l
+```
 
 ## Resources
 - Miran Lipovača: Learn You a Haskell for Great Good!
