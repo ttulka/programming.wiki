@@ -244,3 +244,4 @@ Today, &#955; calculus and recursive function theory are the backbones of functi
 - https://medium.com/javascript-scene/composing-software-an-introduction-27b72500d6ea
 - https://www.youtube.com/watch?v=449j7oKQVkc
 - https://amp.reddit.com/r/scala/comments/8ygjcq/can_someone_explain_to_me_the_benefits_of_io
+- http://degoes.net/articles/fp-is-not-the-answer
