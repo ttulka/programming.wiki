@@ -171,7 +171,7 @@ h(x) = <x * 2, success>
 f (<>) g (<>) h  ==>  <_, error>
 f (<>) h         ==>  <6, success> 
 ```
-#### The `{]` Monad: *IO*
+#### The `{}` Monad: *IO*
 ```
 {op, x}  (op: print|read|noop)
 
