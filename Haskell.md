@@ -906,6 +906,11 @@ shortLinesOnly = unlines . filter (\line -> length line < 10) . lines
 
 ### Files
 ```haskell
+openFile :: FilePath -> IOMode -> IO Handle
+type FilePath = String
+data IOMode = ReadMode | WriteMode | AppendMode | ReadWriteMode
+```
+```haskell
 import System.IO
 
 main = do
@@ -913,6 +918,61 @@ main = do
     contents <- hGetContents handle
     putStr contents
     hClose handle
+```
+```haskell
+// `withFile` makes sure that the file handle gets closed.
+withFile :: FilePath -> IOMode -> (Handle -> IO a) -> IO a
+```
+```haskell
+import System.IO
+main = do
+    withFile "girlfriend.txt" ReadMode (\handle -> do
+        contents <- hGetContents handle
+        putStr contents)
+```
+```haskell
+readFile :: FilePath -> IO String
+writeFile :: FilePath -> String -> IO ()
+```
+```haskell
+import System.IO
+import Data.Char
+
+main = do
+    contents <- readFile "data.txt"
+    writeFile "data.txt" (map toUpper contents)
+```
+```haskell
+import System.IO
+
+main = do
+    todoItem <- getLine
+    appendFile "todo.txt" (todoItem ++ "\n")
+```
+
+### Exceptions
+```haskell
+bracket :: IO a -> (a -> IO b) -> (a -> IO c) -> IO c
+```
+```haskell
+withFile :: FilePath -> IOMode -> (Handle -> IO a) -> IO a
+withFile name mode f = bracket (openFile name mode)
+    (\handle -> hClose handle)
+    (\handle -> f handle)
+```
+
+### Program Arguments
+```haskell
+import System.Environment
+import Data.List
+
+main = do
+    args <- getArgs
+    progName <- getProgName
+    putStrLn "The arguments are:"
+    mapM putStrLn args
+    putStrLn "The program name is:"
+    putStrLn progName
 ```
 
 ## Resources
