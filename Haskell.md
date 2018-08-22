@@ -739,7 +739,7 @@ We can think of the `Left` part as sort of an empty box with an error message wr
 
 ### Kinds
 A kind is more or less the *type of a type*.
-- * indicates that the type is a concrete type
+- `*` indicates that the type is a concrete type
 - concrete type is a type that doesn’t take any type parameters
 - values can have only types that are concrete types
 ```haskell
