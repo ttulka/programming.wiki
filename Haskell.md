@@ -772,6 +772,13 @@ f <$> x = fmap f x
 (++) <$> Just "hey" <*> Just "ho"  -- Just "heyho"
 ```
 
+##### Applicative Functor Laws
+- `pure f <*> x = fmap f x`
+- `pure id <*> v = v`
+- `pure (.) <*> u <*> v <*> w = u <*> (v <*> w)`
+- `pure f <*> pure x = pure (f x)`
+- `u <*> pure y = pure ($ y) <*> u`
+
 ### Kinds
 A kind is more or less the *type of a type*.
 - `*` indicates that the type is a concrete type
