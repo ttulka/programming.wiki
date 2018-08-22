@@ -700,6 +700,24 @@ We use `==` on the contents of the `Maybe`, so we have the assurance that what t
 (==) :: (Eq m) => Maybe m -> Maybe m -> Bool  -- okay
 ```
 
+### Kinds
+A kind is more or less the *type of a type*.
+- `*` indicates that the type is a concrete type
+- concrete type is a type that doesn’t take any type parameters
+- values can have only types that are concrete types
+```haskell
+:k Int  -- Int :: *
+
+-- `Maybe` type constructor takes one concrete type (like Int) and returns a concrete type (like Maybe Int):
+:k Maybe      -- Maybe :: * -> *
+:k Maybe Int  -- Maybe Int :: *
+
+-- Either takes two concrete types as type parameters to produce a concrete type:
+:k Either             -- Either :: * -> * -> *
+:k Either Int         -- Either Int :: * -> *
+:k Either Int String  -- Either Int String :: *
+```
+
 ### Functors
 The `Functor` type class is for things that can be mapped over (e.g. list).
 ```haskell
@@ -772,30 +790,15 @@ f <$> x = fmap f x
 (++) <$> Just "hey" <*> Just "ho"  -- Just "heyho"
 ```
 
+### Monads
+Monads are just beefed-up applicative functors, much like applicative functors are beefed-up functors.
+
 ##### Applicative Functor Laws
 - `pure f <*> x = fmap f x`
 - `pure id <*> v = v`
 - `pure (.) <*> u <*> v <*> w = u <*> (v <*> w)`
 - `pure f <*> pure x = pure (f x)`
 - `u <*> pure y = pure ($ y) <*> u`
-
-### Kinds
-A kind is more or less the *type of a type*.
-- `*` indicates that the type is a concrete type
-- concrete type is a type that doesn’t take any type parameters
-- values can have only types that are concrete types
-```haskell
-:k Int  -- Int :: *
-
--- `Maybe` type constructor takes one concrete type (like Int) and returns a concrete type (like Maybe Int):
-:k Maybe      -- Maybe :: * -> *
-:k Maybe Int  -- Maybe Int :: *
-
--- Either takes two concrete types as type parameters to produce a concrete type:
-:k Either             -- Either :: * -> * -> *
-:k Either Int         -- Either Int :: * -> *
-:k Either Int String  -- Either Int String :: *
-```
 
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
