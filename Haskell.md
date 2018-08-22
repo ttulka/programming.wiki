@@ -764,6 +764,13 @@ pure (+) <*> Just 3 <*> Just 5   -- Just 8
 pure (+) <*> Nothing <*> Just 5  -- Nothing 
 pure (+) <*> Just 3 <*> Nothing  -- Nothing
 ```
+`Control.Applicative` exports a function called `<$>`, which is just fmap as an infix operator:
+```haskell
+(<$>) :: (Functor f) => (a -> b) -> f a -> f b
+f <$> x = fmap f x
+
+(++) <$> Just "hey" <*> Just "ho"  -- Just "heyho"
+```
 
 ### Kinds
 A kind is more or less the *type of a type*.
