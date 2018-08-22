@@ -742,6 +742,29 @@ We can think of the `Left` part as sort of an empty box with an error message wr
 functor value. `fmap id = id`
 2. composing two functions and then mapping the resulting function over a functor should be the same as first mapping one function over the functor and then mapping the other one. `fmap (f . g) = fmap f . fmap g`
 
+#### Applicative Functor
+`Applicative` type class, in the `Control.Applicative` module defines two functions: `pure` and `<*>`.
+```haskell
+class (Functor f) => Applicative f where
+    pure :: a -> f a
+    (<*>) :: f (a -> b) -> f a -> f b
+```
+`Applicative` instance implementation for `Maybe`:
+```haskell
+instance Applicative Maybe where
+    pure = Just
+    Nothing <*> _ = Nothing
+    (Just f) <*> something = fmap f something
+
+Just (+3) <*> Just 9          -- Just 12
+pure (+3) <*> Just 9          -- Just 12
+Just (++"hahah") <*> Nothing  -- Nothing
+
+pure (+) <*> Just 3 <*> Just 5   -- Just 8
+pure (+) <*> Nothing <*> Just 5  -- Nothing 
+pure (+) <*> Just 3 <*> Nothing  -- Nothing
+```
+
 ### Kinds
 A kind is more or less the *type of a type*.
 - `*` indicates that the type is a concrete type
