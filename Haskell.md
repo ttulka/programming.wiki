@@ -700,7 +700,7 @@ We use `==` on the contents of the `Maybe`, so we have the assurance that what t
 (==) :: (Eq m) => Maybe m -> Maybe m -> Bool  -- okay
 ```
 
-### Funktors
+### Functors
 The `Functor` type class is for things that can be mapped over (e.g. list).
 ```haskell
 class Functor f where
