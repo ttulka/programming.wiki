@@ -737,6 +737,11 @@ instance Functor (Either a) where
 ```
 We can think of the `Left` part as sort of an empty box with an error message written on the side telling us why it’s empty.
 
+#### Funktors Laws
+1. if we map the id function over a functor value, the functor value that we get back should be the same as the original
+functor value. `fmap id = id`
+2. composing two functions and then mapping the resulting function over a functor should be the same as first mapping one function over the functor and then mapping the other one. `fmap (f . g) = fmap f . fmap g`
+
 ### Kinds
 A kind is more or less the *type of a type*.
 - `*` indicates that the type is a concrete type
