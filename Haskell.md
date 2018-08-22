@@ -793,6 +793,35 @@ f <$> x = fmap f x
 ### Monads
 Monads are just beefed-up applicative functors, much like applicative functors are beefed-up functors.
 
+Monads are a natural extension of applicative functors, and they provide a solution to the following problem: If we have a value with a context, `m a`, how do we apply to it a function that takes a normal `a` and returns a value with a context? In other words, how do we apply a function of type `a -> m b` to a value of type `m a`? Essentially, we want this function:
+```haskell
+(>>=) :: (Monad m) => m a -> (a -> m b) -> m b  -- `>>=` function is called *bind*.
+```
+```haskell
+class Monad m where
+    return :: a -> m a                  -- pure function
+
+    (>>=) :: m a -> (a -> m b) -> m b   -- bind function
+
+    (>>) :: m a -> m b -> m b
+    x >> y = x >>= \_ -> y
+
+    fail :: String -> m a
+    fail msg = error msg
+```
+`Maybe` is an instance of `Monad`:
+```haskell
+instance Monad Maybe where
+    return x = Just x
+    Nothing >>= f = Nothing
+    Just x >>= f = f x
+    fail _ = Nothing
+
+return "WHAT" :: Maybe String   -- Just "WHAT"
+Just 9 >>= \x -> return (x*10)  -- Just 90
+Nothing >>= \x -> return (x*10) -- Nothing
+```
+
 ##### Applicative Functor Laws
 - `pure f <*> x = fmap f x`
 - `pure id <*> v = v`
