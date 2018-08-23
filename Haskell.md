@@ -868,6 +868,25 @@ fail msg = error msg
 fail _ = Nothing
 ```
 
+#### Monad Laws
+##### Left Identity
+If we take a value, put it in a default context with `return`, and then feed it to a function by using `>>=`, that’s the same as just taking the value and applying the function to it.
+- `return x >>= f` is same as `f x`.
+```haskell
+return 3 >>= (\x -> Just (x+100000))  -- Just 100003
+(\x -> Just (x+100000)) 3  -- Just 100003
+```
+##### Right Identity
+If we have a monadic value and we use `>>=` to feed it to `return`, the result is our original monadic value.
+- `m >>= return` is same as just `m`
+```haskell
+Just "abc" >>= (\x -> return x)  -- Just "abc"
+```
+##### Associativity
+When we have a chain of monadic function applications with `>>=`, it shouldn’t matter how they’re nested.
+- doing `(m >>= f) >>= g` is just like doing `m >>= (\x -> f x >>= g)`
+When we look at the law as a law of compositions, it states that `f <=< (g <=< h)` should be the same as `(f <=< g) <=< h`.
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
