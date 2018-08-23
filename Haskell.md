@@ -830,6 +830,43 @@ Nothing >>= \x -> return (x*10) -- Nothing
 ```
 
 #### `do` Notation
+For gluing together monadic values in sequence.
+```haskell
+foo :: Maybe String
+foo = Just 3 >>= (\x -> Just "!" >>= (\y -> Just (show x ++ y)))
+-- is the same as:
+
+foo :: Maybe String
+foo = do
+    x <- Just 3
+    y <- Just "!"
+    Just (show x ++ y)
+
+foo  -- Just "3!"
+```
+`do` expressions are just different syntax for chaining monadic values.
+- In a `do` expression, every line that isn’t a `let` line is a monadic value
+- To inspect its result, we use `<-` (except the last monadic value)
+
+##### Pattern Matching
+In `do` notation, when we bind monadic values to names, we can utilize pattern matching, just as in `let` expressions and function parameters:
+```haskell
+justH :: Maybe Char
+justH = do
+    (x:xs) <- Just "hello"
+    return x
+```
+
+##### Failures
+When pattern matching fails in a `do` expression, the fail function (part of the `Monad` type class) enables it to result in a failure in the context of the current monad, instead of making the program crash.
+```haskell
+-- the default implementation does make the program crash
+fail :: (Monad m) => String -> m a
+fail msg = error msg
+```haskell
+-- implementation for `Maybe` ignores the error message and makes a `Nothing`:
+fail _ = Nothing
+```
 
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
