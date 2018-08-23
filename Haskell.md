@@ -790,6 +790,13 @@ f <$> x = fmap f x
 (++) <$> Just "hey" <*> Just "ho"  -- Just "heyho"
 ```
 
+##### Applicative Functor Laws
+- `pure f <*> x = fmap f x`
+- `pure id <*> v = v`
+- `pure (.) <*> u <*> v <*> w = u <*> (v <*> w)`
+- `pure f <*> pure x = pure (f x)`
+- `u <*> pure y = pure ($ y) <*> u`
+
 ### Monads
 Monads are just beefed-up applicative functors, much like applicative functors are beefed-up functors.
 
@@ -822,12 +829,7 @@ Just 9 >>= \x -> return (x*10)  -- Just 90
 Nothing >>= \x -> return (x*10) -- Nothing
 ```
 
-##### Applicative Functor Laws
-- `pure f <*> x = fmap f x`
-- `pure id <*> v = v`
-- `pure (.) <*> u <*> v <*> w = u <*> (v <*> w)`
-- `pure f <*> pure x = pure (f x)`
-- `u <*> pure y = pure ($ y) <*> u`
+#### `do` Notation
 
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
