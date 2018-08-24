@@ -887,6 +887,38 @@ When we have a chain of monadic function applications with `>>=`, it shouldn’t
 - doing `(m >>= f) >>= g` is just like doing `m >>= (\x -> f x >>= g)`
 When we look at the law as a law of compositions, it states that `f <=< (g <=< h)` should be the same as `(f <=< g) <=< h`.
 
+#### Monadic Functions
+```haskell
+liftM :: (Monad m) => (a -> b) -> m a -> m b  -- pretty like `fmap`
+liftM f m = m >>= (\x -> return (f x))
+
+liftM (*3) (Just 8)  -- Just 24
+```
+```haskell
+join :: (Monad m) => m (m a) -> m a  -- flatts monadic values
+join mm = do
+    m <- mm
+    m
+
+join (Just (Just 9))  -- Just 9
+join (Just Nothing)   -- Nothing
+join Nothing          -- Nothing
+```
+```haskell
+filterM :: (Monad m) => (a -> m Bool) -> [a] -> m [a]
+```
+```haskell
+foldM :: (Monad m) => (a -> b -> m a) -> a -> [b] -> m a
+
+binSmalls :: Int -> Int -> Maybe Int
+binSmalls acc x
+    | x > 9 = Nothing
+    | otherwise = Just (acc + x)
+
+foldM binSmalls 0 [2,8,3,1]   -- Just 14
+foldM binSmalls 0 [2,11,3,1]  -- Nothing
+```
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
