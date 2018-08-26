@@ -47,7 +47,7 @@ var a
 console.log(a)  // 2
 ```
 ```javascript
-console.log(a)  // ReferenceError
+console.log(a)  // undefined
 var a = 2
 ```
 
