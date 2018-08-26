@@ -39,6 +39,18 @@ prints:
 3 c false
 3 a true
 ```
+
+#### Hoisting
+```javascript 
+a = 2
+var a
+console.log(a)  // 2
+```
+```javascript
+console.log(a)  // ReferenceError
+var a = 2
+```
+
 #### Special values `null` and `undefined`
 Absence of meaningful values is indicated by two special values — `null`, when the non-value is deliberate, and `undefined`, when the value is not assigned to the variable yet.
 ```
