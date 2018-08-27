@@ -684,6 +684,16 @@ Person.prototype.cry = function() { console.log("Crying"); }
 var bob = new Person()
 bob.cry()  // Crying
 ```
+```javascript
+var a = {v: "my value"}
+var b = Object.create(a)
+
+console.log(b.v)  // my value
+
+a.v = "updated"
+
+console.log(b.v)  // updated
+```
 ### Constructors
 ```javascript
 var Person = function(name) {
