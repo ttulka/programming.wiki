@@ -313,6 +313,19 @@ console.log(nc()); // 1
 console.log(nc()); // 2
 console.log(nc()); // 3
 ```
+```javascript
+var v = 1
+function a() {
+  function b() {
+    console.log(v)
+  }
+  return b
+}
+var f = a()
+f() // 1
+v = 2
+f() // 2
+```
 ##### Variable capturing quirks
 ```javascript
 for (var i = 0; i < 10; i++) {
