@@ -41,6 +41,7 @@ prints:
 ```
 
 #### Hoisting
+Wherever a var appears inside a scope, that declaration is taken to belong to the entire scope and accessible everywhere throughout.
 ```javascript 
 a = 2
 var a
@@ -49,6 +50,16 @@ console.log(a)  // 2
 ```javascript
 console.log(a)  // undefined
 var a = 2
+```
+```javascript
+var a = 2;
+foo();     // works because `foo()` declaration is "hoisted"
+function foo() {
+    a = 3;
+    console.log( a ); // 3
+    var a; // declaration is "hoisted" to the top of `foo()`
+}
+console.log( a ); // 2
 ```
 
 #### Special values `null` and `undefined`
@@ -373,6 +384,11 @@ var moduleName = function() {
 }
 ```
 ### `this`
+While it may often seem that this is related to “object-oriented patterns,” in JS `this` is a different mechanism.
+
+If a function has a `this` reference inside it, that `this` reference usually points to an object. But which object it points to depends on how the function was called.
+- `this` does not refer to the function itself.
+
 ```javascript
 function say(thing) {
   console.log(this + ' says ' + thing);
