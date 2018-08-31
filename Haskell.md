@@ -922,6 +922,13 @@ foldM binSmalls 0 [2,8,3,1]   -- Just 14
 foldM binSmalls 0 [2,11,3,1]  -- Nothing
 ```
 
+### Functors vs. Applicatives vs. Monads
+- **Functors**: apply vanilla functions to structures.
+- **Applicatives**: also, some functions are *in* the structure.
+- **Monads**: also, some functions *produce* the structure.
+
+![Functors vs Applicatives vs Monads](https://raw.githubusercontent.com/ttulka/design-principles/master/assets/functors-applicatives-monads.png)
+
 ## Modules
 A module is essentially a file that defines some functions, types, and type classes. A program is a collection of modules.
 
