@@ -53,7 +53,7 @@ var a = 2
 ```
 ```javascript
 var a = 2;
-foo();     // works because `foo()` declaration is "hoisted"
+foo();     // works because `foo()` function declaration is "hoisted"
 function foo() {
     a = 3;
     console.log( a ); // 3
@@ -61,6 +61,14 @@ function foo() {
 }
 console.log( a ); // 2
 ```
+Function declarations are hoisted, but function expressions are not:
+```javascript
+foo(); // TypeError
+bar(); // ReferenceError
+
+var foo = function bar() { ... }
+```
+The variable identifier `foo` is hoisted and attached to the enclosing scope (global) of this program, so `foo()` doesn’t fail as a `ReferenceError`. But `foo` has no value yet (as it would if it had been a true function declaration instead of expression). So, `foo()` is attempting to invoke the `undefined` value, which is a `TypeError` illegal operation.
 
 #### Special values `null` and `undefined`
 Absence of meaningful values is indicated by two special values — `null`, when the non-value is deliberate, and `undefined`, when the value is not assigned to the variable yet.
