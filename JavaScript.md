@@ -70,6 +70,7 @@ xl;      // undefined
 xl;      // undefined
 null == undefined;  // true
 ```
+An “undefined” variable is one that has been declared in the accessible scope, but at the moment has no other value in it. By contrast, an “undeclared” variable is one that has not been formally declared in the accessible scope.
 
 With default parameters, undefined will use the default while null does not:
 ```javascript
@@ -82,6 +83,13 @@ logHi(null);
 // null
 ```
 - Prefer `undefined` to `null` (`null` is a bad idea).
+
+```javascript
+// this is a safe existence check
+if (typeof DEBUG !== "undefined") {
+    console.log( "Debugging is starting" );
+}
+```
 
 ### The Strict Mode (ES5)
 - Variables must be explicitly declared
@@ -129,9 +137,10 @@ In JavaScript, binary floating point numbers do not map correctly to Decimal num
 ```javascript
 console.log(`Value: ${obj.value}`);
 ```
+- Strings are not just arrays of characters. Strings are immutable while arrays mutable.
 
 ### Booleans
-The following rules govern what becomes false and what turns out to be true:
+The following rules govern what becomes false (falsy values) and what turns out to be true (truthy values):
 - `false`, `0` (and `"0"`), the empty string (`""`), `NaN`, `null`, and `undefined `are represented as `false`
 - everything else is `true`
 ```javascript
@@ -151,6 +160,23 @@ typeof oFalse;             // object
 oFalse instanceof Boolean; // true
 typeof pFalse;             // boolean
 pFalse instanceof Boolean; // false
+```
+```javascript
+var a = new Boolean(false)
+var b = new Number(0)
+var c = new String("")
+
+var d = Boolean( a && b && c )  // true
+```
+```javascript
+a || b  // roughly equivalent to: `a ? a : b`
+a && b  // roughly equivalent to: `a ? b : a`
+```
+The `&&` operator “selects” the second operand if and only if the first operand tests as truthy, and this usage is sometimes called the “guard operator” -- the first expression test “guards” the second expression:
+```javascript
+foo = () => console.log( a )
+var a = 42
+a && foo()  // 42
 ```
 
 #### Equality (`==` vs `===`)
@@ -176,6 +202,19 @@ null === undefined // false
 '' === null        // false
 false === null     // false
 ```
+```javascript
+[] == ![]   // true -- before is even processed, it’s actually already translated to `[] == false`
+
+0 == "\n"   // true -- with empty "", "\n" (or " " or any other whitespace combination) is coerced to 0
+
+42 == "43"       // false
+"foo" == 42      // false
+"true" == true   // false
+42 == "42"       // true
+"foo" == ["foo"] // true
+```
+- If either side of the comparison can have `true` or `false` values, never use `==`
+- If either side of the comparison can have `[]`, `""`, or `0` values, consider not using `==`
 
 ##### Structural Equality
 ```javascript
@@ -185,6 +224,16 @@ false === null     // false
 ```javascript
 import * as deepEqual from "deep-equal";
 console.log(deepEqual({a:123},{a:123})); // true
+```
+The spec says for `a <= b`, it will actually evaluate `b < a` first, and then negate that result. Since `b < a` is also `false`, the result of `a <= b` is `true`:
+```javascript
+var a = { b: 42 }
+var b = { b: 43 }
+a < b    // false
+a == b   // false
+a > b    // false
+a <= b   // true
+a >= b   // true
 ```
 
 ### Dates
@@ -450,6 +499,30 @@ myArray.push("3");
 // myArray = ["1", "2", "3"]
 ```
 ```javascript
+var a = [ ];
+a[0] = 1;
+// no `a[1]` slot set here
+a[2] = [ 3 ];
+a[1];      // undefined
+a.length;  // 3
+```
+Arrays are numerically indexed, but they also are objects that can have string keys/properties added to them (but which don’t count toward the length of the array):
+```javascript
+var a = [ ];
+a[0] = 1;
+a["foobar"] = 2;
+a.length;     // 1
+a["foobar"];  // 2
+a.foobar;     // 2
+```
+However, if a string value intended as a key can be coerced to a standard base-10 number, then it is assumed that you wanted to use it as a number index rather than as a string key:
+```javascript
+var a = [ ];
+a["13"] = 42;
+a.length;  // 14
+```
+
+```javascript
 var colors = ['Red', 'Blue', 'Yellow'];
 console.log(colors.length); // 3
 colors.length = 2;
@@ -493,6 +566,7 @@ console.log(a.indexOf('b')); // 1
 console.log(a.indexOf('b', 2)); // 3
 console.log(a.indexOf('1')); // -1, 'q' is not found
 ```
+
 #### Streaming
 ```javascript
 [1, 2, 3].map(x => x * 10).reduce((sum,x) => sum + x) // 60
@@ -649,6 +723,33 @@ try {
   // will be always executed
 }
 ```
+A `return` inside a `finally` has the special ability to override a previous `return` from the `try` or `catch` clause, but only if `return` is explicitly called:
+```javascript
+function foo() {
+    try {
+        return 42
+    } finally {
+        // no `return ..` here, so no override
+    } }
+function bar() {
+    try {
+        return 42
+    } finally {
+        // override previous `return 42`
+        return
+    } }
+function baz() {
+    try {
+        return 42
+    } finally {
+        // override previous `return 42`
+        return "Hello"
+    } }
+foo()  // 42
+bar()  // undefined
+baz()  // Hello
+```
+
 #### Throwing an exception
 ```javascript
 function willThrowException(){
