@@ -795,6 +795,23 @@ a.v = "updated"
 
 console.log(b.v)  // updated
 ```
+```javascript
+var anotherObject = { a: 2 }
+var myObject = Object.create( anotherObject )
+
+anotherObject.a  // 2
+myObject.a       // 2
+
+anotherObject.hasOwnProperty( "a" ) // true
+myObject.hasOwnProperty( "a" )      // false
+
+myObject.a++     // implicit shadowing!
+anotherObject.a  // 2
+
+myObject.a       // 3
+myObject.hasOwnProperty( "a" )  // true
+```
+
 ### Constructors
 ```javascript
 var Person = function(name) {
@@ -803,6 +820,17 @@ var Person = function(name) {
 var albert = new Person('Albert Einstein');
 console.log(albert.name); // Albert Einstein
 ```
+Functions themselves are not constructors. However, when you put the `new` keyword in front of a normal function call, that
+makes that function call a “constructor call.” In fact, new sort of hijacks any normal function and calls it in a fashion that constructs an object, in addition to whatever else it was going to do:
+```javascript
+function NothingSpecial() {
+    console.log( "Don't mind me!" )
+}
+var a = new NothingSpecial()
+// "Don't mind me!"
+a  // {}
+```
+
 ### Inheritance
 ```javascript
 function Child() {}
