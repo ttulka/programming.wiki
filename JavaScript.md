@@ -401,8 +401,42 @@ for (let i = 0; i < 10 ; i++) {
 sum3 = x => y => z => x + y + z;
 sum3(1)(2)(3); // 6
 ```
-#### Promises
+
+#### Modules
+Modules are used to mimic classes and focus on public and private access to variables and functions.
+```javascript
+var moduleName = function() {
+  // private state
+  // private functions
+  return {
+    // public state
+    // public variables
+  }
+}
+```
+
+### Asynchrony 
 JavaScript never shares data across threads, the function code is atomic - "run-to-completion" behaviour.
+
+#### Callbacks 
+- *Synchronous* callback is invoked before a function returns, that is, while the API receiving the callback remains on the stack. An example might be: `list.foreach(callback)` when `foreach()` returns, you would expect that the callback had been invoked on each element.
+- *Asynchronous* or *deferred* callback is invoked after a function returns, or at least on another thread’s stack. Mechanisms for deferral include threads and main loops (other names include event loops, dispatchers, executors). Asynchronous callbacks are popular with IO-related APIs, such as `socket.connect(callback)` you would expect that when `connect()` returns, the callback may not have been called, since it’s waiting for the connection to complete.
+
+Callbacks should be either always sync or always async, as a documented part of the API contract - "Don't release Zalgo!"
+
+In this example, the result (0 or 1) depends on conditions (sync or async callback invocation):
+```javascript
+function callback(data) {
+    console.log(a)
+}
+
+var a = 0
+
+ajax(url, callback)
+a++
+```
+
+#### Promises
 ```javascript
 const promisify = fn => (...args) => new Promise((resolve, reject) =>
   fn(...args, (err, data) => (err ? reject(err) : resolve(data)))
@@ -442,18 +476,7 @@ async function f1() {
 }
 f1();
 ```
-#### Modules
-Modules are used to mimic classes and focus on public and private access to variables and functions.
-```javascript
-var moduleName = function() {
-  // private state
-  // private functions
-  return {
-    // public state
-    // public variables
-  }
-}
-```
+
 ### `this`
 While it may often seem that this is related to “object-oriented patterns,” in JS `this` is a different mechanism.
 
