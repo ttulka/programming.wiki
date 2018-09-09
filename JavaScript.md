@@ -402,6 +402,7 @@ sum3 = x => y => z => x + y + z;
 sum3(1)(2)(3); // 6
 ```
 #### Promises
+JavaScript never shares data across threads, the function code is atomic - "run-to-completion" behaviour.
 ```javascript
 const promisify = fn => (...args) => new Promise((resolve, reject) =>
   fn(...args, (err, data) => (err ? reject(err) : resolve(data)))
