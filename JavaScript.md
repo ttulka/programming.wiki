@@ -418,6 +418,15 @@ var moduleName = function() {
 ### Asynchrony 
 JavaScript never shares data across threads, the function code is atomic - "run-to-completion" behaviour.
 
+Asynchrony is implemented by a jobs queue.
+```javascript
+console.log('A')
+setTimeout(() => console.log('B'), 0)
+console.log('C')
+
+// A C B
+```
+
 #### Callbacks 
 - *Synchronous* callback is invoked before a function returns, that is, while the API receiving the callback remains on the stack. An example might be: `list.foreach(callback)` when `foreach()` returns, you would expect that the callback had been invoked on each element.
 - *Asynchronous* or *deferred* callback is invoked after a function returns, or at least on another thread’s stack. Mechanisms for deferral include threads and main loops (other names include event loops, dispatchers, executors). Asynchronous callbacks are popular with IO-related APIs, such as `socket.connect(callback)` you would expect that when `connect()` returns, the callback may not have been called, since it’s waiting for the connection to complete.
