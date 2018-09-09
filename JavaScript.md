@@ -993,3 +993,5 @@ asyncFuncPromise1()
 - https://blog.risingstack.com/javascript-clean-coding-best-practices-node-js-at-scale
 - https://medium.freecodecamp.org/9-neat-javascript-tricks-e2742f2735c3
 - https://davidwalsh.name/javascript-objects
+- http://blog.izs.me/post/59142742143/designing-apis-for-asynchrony
+- Kyle Simpson: You don't know JS (series)
