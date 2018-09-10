@@ -343,7 +343,30 @@ const numbers = [2, 2, 9, 6, 0, 1, 2, 4, 5, 6];
 const maxArray = arr => Math.max(...arr);
 const maxA = maxArray(numbers); // 9
 ```
-#### Generators (function*)
+#### Generators (`function*`)
+A generator is a special kind of function that can start and stop one or more times, and doesn't necessarily ever have to finish.
+```javascript
+function *foo() {
+     x++
+     yield  // pause!
+     console.log( "x:", x )
+}
+function bar() {
+    x++
+}
+
+var x = 1
+
+// construct an iterator `it` to control the generator
+var it = foo()
+
+// start `foo()` here!
+it.next()
+x  // 2
+bar() 
+x  // 3
+it.next()  // x: 3
+```
 ```javascript
 function* dummyGenerator() {
   yield 1;
