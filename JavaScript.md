@@ -559,9 +559,29 @@ person.say("hello");  // [object Object] says hello  == person.say.call(person, 
 
 ### Arrays
 ```javascript
-var arr = new Array(1,2,3);
-var arr = Array(1,2,3);
-var arr = [1,2,3];
+var arr = new Array(1,2,3)
+var arr = Array(1,2,3)
+var arr = [1,2,3]
+```
+```javascript
+var a = Array( 3 )
+a.length   // 3
+a[0]       // undefined
+
+var b = Array.of( 3 )
+b.length   // 1
+b[0]       // 3
+
+var c = Array.of( 1, 2, 3 )
+c.length   // 3
+c          // [1,2,3]
+```
+```javascript
+// array-like object
+var arrLike = { length: 3, 0: "foo", 1: "bar" }
+
+var arr = Array.from( arrLike )    // [ 'foo', 'bar', undefined ]
+var arrCopy = Array.from( arr )    // [ 'foo', 'bar', undefined ]
 ```
 ```javascript
 var myArray = new Array("1", "2", "3");
