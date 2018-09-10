@@ -1005,6 +1005,15 @@ let { a, b } = obj;
 // Property renaming
 let { a: newName1, b: newName2 } = obj;
 ```
+### `Object.assign` (ES6)
+The first argument is the target, and any other arguments passed are the sources, which will be processed in listed order. For each source, its enumerable and own (e.g., not “inherited”) keys, not symbols, are **copied** as if by plain `=` assignment and the target object is returned:
+```javascript
+var target = {}
+var o1 = { a: 1 }, o2 = { b: 2 }
+
+Object.assign( target, o1, o2 )  // { a: 1, b: 2 }
+target                           // { a: 1, b: 2 }
+```
 
 ## Console
 
