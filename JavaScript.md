@@ -147,6 +147,14 @@ console.log(`Value: ${obj.value}`);
 ```
 - Strings are not just arrays of characters. Strings are immutable while arrays mutable.
 
+```javascript
+"foo".repeat(3)        // foofoofoo
+
+"bar".startsWith("b")  // true
+"bar".endsWith("r")    // true
+"bar".includes("a")    // true
+```
+
 ### Booleans
 The following rules govern what becomes false (falsy values) and what turns out to be true (truthy values):
 - `false`, `0` (and `"0"`), the empty string (`""`), `NaN`, `null`, and `undefined `are represented as `false`
