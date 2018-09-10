@@ -379,6 +379,17 @@ gen.next().value; // 2
 gen.next().value; // 3
 gen.next().value; // undefined
 ```
+```javascript
+function *foo(x) {
+    var y = x * (yield)
+    return y
+}
+var it = foo( 6 )
+it.next()
+var res = it.next( 7 )
+res.value  // 42
+```
+
 #### Closures
 The key concept is that when you define a function, it can refer to not only its own local variables, but also to everything outside of the context of the function:
 ```javascript
