@@ -1023,8 +1023,32 @@ Object.assign( target, o1, o2 )  // { a: 1, b: 2 }
 target                           // { a: 1, b: 2 }
 ```
 
-## Console
+### Proxies
+A proxy is a special kind of object you create that “wraps" — or sits in front of — another normal object.
 
+*Example*: pre-define all the properties/methods for an object, and have an error thrown if a non-existent property name is subsequently used:
+```javascript
+var obj = { a: 1, foo () { console.log("a:", this.a) } }
+
+var handlers = {
+    get(target,key,context) {
+        if (Reflect.has( target, key )) {
+            return Reflect.get(target, key, context)
+        } else {
+            throw "No such property/method!";
+        }
+    } }
+    
+var pobj = new Proxy( obj, handlers )
+
+pobj.a      // 3
+pobj.foo()  // a: 3
+
+pobj.b      // Error: No such property/method!
+pobj.bar()  // Error: No such property/method!
+```
+
+## Console
 - `console.trace()`
 - `console.time()` && `console.timeEnd()`
 - `console.memory`
