@@ -231,10 +231,95 @@ Today, &#955; calculus and recursive function theory are the backbones of functi
 <argument expression> ::= <expression>
 ```
 
+## Category Theory
+
+Category theory provides a meta-language for reasoning about computer programs at a declarative level. It also encourages reasoning about problem specification before it is cast into code.
+
+A category theory consists of objects and morphisms (arrows) which can be composed, and the composition is associative. Every object has an identity arrow that serves as a unit under composition.
+
+You can build categories just by connecting objects with arrows. You can imagine starting with any directed graph and making it into a category by simply adding more arrows. First, add an identity arrow at each node. Then, for any two arrows such that the end of one coincides with the beginning of the other (in other words, any two composable arrows), add a new arrow to serve as their composition. Every time you add a new arrow, you have to also consider its composition with any
+other arrow (except for the identity arrows) and itself. You usually end up with infinitely many arrows, but that’s okay.
+
+Another way of looking at this process is that you’re creating a category, which has an object for every node in the graph, and all possible chains of composable graph edges as morphisms.
+
+The initial object is the object that has one and only one morphism going to any object in the category.
+
+The terminal object is the object with one and only one morphism coming to it from any object in the category.
+
+### Monoids
+Monoid is defined as a set with a binary operation. All that’s required from this operation is that it’s associative, and that there is one special element that behaves like a unit with respect to it.
+
+For instance, natural numbers with zero form a monoid under addition. Associativity means that:
+```
+(a + b) + c = a + (b + c)
+```
+The neutral element is zero, because:
+```
+0 + a = a
+a + 0 = a
+```
+Commutativity is not part of the definition of a monoid. For instance, string concatenation is not commutative and yet it forms a monoid.
+
+Every monoid can be described as a single object category with a set of morphisms that follow appropriate rules of composition.
+
+### Monads
+A monad is a way of composing embellished functions. It’s not about side effects or state. It’s about composition.
+
+Definition of a monad using Kleisli composition:
+```haskell
+class Monad m where
+    (>=>) :: (a -> m b) -> (b -> m c) -> (a -> m c)
+    return :: a -> m a
+```
+
+#### Interactive Input
+A function like `getChar`, if it were to return a character typed at the keyboard, couldn’t be pure. But what if it returned the character inside a container? As long as there was no way of extracting the character from this container, we could claim that the function is pure. Every time you call getChar it would return exactly the same container. Conceptually, this container would contain the superposition of all possible characters.
+
+It’s just like the box with the Schrödinger’s cat inside — except that there is no way to open or peek inside the box. The box is defined using the special built-in IO functor.
+
+`getChar` could be declared as a Kleisli arrow:
+```haskell
+getChar :: () -> IO Char
+```
+
+Being a functor, IO lets you manipulate its contents using fmap. And, as a functor, it can store the contents of any type, not just a character. The real utility of this approach comes to light when you consider that, in Haskell, IO is a monad. It means that you are able to compose Kleisli arrows that produce IO objects.
+
+You might think that Kleisli composition would allow you to peek at the contents of the IO object (thus “collapsing the wave function,” if we were to continue the quantum analogy). Indeed, you could compose getChar with another Kleisli arrow that takes a character and, say, converts it to an integer. The catch is that this second Kleisli arrow could only return this integer as an (IO Int). Again, you’ll end up with a superposition of all possible integers. And so on. The Schrödinger’s cat is never out of the bag. Once you are inside the IO monad, there is no way out of it.
+
+What can you do with the result of a Kleisli arrow, the IO object, other than compose it with another Kleisli arrow? Well, you can return it from main. In Haskell, main has the signature:
+```haskell
+main :: IO ()
+```
+and you are free to think of it as a Kleisli arrow:
+```haskell
+main :: () -> IO ()
+```
+From that perspective, a Haskell program is just one big Kleisli arrow in the IO monad. You can compose it from smaller Kleisli arrows using monadic composition. It’s up to the runtime system to do something with the resulting IO object (also called IO action).
+
+Notice that the arrow itself is a pure function — it’s pure functions all the way down. The dirty work is relegated to the system. When it finally executes the IO action returned from main, it does all kinds of nasty things like reading user input, modifying files, printing obnoxious messages, formatting a disk, and so on. The Haskell program never dirties its hands.
+
+So, in reality, the execution of a program is an interleaving of pure (Haskell) and dirty (system) code.
+
+#### Interactive Output
+The same IO monad is used to encapsulate interactive output. *Real World* is supposed to contain all output devices.
+```haskell
+putStr :: String -> IO ()
+```
+
+Conceptually, in this program:
+```haskell
+main :: IO ()
+main = do
+    putStr "Hello "
+    putStr "World!"
+```
+the action that prints “World!” receives, as input, the Universe in which “Hello ” is already on the screen. It outputs a new Universe, with “Hello World!” on the screen.
+
 ## References 
 - Greg Michaelson: An Introduction to Functional Programming Through Lambda Calculus
 - Neal Ford: Functional Thinking
 - Dean Wampler: Functional Programming for Java Developers
+- Bartosz Milewski: Category Theory for Programmers
 - https://deanwampler.github.io/polyglotprogramming/papers/ReactiveDesignLanguagesAndParadigms.pdf
 - https://deanwampler.github.io/polyglotprogramming/papers/HowFPChangesDevPractices.pdf
 - https://en.wikipedia.org/wiki/First-class_function
