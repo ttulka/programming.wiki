@@ -670,6 +670,11 @@ console.log(a.indexOf('b', 2)); // 3
 console.log(a.indexOf('1')); // -1, 'q' is not found
 ```
 
+```javascript 
+const a1 = [1,1,3];
+const a2 = [...new Set(a1)];  // [1,3]
+```
+
 #### Streaming
 ```javascript
 [1, 2, 3].map(x => x * 10).reduce((sum,x) => sum + x) // 60
