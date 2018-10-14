@@ -1,0 +1,74 @@
+*Good programmers write simple code.* (Yegor Bugayenko)
+
+All existing OOP languages encourage us to treat objects as "data structures with attached procedures", which is a totally wrong and dangerous misconception.
+
+In an ideal OOP language we would have classes and functions inside them. Not Java methods as micro-procedures, which we have now, but true functions in a pure FP paradigm with a single exit point.
+
+In pure OOP we don't need operators inherited from procedural languages like C. We don't need `if`, `for` and `switch`. We need classes `If`, `For`, and `Switch`.
+
+**Class** is a factory, *active* manager of objects. Not a template of objects - a template is passive.
+- A class should be named by what it *is*, not what it *does*.
+- A properly designed class must not have any public methods that don't implement at least one interface.
+- Utility classes are a terrible anti-pattern in OOP.
+- Don't use singletons. Just encapsulate the "singleton" object in all objects that may need it.
+
+**Object** is a representative of its encapsulated data. Not a connector between its inner and outside world. Not a collection of procedures to call to manipulate the data inside.
+- *Data structures vs. objects*: Data structures are transparent, while objects are solid. Data structures are glass boxes, while objects are black boxes. Data structures are passive, while objects are active.
+
+**Factory Pattern, in Java, works like an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language this functionality would be available in the `new` operator.
+
+## Elegant Objects
+- Never use -er names
+- Make one constructor primary
+- Keep constructors code-free
+- Encapsulate something at the very least
+- Always use interfaces
+- Choose method names carefully
+  - Builders (suppliers) are nouns (`InputStream stream(URL url)`, `String content(File f)`, `int sum (int a, int b`)
+  - Manipulators are verbs (`void paint(Color color)`)
+- Don't use public constrains (objects should not share anything)
+- Be immutable (sometimes we can't - like lazy loading in Java)
+  - Failure atomicity (either complete and solid or a failure)
+  - Lack of temporal coupling
+  - Side effect-free
+  - No `NULL` references
+  - Thread safety
+  - Smaller and simpler
+- Write tests instead of documentation
+  - Don't tell, demonstrate
+- Don't mock, use fakes
+  - Mocking is a bad practice and should be used as a last resort
+  - Don't write your tests to satisfy "fake" classes
+- Keep interfaces short
+  - Expose fewer than five public methods
+- Don't use static methods
+- Never accept `NULL` arguments
+  - If we have objects and no pointers, why do we have `null` in Java?
+  - Don't pollute your code with extra checks. `NullPointerException` is a proper indicator of an incorrectly passed `NULL` argument.
+- Never return `NULL`
+- Be loyal and immutable, or constant
+- Never use getters and setters
+  - Getters and setters are convenient instrument for violating the principle of encapsulation in OOP
+  - No matter what is inside the implementation of your getters and setters, they are data and they represent data, not behavior
+- Don't use `new` outside of constructors
+- Avoid type introspection and casting
+- Catch, chain and rethrow
+  - Don't catch exceptions unless you really have to, and there is no other choice, rethrow them
+  - Always chain exceptions
+  - Recovery only once at the highest level (there is no such thing as recovery except in the main application)
+- Be either final or abstract
+  - Inheritance, intuitively, is a top-down process, where child classes inherit code from parent classes. Method overriding makes it possible for a parent class to access the code of a child class. Such reverse thinking goes against common sense.
+```java
+class Document {
+    public int length() { return this.content().length(); }
+    public byte[] content() { ... }  // when overridden in a child, impacts the parent's `length()`
+```
+
+### Fail Fast vs. Fail Safe
+Stability and robustness can only be achieved if errors are revealed and immediately reported. The sooner we find the problem and the faster we crash, the better the overall quality will eventually be.
+- Prefer to fail fast.
+- Emphasize problems instead of hiding them. Make them visible and easy to trace.
+
+
+## References
+- Yegor Bugayenko: Elegant Objects
