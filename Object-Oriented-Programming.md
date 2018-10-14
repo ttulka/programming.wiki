@@ -62,6 +62,7 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 class Document {
     public int length() { return this.content().length(); }
     public byte[] content() { ... }  // when overridden in a child, impacts the parent's `length()`
+}
 ```
 
 ### Fail Fast vs. Fail Safe
