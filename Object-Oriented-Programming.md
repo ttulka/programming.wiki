@@ -15,7 +15,7 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 **Object** is a representative of its encapsulated data. Not a connector between its inner and outside world. Not a collection of procedures to call to manipulate the data inside.
 - *Data structures vs. objects*: Data structures are transparent, while objects are solid. Data structures are glass boxes, while objects are black boxes. Data structures are passive, while objects are active.
 
-**Factory Pattern, in Java, works like an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language this functionality would be available in the `new` operator.
+**Factory Pattern**, in Java, works like an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language this functionality would be available in the `new` operator.
 
 ## Elegant Objects
 - Never use -er names
