@@ -131,8 +131,40 @@ personMap.find("Name")
    .ifPresent(ThisClass::process);
 ```
 
+## Functors
+A functor data type is something you can map over. It’s a container which has an interface which can be used to apply a function to the values inside it. When you see a functor, you should think “mappable”. Functor types are typically represented as an object with a `.map()` method that maps from inputs to outputs while preserving structure. In practice, “preserving structure” means that the return value is the same type of functor (though values inside the container may be a different type).
+
+A functor supplies a box with zero or more things inside, and a mapping interface. An array is a good example of a functor, but many other kinds of objects can be mapped over as well, including streams, trees, objects, promises (mapping function `then`), etc.
+
+### Endofunctors
+An endofunctor is a functor that maps from a category back to the same category.
+- A functor can map from category to category: `X -> Y`
+- An endofunctor maps from a category to the same category: `X -> X`
+- A monad is just a monoid in the category of endofunctors
+
+### Example: Chain of Operations
+Kick off a chain of operations, but only if the value inside the functor is not `undefined` or `null`:
+```javascript
+// create the predicate
+const exists = x => (x.valueOf() !== undefined && x.valueOf() !== null);
+// create the functor
+const ifExists = x => ({
+  map: fn => exists(x) ? x.map(fn) : x
+});
+const add1 = n => n + 1;
+const double = n => n * 2;
+
+ifExists(Identity(undefined)).map(trace)   // Nothing happens...
+
+ifExists(Identity(null)).map(trace)       // Still nothing...
+
+ifExists(Identity(20))
+  .map(add1)
+  .map(double)
+  .map(trace)                              // 42
+```
+
 ## Monads
- 
 - **Monadic value**: wraps a value with a context that talks to the *composer* and possibly accumulates state
 - **Mondaic function**: a pure function returning a *monadic value*
 - **Composer**: a pure function that composes a *monadic value* with a *monadic function*
@@ -246,6 +278,11 @@ The initial object is the object that has one and only one morphism going to any
 
 The terminal object is the object with one and only one morphism coming to it from any object in the category.
 
+- A category is a collection of objects and arrows between objects (where “object” can mean literally anything).
+- Arrows are known as morphisms. Morphisms can be thought of and represented in code as functions.
+- For any group of connected objects, `a -> b -> c`, there must be a composition which goes directly from `a -> c`.
+- All arrows can be represented as compositions (even if it’s just a composition with the object’s identity arrow). All objects in a category have identity arrows.
+
 ### Monoids
 Monoid is defined as a set with a binary operation. All that’s required from this operation is that it’s associative, and that there is one special element that behaves like a unit with respect to it.
 
@@ -332,3 +369,4 @@ the action that prints “World!” receives, as input, the Universe in which �
 - http://degoes.net/articles/fp-is-not-the-answer
 - https://www.youtube.com/watch?v=QM1iUe6IofM
 - https://www.youtube.com/watch?v=IRTfhkiAqPw
+- https://medium.com/javascript-scene/functors-categories-61e031bac53f
