@@ -126,3 +126,5 @@ public class VlingoExampleTest {
 - https://www.reactivemanifesto.org
 - http://www.reactive-streams.org
 - https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.html
+- https://www.e4developer.com/2018/04/14/webflux-and-servicing-client-requests-how-does-it-work/
+- https://www.javaworld.com/article/3288219/spring-framework/mastering-spring-framework-5-part-2-spring-webflux.amp.html
