@@ -116,6 +116,24 @@ Non-configurable objects are smaller and simpler, and so they're easier to under
 
 Concept of System properties is wrong because they are static. System properties in Java are a map of global variables.
 
+### Avoid Annotations 
+Annotations-based processing like marshaling (transforming an object into a data format like XML) is an example of a very typical mistake in OOP - *horizontal decomposition of responsibility*. There are two simple functions that have to be implemented: a) storing string, b) printing an XML document. We don't want to put them both into one object, and that's right. We don't want our object to be huge, and that's why we have to decompose a bigger functionality horizontally, by creating two objects that are responsible for their own parts. The first object stores the data and the second one prints XML documents (the marshaller). They are both equal and that's why the decomposition is called horizontal.
+
+Such a decomposition approach is wrong. Instead, we have to decompose vertically, creating objects that encapsulate each other like the Russian doll. One objects encapsulates another one, adding functionality to it. Such a multi-level nesting decomposition may have multiple objects inside, but there is always a single objects at the top. The top objects is always responsible for everything that its responsibility includes. We don't need anything else in order to print an XML document. The front object knows everything about itself and can do what's needed.
+
+Aspect-oriented programming is good for OOP because it decomposes problems and responsibilities vertically. (But not the AOP implemented with annotations.)
+
+### Avoid MVC
+MVC is not exactly a design pattern, it is just a name for a very obvious three-step paradigm: 1) get the data, 2) transform the data, 3) render the data.
+```
+#!/bin/bash
+cat a.txt | head -5 > b.txt
+```
+The traditional MVC design pattern is all about horizontal decomposition of responsibility, and that's why it is wrong.
+
+### Don't Use ORM
+The very idea of matching a relational model with an object-oriented one is wrong. Rows from relational databases must never be mapped to objects simply because objects are not containers and their attributes are not data. We must use SQL.
+
 ### Fail Fast vs. Fail Safe
 Stability and robustness can only be achieved if errors are revealed and immediately reported. The sooner we find the problem and the faster we crash, the better the overall quality will eventually be.
 - Prefer to fail fast.
