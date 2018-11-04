@@ -65,11 +65,56 @@ class Document {
 }
 ```
 
+### Printers instead of getters
+No matter what the meaning of the object is and what he really does, it must not have any getters. It must not look like a data container to its users.
+- Instead of getting attributes out of it in order to process them later, the user must rely on the object and its behavior.
+
+The procedural approach pays no respect to the object and treats it as an anemic bag of data elements. In contrast, the object-oriented approach makes no assumption about the internal structure of the object and fully delegates responsibilities to it.
+```java
+class Book {
+  private final String isbn;
+  private final String title;
+  private final String author;
+  Book(String i, String t, String a) {
+    this.isbn = i; this.title = t; this.author = a;
+  }
+  byte[] printTo(Media media) {
+    return media
+      .with("isbn", this.isbn)
+      .with("title", this.title)
+      .with("author", this.author)
+      .bytes();
+  }
+}
+
+class ToJSON implements Media {
+  private final Map<String,String> attrs;
+  ToJSON() {
+    this(new HashMap<>());
+  }
+  ToJSON(Map<String,String> a) {
+    this.attrs = a;
+  }
+  @Override
+  public Media with(String name, String value) {
+    Map<String,String> map = new HashMap<>();
+    map.put(name, value);
+    return new ToJSON(map);
+  }
+  @Override
+  public byte[] bytes() {
+    // build a byte array somehow...
+  }
+}
+
+Media media = new ToJSON();
+byte[] bytes = book.printTo(media);
+```
+
 ### Fail Fast vs. Fail Safe
 Stability and robustness can only be achieved if errors are revealed and immediately reported. The sooner we find the problem and the faster we crash, the better the overall quality will eventually be.
 - Prefer to fail fast.
 - Emphasize problems instead of hiding them. Make them visible and easy to trace.
-
 
 ## References
 - Yegor Bugayenko: Elegant Objects
