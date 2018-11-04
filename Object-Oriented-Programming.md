@@ -65,7 +65,7 @@ class Document {
 }
 ```
 
-### Printers instead of getters
+### Printers instead of Getters
 No matter what the meaning of the object is and what he really does, it must not have any getters. It must not look like a data container to its users.
 - Instead of getting attributes out of it in order to process them later, the user must rely on the object and its behavior.
 
@@ -110,6 +110,11 @@ class ToJSON implements Media {
 Media media = new ToJSON();
 byte[] bytes = book.printTo(media);
 ```
+
+### Avoid Configurable Objects
+Non-configurable objects are smaller and simpler, and so they're easier to understand. When we need to extend them with additional behavior, we introduce new objects or decorators.
+
+Concept of System properties is wrong because they are static. System properties in Java are a map of global variables.
 
 ### Fail Fast vs. Fail Safe
 Stability and robustness can only be achieved if errors are revealed and immediately reported. The sooner we find the problem and the faster we crash, the better the overall quality will eventually be.
