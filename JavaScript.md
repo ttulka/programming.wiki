@@ -706,7 +706,7 @@ uploadFiles({user, folder, files})  // a composited param `x` (merged params for
   .then(log)
 ```
 
-#### Composinng
+#### Composing Functions 
 ```javascript
 // Compose functions from top to bottom:
 const pipe = (...fns) => x => fns.reduce((y, f) => f(y), x);
