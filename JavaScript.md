@@ -720,6 +720,19 @@ sumT(
   t(-1)
 ).valueOf(); // 5
 ```
+#### Composing Objects
+```javascript
+Object.assign(destination, a, b)
+/* or */ 
+{...a, ...b}
+```
+
+#### Delegating Objects
+```javascript
+const delegate = (a, b) => Object.assign(Object.create(a), b);
+
+const d = objs.reduceRight(delegate, {});
+```
 
 ### Maps and Sets (ES6)
 ```javascript
@@ -1144,3 +1157,4 @@ asyncFuncPromise1()
 - Kyle Simpson: You don't know JS (series)
 - https://medium.com/javascript-scene/composable-datatypes-with-functions-aec72db3b093
 - https://medium.com/javascript-scene/the-hidden-treasures-of-object-composition-60cd89480381
+- https://medium.com/javascript-scene/javascript-monads-made-simple-7856be57bfe8
