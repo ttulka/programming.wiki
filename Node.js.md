@@ -564,3 +564,5 @@ npm install --production
 - David Herron: Node.JS Web Development
 - Sandro Pasquali: Mastering Node.js
 - https://nodejs.org/dist/latest/docs/api
+- https://medium.freecodecamp.org/node-js-streams-everything-you-need-to-know-c9141306be93
+- https://medium.freecodecamp.org/node-js-child-processes-everything-you-need-to-know-e69498fe970a
