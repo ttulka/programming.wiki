@@ -85,3 +85,5 @@ Node.js can HTTP/2 push: https://medium.com/the-node-js-collection/node-js-can-h
 An Overview of JavaScript Testing in 2018: https://medium.com/welldone-software/an-overview-of-javascript-testing-in-2018-f68950900bc3
 
 THE BIG BALLS OF: https://thedailywtf.com/articles/the-big-balls-of
+
+Dependency Injection Boundaries: https://advancedweb.hu/2018/03/06/dependency-injection-boundaries
