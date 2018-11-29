@@ -51,3 +51,7 @@ The Single Biggest Mistake Programmers Make Every Day: https://medium.com/javasc
 All You Need To Know About CSS-in-JS: https://hackernoon.com/all-you-need-to-know-about-css-in-js-984a72d48ebc
 
 Design Patterns in the 21st Century: https://noodlesandwich.com/talks/design-patterns-in-the-21st-century/essay
+
+The rise of Java Microframeworks: https://www.e4developer.com/2018/06/02/the-rise-of-java-microframeworks
+
+Forget about Clean Code: http://johannesbrodwall.com/2018/06/24/forget-about-clean-code-lets-embrace-compassionate-code
