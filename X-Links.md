@@ -36,6 +36,8 @@ The rise of non-microservices architectures: https://developers.redhat.com/blog/
 
 Microservices from a Startup Perspective: https://www.infoq.com/articles/microservices-startup
 
+Serverless Patterns and Anti-patterns: https://www.infoq.com/presentations/serverless-patterns-antipatterns
+
 Scrum Guides: https://scrumguides.org
 
 Data Structure and Algorithms Interview Questions for Programmers: https://hackernoon.com/50-data-structure-and-algorithms-interview-questions-for-programmers-b4b1ac61f5b0
@@ -43,3 +45,7 @@ Data Structure and Algorithms Interview Questions for Programmers: https://hacke
 Jez Humble - Why Scaling Agile Doesn't Work: https://www.youtube.com/watch?v=2zYxWEZ0gYg
 
 The Single Biggest Mistake Programmers Make Every Day: https://medium.com/javascript-scene/the-single-biggest-mistake-programmers-make-every-day-62366b432308
+
+All You Need To Know About CSS-in-JS: https://hackernoon.com/all-you-need-to-know-about-css-in-js-984a72d48ebc
+
+Design Patterns in the 21st Century: https://noodlesandwich.com/talks/design-patterns-in-the-21st-century/essay
