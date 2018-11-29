@@ -567,4 +567,5 @@ npm install --production
 - https://medium.freecodecamp.org/node-js-streams-everything-you-need-to-know-c9141306be93
 - https://medium.freecodecamp.org/node-js-child-processes-everything-you-need-to-know-e69498fe970a
 - https://blog.risingstack.com/getting-node-js-testing-and-tdd-right-node-js-at-scale
-- https://blog.codeship.com/advanced-node-js-project-structure-tutorial/
+- https://blog.codeship.com/advanced-node-js-project-structure-tutorial
+- https://medium.freecodecamp.org/scaling-node-js-applications-8492bd8afadc
