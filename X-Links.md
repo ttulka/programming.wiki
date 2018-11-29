@@ -1,12 +1,20 @@
 https://hackernoon.com/50-data-structure-and-algorithms-interview-questions-for-programmers-b4b1ac61f5b0
 
-https://http2.akamai.com/demo
+HTTP/2 Demo: https://http2.akamai.com/demo
 
 Oracle Datavase Horror: https://news.ycombinator.com/item?id=18442941
+
+Java Design Patterns: https://java-design-patterns.com/patterns/
+
+JVM Architecture 101 - Get to Know Your Virtual Machine: https://blog.takipi.com/jvm-architecture-101-get-to-know-your-virtual-machine/
 
 Java 12 Switch Expressions: https://blog.codefx.org/java/switch-expressions/
 
 New APIs in Java 11: http://download.eclipselab.org/jdkdiff/V10/V11/index.html
+
+An easier path to functional programming in Java: https://www.ibm.com/developerworks/library/j-java8idioms1/
+
+JShell in Five Minutes: https://www.javacodegeeks.com/2017/10/jshell-five-minutes.html
 
 Debt of your dependency versions plugin: https://github.com/portofrotterdam/versiondebt-plugin
 
@@ -20,6 +28,10 @@ The Outrageous Cost of Skipping TDD & Code Reviews: https://medium.com/javascrip
 
 The best of OOP & FP: https://www.youtube.com/watch?v=HSk5fdKbd3o
 
+FP vs. OO: http://blog.cleancoder.com/uncle-bob/2018/04/13/FPvsOO.html
+
+Philip Wadler - Propositions as Types: https://www.youtube.com/watch?v=IOiZatlZtGU
+
 Really Simple CQRS: https://kalele.io/blog-posts/really-simple-cqrs
 
 Concept and Object Modeling Notation for Data Modeling NoSQL Databases: https://www.infoq.com/news/2018/10/hills-data-modeling-nosql-comn
@@ -28,11 +40,17 @@ How to extract a data-rich service from a monolith: https://martinfowler.com/art
 
 Rest API best(?) practices reloaded: https://www.javacodegeeks.com/2014/05/rest-api-best-practices-reloaded.html
 
+Common Mistakes in REST API Design: https://dzone.com/articles/common-mistakes-in-rest-api-design?oid=twitter
+
 API Mocking with WireMock: https://medium.com/@rrhod001/api-mocking-with-wiremock-a8fa27fbc169
 
 WebFlux and servicing client requests: https://www.e4developer.com/2018/04/14/webflux-and-servicing-client-requests-how-does-it-work/
 
-The rise of non-microservices architectures: https://developers.redhat.com/blog/2018/09/10/the-rise-of-non-microservices-architectures/
+Microservices, events, and upside-down databases: https://www.oreilly.com/ideas/microservices-events-and-upside-down-databases
+
+The rise of non-microservices architectures: https://developers.redhat.com/blog/2018/09/10/the-rise-of-non-microservices-architectures
+
+How to break a Monolith into Microservices: https://martinfowler.com/articles/break-monolith-into-microservices.html
 
 Microservices from a Startup Perspective: https://www.infoq.com/articles/microservices-startup
 
@@ -40,11 +58,15 @@ Moduliths: https://github.com/odrotbohm/moduliths
 
 Serverless Patterns and Anti-patterns: https://www.infoq.com/presentations/serverless-patterns-antipatterns
 
+Revisiting “Serverless Architectures”: https://blog.symphonia.io/revisiting-serverless-architectures-29f0b831303c
+
 Scrum Guides: https://scrumguides.org
 
 Data Structure and Algorithms Interview Questions for Programmers: https://hackernoon.com/50-data-structure-and-algorithms-interview-questions-for-programmers-b4b1ac61f5b0
 
 Jez Humble - Why Scaling Agile Doesn't Work: https://www.youtube.com/watch?v=2zYxWEZ0gYg
+
+Michael Feathers - Unconditional Code: https://www.youtube.com/watch?v=AnZ0uTOerUI
 
 The Single Biggest Mistake Programmers Make Every Day: https://medium.com/javascript-scene/the-single-biggest-mistake-programmers-make-every-day-62366b432308
 
@@ -55,3 +77,11 @@ Design Patterns in the 21st Century: https://noodlesandwich.com/talks/design-pat
 The rise of Java Microframeworks: https://www.e4developer.com/2018/06/02/the-rise-of-java-microframeworks
 
 Forget about Clean Code: http://johannesbrodwall.com/2018/06/24/forget-about-clean-code-lets-embrace-compassionate-code
+
+The Difference Between Containers and Virtual Machines: https://dyn.com/blog/kubernetes-the-difference-between-containers-and-virtual-machines/
+
+Node.js can HTTP/2 push: https://medium.com/the-node-js-collection/node-js-can-http-2-push-b491894e1bb1
+
+An Overview of JavaScript Testing in 2018: https://medium.com/welldone-software/an-overview-of-javascript-testing-in-2018-f68950900bc3
+
+THE BIG BALLS OF: https://thedailywtf.com/articles/the-big-balls-of
