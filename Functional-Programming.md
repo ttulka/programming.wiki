@@ -372,3 +372,4 @@ the action that prints “World!” receives, as input, the Universe in which �
 - https://medium.com/javascript-scene/functors-categories-61e031bac53f
 - http://ebencowley.com/resources/docs/articles/monadsInMinutes.html
 - https://www.javacodegeeks.com/2018/11/functional-java-example-move-outside.html
+- https://itnext.io/pros-and-cons-of-functional-programming-32cdf527e1c2
