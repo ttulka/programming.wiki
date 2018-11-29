@@ -36,6 +36,8 @@ The rise of non-microservices architectures: https://developers.redhat.com/blog/
 
 Microservices from a Startup Perspective: https://www.infoq.com/articles/microservices-startup
 
+Moduliths: https://github.com/odrotbohm/moduliths
+
 Serverless Patterns and Anti-patterns: https://www.infoq.com/presentations/serverless-patterns-antipatterns
 
 Scrum Guides: https://scrumguides.org
