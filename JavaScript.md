@@ -1158,3 +1158,4 @@ asyncFuncPromise1()
 - https://medium.com/javascript-scene/composable-datatypes-with-functions-aec72db3b093
 - https://medium.com/javascript-scene/the-hidden-treasures-of-object-composition-60cd89480381
 - https://medium.com/javascript-scene/javascript-monads-made-simple-7856be57bfe8
+- https://www.nearform.com/blog/wormholes-in-javascript/
