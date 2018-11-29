@@ -1159,3 +1159,4 @@ asyncFuncPromise1()
 - https://medium.com/javascript-scene/the-hidden-treasures-of-object-composition-60cd89480381
 - https://medium.com/javascript-scene/javascript-monads-made-simple-7856be57bfe8
 - https://www.nearform.com/blog/wormholes-in-javascript/
+- https://medium.com/coinmonks/everything-you-wanted-to-know-about-package-lock-json-b81911aa8ab8
