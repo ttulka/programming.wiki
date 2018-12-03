@@ -33,6 +33,27 @@ It is similar to JRebel, but this product is absolutely free:
 ```
 Once the dependency has been added, you just have to recompile the classes to trigger an application restart. Depending on your IDE configuration, this process will be done either automatically or manually.
 
+## Monitoring the server
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+| Endpoint      | Description |
+| ------------- | ------------ |
+| `/health`     | application status |
+| `/autoconfig` | information about the auto-configuration |
+| `/beans`      | list of Spring beans |
+| `/dump`       | performs a thread dump |
+| `/env`        | lists all of the variables configured in the server |
+| `/metrics`    | metrics around the available endpoints |
+| `/trace`      | information about the last 100 (by default) requests |
+
+Complete list: https://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html
+
+All of the endpoints are enabled by default, except for `/shutdown`, which is intended to stop the application gracefully.
+
 ## Spring Data
 Additional abstraction layer for accessing data storagestorage; it has a bunch of interfaces that you need to extend, in order to take advantage of the built-in functionalities offered by Spring Data. When you extend these interfaces, all of the standard operations surrounding data storage will be ready to use.
 
