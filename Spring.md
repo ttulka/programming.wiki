@@ -67,5 +67,18 @@ public class SpringDataDemoApplication {
 }
 ```
 
+## Spring WebFlux
+For reactive REST services.
+```java
+@GetMapping(value = "/{singer}/comments", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+public Flux<Comment> querySingerComments(@PathVariable String singer) {
+    // generate one flux element per second
+    Flux<Long> intervalToGenerateComments = Flux.interval(Duration.ofSeconds(1));
+    Flux<Comment> comments = Flux.fromStream(Stream.generate(() -> new Comment(composeComment(singer), new Date())));
+    return Flux.zip(intervalToGenerateComments, comments).map(fluxTuple -> fluxTuple.getT2());
+}
+```
+
 ## References
 - Enríquez, Salazar: Software Architecture with Spring 5.0
+- https://www.javaworld.com/article/3288219/spring-framework/mastering-spring-framework-5-part-2-spring-webflux.amp.html
