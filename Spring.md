@@ -6,5 +6,21 @@ The idea is to generate a JAR file with all involved dependencies, and then exec
 
 Spring Boot includes an embedded servlet container.
 
+```java
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    } }
+```
+```java
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class DemoApplicationTests {
+    @Test
+    public void contextLoads() { }
+}
+```
+
 ## References
 - Enríquez, Salazar: Software Architecture with Spring 5.0
