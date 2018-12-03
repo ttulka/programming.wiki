@@ -1155,6 +1155,7 @@ asyncFuncPromise1()
 - https://davidwalsh.name/javascript-objects
 - http://blog.izs.me/post/59142742143/designing-apis-for-asynchrony
 - Kyle Simpson: You don't know JS (series)
+- https://medium.com/javascript-scene/a-functional-programmers-introduction-to-javascript-composing-software-d670d14ede30
 - https://medium.com/javascript-scene/composable-datatypes-with-functions-aec72db3b093
 - https://medium.com/javascript-scene/the-hidden-treasures-of-object-composition-60cd89480381
 - https://medium.com/javascript-scene/javascript-monads-made-simple-7856be57bfe8
