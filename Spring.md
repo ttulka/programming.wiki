@@ -54,6 +54,18 @@ Complete list: https://docs.spring.io/spring-boot/docs/current/reference/html/pr
 
 All of the endpoints are enabled by default, except for `/shutdown`, which is intended to stop the application gracefully.
 
+### How to make Spring faster (2018)
+- Classpath exclusions from starter dependencies
+- Use `spring-context-indexer`
+- Don't use actuators if you can
+- Prefer Spring 5.1 and Spring Boot 2.1
+- Use explicit `spring.config.location`
+- Switch off JMX `spring.jmx.enabled=false`
+- Make bean definitions lazy as default
+- Unpack the fat jar and run with an explicit classpath
+- Run the JVM with `-noverity`
+- Use functional bean definitions
+
 ## Spring Data
 Additional abstraction layer for accessing data storagestorage; it has a bunch of interfaces that you need to extend, in order to take advantage of the built-in functionalities offered by Spring Data. When you extend these interfaces, all of the standard operations surrounding data storage will be ready to use.
 
@@ -104,3 +116,4 @@ public Flux<Comment> querySingerComments(@PathVariable String singer) {
 - Enríquez, Salazar: Software Architecture with Spring 5.0
 - https://www.javaworld.com/article/3288219/spring-framework/mastering-spring-framework-5-part-2-spring-webflux.amp.html
 - Multiple SpringBoot apps in the same JVM: https://github.com/spring-projects/spring-boot/issues/3300
+- How fast is Spring: https://www.youtube.com/watch?v=97UTDmonq7w
