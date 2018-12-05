@@ -62,7 +62,7 @@ All of the endpoints are enabled by default, except for `/shutdown`, which is in
 - Use explicit `spring.config.location`
 - Switch off JMX `spring.jmx.enabled=false`
 - Make bean definitions lazy as default
-- Unpack the fat jar and run with an explicit classpath
+- Unpack the fat jar and run with an explicit classpath (exploded jar)
 - Run the JVM with `-noverity`
 - Use functional bean definitions
 
