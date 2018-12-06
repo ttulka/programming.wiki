@@ -373,3 +373,4 @@ the action that prints “World!” receives, as input, the Universe in which �
 - http://ebencowley.com/resources/docs/articles/monadsInMinutes.html
 - https://www.javacodegeeks.com/2018/11/functional-java-example-move-outside.html
 - https://itnext.io/pros-and-cons-of-functional-programming-32cdf527e1c2
+- Functional Programming Patterns with Java 8: https://www.youtube.com/watch?v=YnzisJh-ZNI
