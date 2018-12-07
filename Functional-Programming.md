@@ -374,3 +374,4 @@ the action that prints “World!” receives, as input, the Universe in which �
 - https://www.javacodegeeks.com/2018/11/functional-java-example-move-outside.html
 - https://itnext.io/pros-and-cons-of-functional-programming-32cdf527e1c2
 - Functional Programming Patterns with Java 8: https://www.youtube.com/watch?v=YnzisJh-ZNI
+- Java Streams Master Class: https://www.youtube.com/watch?v=2c_KNH3s2S0
