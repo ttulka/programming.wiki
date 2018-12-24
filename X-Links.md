@@ -20,6 +20,8 @@ Debt of your dependency versions plugin: https://github.com/portofrotterdam/vers
 
 Difference between getPath(), getCanonicalPath() and getAbsolutePath() of File in Java: https://www.javacodegeeks.com/2014/08/difference-between-getpath-getcanonicalpath-and-getabsolutepath-of-file-in-java.html
 
+Java brainteasers https://www.javacodegeeks.com/2015/08/4-out-of-5-java-developers-failed-to-solve-this-question.html
+
 Mathematics for Computer Science: https://www.cs.princeton.edu/courses/archive/spring10/cos433/mathcs.pdf
 
 Algebraic data types: https://codewords.recurse.com/issues/three/algebra-and-calculus-of-algebraic-data-types
