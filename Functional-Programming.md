@@ -361,13 +361,13 @@ the action that prints “World!” receives, as input, the Universe in which �
 // get items with the value greater than 100
 items.stream()
     //.filter(it -> it.value() > 100)    // filter must iterate thru all the items
-    .takeWhile(it -> it.value() > 100)   // returns items when the predicate is true, drops all remaining when when first evaluates to false, makes sense when items are already sorted
+    .takeWhile(it -> it.value() > 100)   // returns items when the predicate is true, drops all remaining when first evaluates to false; makes sense when items are already sorted
     .collect(toList());
 
 // get items with the value greater than 100
 items.stream()
     //.filter(it -> it.value() <= 100)    // filter must iterate thru all the items
-    .dropWhile(it -> it.value() <= 100)   // drops items when the predicate is false, returns all remaining when when first evaluates to true, makes sense when items are already sorted
+    .dropWhile(it -> it.value() <= 100)   // drops items when the predicate is false, returns all remaining when first evaluates to true; makes sense when items are already sorted
     .collect(toList());
 ```
 
