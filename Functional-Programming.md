@@ -382,6 +382,19 @@ items.stream()
     .collect(toList());
 ```
 
+### Functional Tree Structure Update
+```java
+Tree fupdate(String key, int newval, Tree tree) {
+    return (tree == null) 
+        ? new Tree(key, newval, null, null) 
+        : k.equals(tree.key) 
+            ? new Tree(key, newval, tree.left, tree.right) 
+            : k.compareTo(tree.key) < 0 
+                ? new Tree(tree.key, tree.val, fupdate(key, newval, tree.left), tree.right) 
+                : new Tree(tree.key, tree.val, tree.left, fupdate(key, newval, tree.right));
+    } }
+```
+
 ## References 
 - Greg Michaelson: An Introduction to Functional Programming Through Lambda Calculus
 - Neal Ford: Functional Thinking
