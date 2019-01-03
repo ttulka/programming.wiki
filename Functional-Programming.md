@@ -352,6 +352,25 @@ main = do
 ```
 the action that prints “World!” receives, as input, the Universe in which “Hello ” is already on the screen. It outputs a new Universe, with “Hello World!” on the screen.
 
+## Functional Java
+
+### Java 9 Enhancements
+
+- **Enhanced filter:** `takeWhile`, `dropWhile`
+```java
+// get items with the value greater than 100
+items.stream()
+    //.filter(it -> it.value() > 100)    filter must iterate thru all the items
+    .takeWhile(it -> it.value() > 100)   returns items when the predicate is true, drops all remaining when when first evaluates to false, makes sense when items are already sorted
+    .collect(toList());
+
+// get items with the value greater than 100
+items.stream()
+    //.filter(it -> it.value() <= 100)    filter must iterate thru all the items
+    .dropWhile(it -> it.value() <= 100)   drops items when the predicate is false, returns all remaining when when first evaluates to true, makes sense when items are already sorted
+    .collect(toList());
+```
+
 ## References 
 - Greg Michaelson: An Introduction to Functional Programming Through Lambda Calculus
 - Neal Ford: Functional Thinking
@@ -375,3 +394,4 @@ the action that prints “World!” receives, as input, the Universe in which �
 - https://itnext.io/pros-and-cons-of-functional-programming-32cdf527e1c2
 - Functional Programming Patterns with Java 8: https://www.youtube.com/watch?v=YnzisJh-ZNI
 - Java Streams Master Class: https://www.youtube.com/watch?v=2c_KNH3s2S0
+- Urma, Fusco, Mycroft: Modern Java in Action
