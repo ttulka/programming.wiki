@@ -89,3 +89,5 @@ An Overview of JavaScript Testing in 2018: https://medium.com/welldone-software/
 THE BIG BALLS OF: https://thedailywtf.com/articles/the-big-balls-of
 
 Dependency Injection Boundaries: https://advancedweb.hu/2018/03/06/dependency-injection-boundaries
+
+- Making Modern Web Content Discoverable for Search (Chrome Dev Summit 2018): https://www.youtube.com/watch?v=YP2tMBhyU0I
