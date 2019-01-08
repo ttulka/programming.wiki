@@ -91,3 +91,5 @@ THE BIG BALLS OF: https://thedailywtf.com/articles/the-big-balls-of
 Dependency Injection Boundaries: https://advancedweb.hu/2018/03/06/dependency-injection-boundaries
 
 - Making Modern Web Content Discoverable for Search (Chrome Dev Summit 2018): https://www.youtube.com/watch?v=YP2tMBhyU0I
+
+- Separating concepts in React: https://www.youtube.com/watch?v=x7cQ3mrcKaY
