@@ -40,6 +40,15 @@ prints:
 3 a true
 ```
 
+#### Computed property names (ES6)
+```javascript 
+const key = 'name'
+const user = {
+    [key]: 'Tomas',
+}
+console.log(user)  // { name: 'Tomas' }
+```
+
 #### Hoisting
 Wherever a var appears inside a scope, that declaration is taken to belong to the entire scope and accessible everywhere throughout.
 ```javascript 
