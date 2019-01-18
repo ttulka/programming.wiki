@@ -142,3 +142,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 ## References
 - Yegor Bugayenko: Elegant Objects
 - https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html
+- Constructors or Static Factory Methods? https://www.yegor256.com/2017/11/14/static-factory-methods.html
