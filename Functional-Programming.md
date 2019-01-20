@@ -420,3 +420,4 @@ Tree fupdate(String key, int newval, Tree tree) {
 - Java Streams Master Class: https://www.youtube.com/watch?v=2c_KNH3s2S0
 - Urma, Fusco, Mycroft: Modern Java in Action
 - So you want to be a functional programmer?: https://medium.com/@cscalfani/so-you-want-to-be-a-functional-programmer-part-1-1f15e387e536
+- Understanding Transducers in JavaScript: https://medium.com/@roman01la/understanding-transducers-in-javascript-3500d3bd9624
