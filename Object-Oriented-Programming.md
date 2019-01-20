@@ -17,6 +17,8 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 
 **Factory Pattern**, in Java, works like an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language this functionality would be available in the `new` operator.
 
+- You don't need OO encapsulation with immutability, OO encapsulation is a feature for mutability.
+
 ## Elegant Objects
 - Never use -er names
 - Make one constructor primary
