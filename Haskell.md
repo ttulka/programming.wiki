@@ -1153,3 +1153,4 @@ main = do
 - Miran Lipovača: Learn You a Haskell for Great Good!
 - O’Sullivan, Goerzen, Stewart: Real World Haskell
 - http://www.haskellforall.com/2018/10/detailed-walkthrough-for-beginner.html
+- Haskell training: https://github.com/google/haskell-trainings
