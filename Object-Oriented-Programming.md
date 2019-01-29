@@ -147,3 +147,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - Constructors or Static Factory Methods? https://www.yegor256.com/2017/11/14/static-factory-methods.html
 - OOP Alternative to Utility Classes: https://www.yegor256.com/2014/05/05/oop-alternative-to-utility-classes.html
 - Immutability and Pure Functions (for OOP): http://sidburn.github.io/blog/2016/03/14/immutability-and-pure-functions
+- Don't Create Objects That End With -ER: https://www.youtube.com/watch?v=WpP4rIhh5e4
