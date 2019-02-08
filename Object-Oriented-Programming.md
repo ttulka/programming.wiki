@@ -19,6 +19,48 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 
 - You don't need OO encapsulation with immutability, OO encapsulation is a feature for mutability.
 
+## Object Thinking
+- People are a harder problem to address than tools, techniques, and process.
+- It is no longer possible to believe that either method or process (or both) is an adequate substitute for better people.
+
+- The true difference among programming languages are those that reflect philosophical ideals and values.
+- Even if the programming language is OOP benign, it is still possible to write nonobject code.
+- Classes with "controller" or "manager" in the name are a sign of traditional thinking over object thinking.
+- Isomorphism of the modules (objects) in problem and solution space is essential quality for software.
+- Object identification and responsibility assignment are based on the structure of the problem domain rather then on the structure of some potential computer program solution.
+- If you *think* about design using an implementation language, your *designing* will be anhanced or restricted by that language.
+- Problem domain is modeled and decomposed without consideration of how would be implemented.
+- If decomposition is based on a "natural" partitioning of the domain, the resultant models and software components will be simpler to implement. If, instead, decomposition is based "artifical", or computer-derived, abstractions such as memory structures, operations, or functions, the opposite results will accrue.
+- Only if performance mandates cannot be satisfied with effective design is it appropriate to consider selecting a language based on whether it provides more direct access to and control of hardware.
+
+### Four Presuppositions to Object Thinking
+1. Everything is an object.
+2. Simulation of a problem domain drives object discovery and definition.
+3. Object must be composable.
+4. Distributed cooperation and communication must replace hierarchical centralized control.
+
+#### Everything is an Object
+Any decomposition, however complicated the domain, will result in the identification of a relatively few kinds of objects and only objects. There is nothing "left over" that is not an object.
+
+- **Relationships** would themselves become just another kind of object.
+- **Data**: whatever manipulations and transformations are required of an object, even a character, are realized by that object itself instead of some other kind of thing (a procedure) acting upon that object.
+- **Procedures** are organized collections of messages, and both the collection and the message are nothing more than ordinary objects.
+
+#### Domain-Driven Object Discovery and Definition
+- Both data and function are poor choices for being a decompositon tool. Use **behavior** instead.
+- Behavior is the key to finding the natural joints in the real world.
+
+*Consider a cat and a tiger. How do they differ? Why do we have separate names for them? One can hurt us, the other provides companionship. It is this behavior that causes us to make the distinction. It is not attributes, because both have eye color, number of feet, tail length, and so on. The value of those attributes if quite different, but the attribute set remains relatively constant.*
+
+#### Objects must be Composable
+- The purpose and capabilities of the object are clearly stated.
+- Language common to the domain.
+- The capabilities of an object do not vary as a function of the context in which it is used.
+
+#### Distributed Cooperation and Communication
+- Unlike puppet modules, **objects are autonomous**.
+- Eliminating centralized control is one of the hardest lessons to be learned by objects developers.
+
 ## Elegant Objects
 - Never use -er names
 - Make one constructor primary
@@ -142,6 +184,7 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - Emphasize problems instead of hiding them. Make them visible and easy to trace.
 
 ## References
+- David West: Object Thinking
 - Yegor Bugayenko: Elegant Objects
 - https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html
 - Constructors or Static Factory Methods? https://www.yegor256.com/2017/11/14/static-factory-methods.html
