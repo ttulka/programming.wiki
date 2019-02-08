@@ -25,6 +25,7 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 
 - The true difference among programming languages are those that reflect philosophical ideals and values.
 - Even if the programming language is OOP benign, it is still possible to write nonobject code.
+- Just using a particular language (like Java) doesn't mean you build objects; only object thinking about decomposition assures that you build objects.
 - Classes with "controller" or "manager" in the name are a sign of traditional thinking over object thinking.
 - Isomorphism of the modules (objects) in problem and solution space is essential quality for software.
 - Object identification and responsibility assignment are based on the structure of the problem domain rather then on the structure of some potential computer program solution.
@@ -43,7 +44,7 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 Any decomposition, however complicated the domain, will result in the identification of a relatively few kinds of objects and only objects. There is nothing "left over" that is not an object.
 
 - **Relationships** would themselves become just another kind of object.
-- **Data**: whatever manipulations and transformations are required of an object, even a character, are realized by that object itself instead of some other kind of thing (a procedure) acting upon that object.
+- **Data**: Because everything is an object, there is no data. Whatever manipulations and transformations are required of an object, even a character, are realized by that object itself instead of some other kind of thing (a procedure) acting upon that object.
 - **Procedures** are organized collections of messages, and both the collection and the message are nothing more than ordinary objects.
 
 #### Domain-Driven Object Discovery and Definition
@@ -51,6 +52,10 @@ Any decomposition, however complicated the domain, will result in the identifica
 - Behavior is the key to finding the natural joints in the real world.
 
 *Consider a cat and a tiger. How do they differ? Why do we have separate names for them? One can hurt us, the other provides companionship. It is this behavior that causes us to make the distinction. It is not attributes, because both have eye color, number of feet, tail length, and so on. The value of those attributes if quite different, but the attribute set remains relatively constant.*
+
+**Responsibility** is used  to aid in discovering who (which object) should be charged with a task without the need to think about the object's structure. We should not know object's structure! 
+- Responsibilities are characterized from the point of view of a potential client of a service.
+- Responsibilities are not functions, although there is a superficial resemblance. The easiest way to differentiate between a responsibility and a function is to remember that a responsibility reflects expectations in the problem space (domain), while a function reflects an implementation detail in the solution space (computer program).
 
 #### Objects must be Composable
 - The purpose and capabilities of the object are clearly stated.
