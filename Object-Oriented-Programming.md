@@ -66,6 +66,12 @@ Any decomposition, however complicated the domain, will result in the identifica
 - Unlike puppet modules, **objects are autonomous**.
 - Eliminating centralized control is one of the hardest lessons to be learned by objects developers.
 
+### Encapsulation
+Encapsulation defines the "insides" (structural definition and enabling mechanism) of an object as private space to or of which no one except the object itself should have access or knowledge.
+
+Encapsulation implies more than respecting the public/private boundary. Object users should not make assumptions about what is behind the barrier either.
+- Integrity of objects should not be violated.
+
 ## Elegant Objects
 - Never use -er names
 - Make one constructor primary
