@@ -14,10 +14,14 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 
 **Object** is a representative of its encapsulated data. Not a connector between its inner and outside world. Not a collection of procedures to call to manipulate the data inside.
 - *Data structures vs. objects*: Data structures are transparent, while objects are solid. Data structures are glass boxes, while objects are black boxes. Data structures are passive, while objects are active.
+- An object should not do too much or know too much.
+- Objects are not and should not be aware of their clients.
 
 **Method** is the name given to the block of code that is executed in response to a specific message. Each message in an object's protocol must have a corresponding method.
 
 **Domain** might be a business enterprise or a type of business, A domain might be nothing more than a focused community of objects collectively providing a particular set of services.
+- It's never appropriate to tell yourself: "This is what the code will look like." - understand the domain first.
+- The longer a software developer works in a domain, the more effective his software work will be.
 
 **Application** is a community of objects focused on accomplishing a well-defined set of collective responsibilities.
 
@@ -26,6 +30,7 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 - You don't need OO encapsulation with immutability, OO encapsulation is a feature for mutability.
 
 ## Object Thinking
+- Objects are not something you do; objects are a way that you think.
 - People are a harder problem to address than tools, techniques, and process.
 - It is no longer possible to believe that either method or process (or both) is an adequate substitute for better people.
 
@@ -39,8 +44,6 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 - Problem domain is modeled and decomposed without consideration of how would be implemented.
 - If decomposition is based on a "natural" partitioning of the domain, the resultant models and software components will be simpler to implement. If, instead, decomposition is based "artificial", or computer-derived, abstractions such as memory structures, operations, or functions, the opposite results will accrue.
 - Only if performance mandates cannot be satisfied with effective design is it appropriate to consider selecting a language based on whether it provides more direct access to and control of hardware.
-
-- Reuse is not a goal of object thinking; composability is. Composable objects will be reused as a matter of course, so reuse is but a byproduct of a more general goal.
 
 ### Four Presuppositions to Object Thinking
 1. Everything is an object.
@@ -70,6 +73,8 @@ Any decomposition, however complicated the domain, will result in the identifica
 - Language common to the domain.
 - The capabilities of an object do not vary as a function of the context in which it is used.
 
+- Reuse is not a goal of object thinking; composability is. Composable objects will be reused as a matter of course, so reuse is but a byproduct of a more general goal.
+
 #### Distributed Cooperation and Communication
 - Unlike puppet modules, **objects are autonomous**.
 - Eliminating centralized control is one of the hardest lessons to be learned by objects developers.
@@ -86,6 +91,27 @@ A business requirement might be satisfied by an individual object or by a group 
 If a business requirement can be satisfied with by a single object, it becomes a responsibility of that object. If a group of objects is required, the business requirement is most likely to be expressed as a set of individual object responsibilities plus a script that ensures the proper coordinated invocation of those responsibilities.
 
 A **story**, as used in XP, is a synonym for business requirement.
+
+### Abstraction, Generalization, Classification and Essentialism
+
+**Abstraction** is the act of separation characteristics into the *relevant* and *irrelevant* to facilitate focusing on the relevant without distraction or undue complexity. 
+- *"Keep things simple by not providing abstractions until the abstractions provide simplicity." -- Kent Beck
+- The abstraction should arise from refactoring rather than from activities typically associated with the analysis and design.
+
+**Generalization** also involves separation but more in terms of *shared* and *not shared* characteristics.
+
+**Classification** involves (depending on  the linguistic theory) either separation based on conformance to a set definition or similarity to a prototype - the separation being in the class or not.
+
+**Essentialism** is an attempt to separate *accident* and *essence* - to identify the characteristic that is essential to being considered an instance of some class.
+
+### The Impedance Mismatch Problem
+- Database philosophy is almost totally inconsistent with the philosophy behind object thinking.
+- Databases violate the axiom that everything is an object. They violate the principle that no object can do things to another object. Databases celebrate centralized control.
+
+- Objects are not defined based on their attributes, but entities and the tables that they inhabit in a database are defined in precisely that manner.
+- Objects have variables that can contain arbitrarily complex objects, including collections and multivalued  constructs. Databases can store only a defined, and limited, set of primitive types.
+- There is no assurance that an object's value in the application is consistent with its value in the database.
+- Databases do not preserve the encapsulation of an object.
 
 ## Elegant Objects
 - Never use -er names
