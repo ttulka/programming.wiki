@@ -15,6 +15,12 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 **Object** is a representative of its encapsulated data. Not a connector between its inner and outside world. Not a collection of procedures to call to manipulate the data inside.
 - *Data structures vs. objects*: Data structures are transparent, while objects are solid. Data structures are glass boxes, while objects are black boxes. Data structures are passive, while objects are active.
 
+**Method** is the name given to the block of code that is executed in response to a specific message. Each message in an object's protocol must have a corresponding method.
+
+**Domain** might be a business enterprise or a type of business, A domain might be nothing more than a focused community of objects collectively providing a particular set of services.
+
+**Application** is a community of objects focused on accomplishing a well-defined set of collective responsibilities.
+
 **Factory Pattern**, in Java, works like an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language this functionality would be available in the `new` operator.
 
 - You don't need OO encapsulation with immutability, OO encapsulation is a feature for mutability.
@@ -29,10 +35,12 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 - Classes with "controller" or "manager" in the name are a sign of traditional thinking over object thinking.
 - Isomorphism of the modules (objects) in problem and solution space is essential quality for software.
 - Object identification and responsibility assignment are based on the structure of the problem domain rather then on the structure of some potential computer program solution.
-- If you *think* about design using an implementation language, your *designing* will be anhanced or restricted by that language.
+- If you *think* about design using an implementation language, your *designing* will be enhanced or restricted by that language.
 - Problem domain is modeled and decomposed without consideration of how would be implemented.
-- If decomposition is based on a "natural" partitioning of the domain, the resultant models and software components will be simpler to implement. If, instead, decomposition is based "artifical", or computer-derived, abstractions such as memory structures, operations, or functions, the opposite results will accrue.
+- If decomposition is based on a "natural" partitioning of the domain, the resultant models and software components will be simpler to implement. If, instead, decomposition is based "artificial", or computer-derived, abstractions such as memory structures, operations, or functions, the opposite results will accrue.
 - Only if performance mandates cannot be satisfied with effective design is it appropriate to consider selecting a language based on whether it provides more direct access to and control of hardware.
+
+- Reuse is not a goal of object thinking; composability is. Composable objects will be reused as a matter of course, so reuse is but a byproduct of a more general goal.
 
 ### Four Presuppositions to Object Thinking
 1. Everything is an object.
@@ -71,6 +79,13 @@ Encapsulation defines the "insides" (structural definition and enabling mechanis
 
 Encapsulation implies more than respecting the public/private boundary. Object users should not make assumptions about what is behind the barrier either.
 - Integrity of objects should not be violated.
+
+### Business Requirement
+A business requirement might be satisfied by an individual object or by a group of cooperating objects. Those objects can be human, mechanical, or software based. 
+
+If a business requirement can be satisfied with by a single object, it becomes a responsibility of that object. If a group of objects is required, the business requirement is most likely to be expressed as a set of individual object responsibilities plus a script that ensures the proper coordinated invocation of those responsibilities.
+
+A **story**, as used in XP, is a synonym for business requirement.
 
 ## Elegant Objects
 - Never use -er names
