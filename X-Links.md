@@ -93,3 +93,9 @@ Dependency Injection Boundaries: https://advancedweb.hu/2018/03/06/dependency-in
 - Making Modern Web Content Discoverable for Search (Chrome Dev Summit 2018): https://www.youtube.com/watch?v=YP2tMBhyU0I
 
 - Separating concepts in React: https://www.youtube.com/watch?v=x7cQ3mrcKaY
+
+Passing Objects vs. Primitives: https://softwareengineering.stackexchange.com/questions/387870/passing-objects-vs-primitives
+
+DDD meets OOP: How to implement an object-oriented repository https://softwareengineering.stackexchange.com/questions/386901/ddd-meets-oop-how-to-implement-an-object-oriented-repository/
+
+At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/
