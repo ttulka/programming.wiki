@@ -99,3 +99,5 @@ Passing Objects vs. Primitives: https://softwareengineering.stackexchange.com/qu
 DDD meets OOP: How to implement an object-oriented repository https://softwareengineering.stackexchange.com/questions/386901/ddd-meets-oop-how-to-implement-an-object-oriented-repository/
 
 At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/
+
+The Dehumanisation of Agile and Objects - James Coplien: https://m.youtube.com/watch?v=ZrBQmIDdls4
