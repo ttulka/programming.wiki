@@ -689,7 +689,7 @@ const a2 = [...new Set(a1)];  // [1,3]
 #### Streaming
 ```javascript
 [1, 2, 3].map(x => x * 10).reduce((sum,x) => sum + x) // 60
-[1, 2, 3].map((x, idx, arr) => arr[0] + x + idx + this.salt, { salt: 100})
+[1, 2, 3].map(function(x, idx, arr){ return arr[0] + x + idx + this.salt}, {salt: 100}) // 102, 104, 106
 
 // reduceRight is starting at the end and looping until the beginning of the array
 ["a","b","c"].reduce((sum,x) => sum + x)       // abc
