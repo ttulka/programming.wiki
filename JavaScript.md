@@ -574,6 +574,8 @@ var person = new Person();
 person.say("hello");  // [object Object] says hello  == person.say.call(person, "hello");
 ```
 
+When using arrow function, the lexical scope is preserved so `this` is referring to the context in which translated object has defined in, not the the actual object that holds the reference to the function.
+
 ### Arrays
 ```javascript
 var arr = new Array(1,2,3)
@@ -687,6 +689,7 @@ const a2 = [...new Set(a1)];  // [1,3]
 #### Streaming
 ```javascript
 [1, 2, 3].map(x => x * 10).reduce((sum,x) => sum + x) // 60
+[1, 2, 3].map((x, idx, arr) => arr[0] + x + idx + this.salt, { salt: 100})
 
 // reduceRight is starting at the end and looping until the beginning of the array
 ["a","b","c"].reduce((sum,x) => sum + x)       // abc
@@ -795,6 +798,10 @@ console.log(w, x, remaining); // 1, 2, {y:3, z:4}
 // destructuring for array items
 var csvFileLine = '1997,John Doe,US,john@doe.com,New York';
 var { 2: country, 4: state } = csvFileLine.split(',');
+
+// destructuring for function parameters
+var numbers = [1,2,3];
+Math.max(...numbers);  //3
 ```
 
 ##### Simulating named parameters with object destructuring
