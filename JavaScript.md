@@ -537,6 +537,18 @@ async function f1() {
 f1();
 ```
 
+`await` is not a no-op. If the awaited thing is not a promise, it is wrapped in a promise, that promise is awaited. Therefore `await` changes the execution order:
+
+```javascript
+// prints 1,2,3
+console.log(1);
+(async function() {
+  var x = await null; // remove await to see 1,3,2
+  console.log(3);
+})();
+console.log(2);
+```
+
 ### `this`
 While it may often seem that this is related to “object-oriented patterns,” in JS `this` is a different mechanism.
 
