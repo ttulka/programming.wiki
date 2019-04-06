@@ -1193,3 +1193,4 @@ asyncFuncPromise1()
 - https://codeburst.io/javascript-null-vs-undefined-20f955215a2
 - https://medium.com/appsflyer/10-tips-for-javascript-debugging-like-a-pro-with-console-7140027eb5f6
 - Cheatsheet for JavaScript array methods: https://gist.github.com/rauschma/f7b96b8b7274f2e2d8dab899803346c3
+- Tips for JavaScript: https://medium.com/@bretcameron/12-javascript-tricks-you-wont-find-in-most-tutorials-a9c9331f169d
