@@ -26,6 +26,8 @@ Mathematics for Computer Science: https://www.cs.princeton.edu/courses/archive/s
 
 Algebraic data types: https://codewords.recurse.com/issues/three/algebra-and-calculus-of-algebraic-data-types
 
+FunctionalJ - Functional Java: https://github.com/NawaMan/FunctionalJ
+
 The Outrageous Cost of Skipping TDD & Code Reviews: https://medium.com/javascript-scene/the-outrageous-cost-of-skipping-tdd-code-reviews-57887064c412
 
 The best of OOP & FP: https://www.youtube.com/watch?v=HSk5fdKbd3o
