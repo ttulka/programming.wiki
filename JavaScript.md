@@ -550,7 +550,13 @@ console.log(2);
 ```
 
 ### `this`
-While it may often seem that this is related to “object-oriented patterns,” in JS `this` is a different mechanism.
+`this` represents the function’s context.
+
+`this` is an implicit input.
+
+When `this` is used, we need to always call the function with `call()` or `apply()` and pass in the context object.
+
+While it may often seem that `this` is related to “object-oriented patterns,” in JS `this` is a different mechanism.
 
 If a function has a `this` reference inside it, that `this` reference usually points to an object. But which object it points to depends on how the function was called.
 - `this` does not refer to the function itself.
