@@ -103,3 +103,5 @@ DDD meets OOP: How to implement an object-oriented repository https://softwareen
 At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/
 
 The Dehumanisation of Agile and Objects - James Coplien: https://m.youtube.com/watch?v=ZrBQmIDdls4
+
+Design Colors: https://coolors.co/app
