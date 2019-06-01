@@ -105,3 +105,5 @@ At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2
 The Dehumanisation of Agile and Objects - James Coplien: https://m.youtube.com/watch?v=ZrBQmIDdls4
 
 Design Colors: https://coolors.co/app
+
+Tips for web design: https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886
