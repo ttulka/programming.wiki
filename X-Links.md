@@ -107,3 +107,5 @@ The Dehumanisation of Agile and Objects - James Coplien: https://m.youtube.com/w
 Design Colors: https://coolors.co/app
 
 Tips for web design: https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886
+
+CSS Tips: https://medium.com/@bretcameron/parallax-images-sticky-footers-and-more-8-useful-css-tricks-eef12418f676
