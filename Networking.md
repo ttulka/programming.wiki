@@ -1,14 +1,14 @@
 ## TCP/IP Protocol Suite
 
 **Backbone ISPs** provide connectivity between the end users.
-- backbone networks are connected by complex switching
-- stations (normally run by a third party) called **network access points (NAPs)**
-- created and maintained by specialized companies
+- backbone networks are connected by complex switching,
+- stations (normally run by a third party) called **network access points (NAPs)**,
+- created and maintained by specialized companies.
 
 ### Protocols
 **Protocol** is a set of rules that governs communication.
-- defines _what_, _how_ and _when_ is communicated
-- key elements: _syntax_, _semantics_, and _timing_
+- defines _what_, _how_ and _when_ is communicated,
+- key elements: _syntax_, _semantics_, and _timing_.
 
 **Syntax** refers to the structure of the data, meaning the order in which they are presented.
 
@@ -28,6 +28,18 @@ The **Internet Research Task Force (IRTF)** is a forum of working groups managed
 The **Internet Assigned Numbers Authority (IANA)**, supported by the U.S. government, was responsible for the management of Internet domain names and addresses until October 1998. At that time the **Internet Corporation for Assigned Names and Numbers (ICANN)**, a private nonprofit corporation managed by an international board, assumed IANA operations.
 
 The **Network Information Center (NIC)** is responsible for collecting and distributing information about TCP/IP protocols.
+
+### The OSI model
+The OSI model is composed of seven ordered layers: physical (layer 1), data link (layer 2), network (layer 3), transport (layer 4), session (layer 5), presentation (layer 6), and application (layer 7).
+
+**Encapsulation**: Data part of a packet at level N is carrying the whole packet (data and overhead) from level N + 1.
+
+#### Physical Layer
+The physical layer coordinates the functions required to carry a bit stream over a physical medium.
+- responsible for moving individual bits from one node to the next,
+- deals with the mechanical and electrical specifications of the interface and transmission media,
+- defines the procedures and functions that physical devices nd interfaces have to perform for transmission to occur.
+
 
 
 ## References
