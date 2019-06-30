@@ -34,12 +34,52 @@ The OSI model is composed of seven ordered layers: physical (layer 1), data link
 
 **Encapsulation**: Data part of a packet at level N is carrying the whole packet (data and overhead) from level N + 1.
 
+![OSI Model](https://raw.githubusercontent.com/ttulka/programming/master/asserts/osi-model.png)
+
 #### Physical Layer
 The physical layer coordinates the functions required to carry a bit stream over a physical medium.
 - responsible for moving individual bits from one node to the next,
 - deals with the mechanical and electrical specifications of the interface and transmission media,
 - defines the procedures and functions that physical devices nd interfaces have to perform for transmission to occur.
 
+Concerned with the following:
+- **physical characteristics** of interfaces and media,
+- **representation of bits** (how 0s and 1s are changed to signals),
+- **data rate** (the number of bits sent each second),
+- **synchronization of bits**,
+- **line configuration** (connection of devices to the media),
+- **physical topology** (how devices are connected to make a network: mesh, star, ring, bus),
+- **transmission mode** (simplex, half-duplex, full-duplex).
+
+#### Data Link Layer
+The data link layer transforms the physical layer, a raw transmission facility, to a reliable link. It makes the physical layer appear error-free to the upper layer (network layer).
+- **framing** (divides the stream of bits received from the network layer into manageable data units called frames),
+- **physical addressing**,
+- **flow control**,
+- **error control**,
+- **access control*.
+
+#### Network Layer
+The network layer is responsible for the source-to-destination delivery of a packet, possibly across multiple networks (links).
+- **logical addressing**,
+- **routing**.
+
+If two systems are connected to the same link, there is usually no need for a network layer. However, if the two systems are attached to different networks (links) with connecting devices between the networks (links), there is often a need for the network layer to accomplish source-to-destination delivery.
+
+#### Transport Layer
+The transport layer is responsible for **process-to-process delivery** of the entire message. A process is an application program running on the host.
+- **service-point addressing**,
+- **segmentation and reassembly**,
+- **connection control**,
+- **flow control**,
+- **error control**.
+
+#### Session Layer (not in TCP/IP)
+The session layer is the network dialog controller. It establishes, maintains, and synchronizes the interaction between communicating systems.
+
+#### Presentation Layer (not in TCP/IP)
+The processes (running programs) in two systems are usually exchanging information in the form of character strings, numbers, and so on. The information should be changed to bit streams before being transmitted. Because different computers use different encoding systems, the presentation layer is responsible for interoperability between these different encoding methods.
+- syntax and semantics of the information exchanged between two systems.
 
 
 ## References
