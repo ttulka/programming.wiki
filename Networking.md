@@ -161,6 +161,53 @@ In **classful addressing**, the address space is divided into five classes: A, B
 
 ![IPv4 classes](https://raw.githubusercontent.com/ttulka/programming/master/asserts/ipv4-classes.png)
 
+The first address, **network address**, is particularly important because it is used in routing a packet to its destination network.
+- the network address is the identifier of a network.
+
+A **network mask** or a default mask in classful addressing is a 32-bit number with n leftmost bits all set to 1s and (32 − n) rightmost bits all set to 0s.
+- routers in the Internet normally use the network mask to extract the network address from the destination address of a packet,
+- when the destination address is ANDed with the default mask, the result is the network address.
+
+![Network mask example](https://raw.githubusercontent.com/ttulka/programming/master/asserts/network-mask-example.png)
+
+In **subnetting**, a network is divided into several smaller subnetworks (subnets) with each subnetwork having its own subnetwork address.
+
+![Subnetting](https://raw.githubusercontent.com/ttulka/programming/master/asserts/subnetting.png)
+
+In **supernetting**, an organization can combine several class C blocks to create a larger range of addresses. In other words, several networks are combined to create a supernetwork. By doing this, an organization can apply for several class C blocks instead of just one. For example, an organization that needs 1000 addresses can be granted four class C blocks.
+
+In **classless addressing**, the prefix defines the network and the suffix defines the host.
+- the prefix length in classless addressing can be 1 to 32.
+
+#### All-Zeros Address
+When a host needs to send an IPv4 packet but it does not know its own address.
+- used by a host at bootstrap time when it does not know its IPv4 address.
+
+#### All-Ones Address: Limited Broadcast Address
+The block `255.255.255.255/32`, which contains one single address, is reserved for limited broadcast address in the current network. A host that wants to send a message to every other host can use this address as a destination address in an IPv4 packet.
+
+#### Loopback Addresses
+The block `127.0.0.0/8` is used for the loopback address, which is an address used to test the software on a machine. When this address is used, a packet never leaves the machine; it simply returns to the protocol software.
+
+#### Private Addresses
+A number of blocks are assigned for private use. They are not recognized globally. These addresses are used either in isolation or in connection with network address translation techniques (e.g. NAT).
+
+| Block         | Number of addresses | Block          | Number of addresses |
+| ------------- | ------------------- | -------------- | ------------------- |
+| 10.0.0.0/8    | 16,777,216          | 192.168.0.0/16 | 65,536              |
+| 172.16.0.0/12 | 1,047,584           | 169.254.0.0/16 | 65,536              |
+
+#### Multicast Addresses
+The block `224.0.0.0/4` is reserved for multicast communication.
+
+#### Network Address
+The first address (with the suffix set all to 0s) in a block defines the network address. It actually defines the network itself (cabling) and not any host in the network.
+
+#### Direct Broadcast Address
+The last address in a block or subblock (with the suffix set all to 1s) can be used as a direct broadcast address. This address is usually used by a router to send a packet to all hosts in a specific network. All hosts will accept a packet having this type of destination address.
+
+### Network Address Translation (NAT)
+TBD
 
 ## References
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
