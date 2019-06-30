@@ -51,13 +51,33 @@ Concerned with the following:
 - **physical topology** (how devices are connected to make a network: mesh, star, ring, bus),
 - **transmission mode** (simplex, half-duplex, full-duplex).
 
+**Repeater** is a device that operates only in the physical layer. Signals that carry information within a network can travel a fixed distance before attenuation endangers the integrity of the data. A repeater receives a signal and, before it becomes too weak or corrupted, regenerates and retimes the original bit pattern. The repeater then sends the refreshed signal.
+- a repeater forwards every bit; it has no filtering capability.
+
+In a star topology, a repeater is a multiport device, often called a **hub**, that can be used to serve as the connecting point and at the same time function as a repeater.
+
+**Bridge** operates in both the physical and the data link layers. As a physical-layer device, it regenerates the signal it receives. As a data link layer device, the bridge can check the MAC addresses (source and destination) contained in the frame.
+- a bridge has a table used in filtering decisions,
+- a bridge does not change the physical (MAC) addresses in a frame.
+
+**Two-layer switch** performs at the physical and data link layer; it is a sophisticated bridge with faster for-
+warding capability.
+
+##### Routers
+A **router** is a three-layer device; it operates in the physical, data link, and network layers. As a physical layer device, it regenerates the signal it receives. As a data link layer device, the router checks the physical addresses (source and destination) contained in the packet. As a network layer device, a router checks the network layer addresses (addresses in the IP layer). 
+- bridges change collision domains, but routers limit broadcast domains,
+- two networks (LANs or WANs) connected by a router become an internetwork or an internet.
+
+A repeater or a bridge connects segments of a LAN.
+A router connects independent LANs or WANs to create an internetwork (internet).
+
 #### Data Link Layer
 The data link layer transforms the physical layer, a raw transmission facility, to a reliable link. It makes the physical layer appear error-free to the upper layer (network layer).
 - **framing** (divides the stream of bits received from the network layer into manageable data units called frames),
 - **physical addressing**,
 - **flow control**,
 - **error control**,
-- **access control*.
+- **access control**.
 
 #### Network Layer
 The network layer is responsible for the source-to-destination delivery of a packet, possibly across multiple networks (links).
@@ -65,6 +85,8 @@ The network layer is responsible for the source-to-destination delivery of a pac
 - **routing**.
 
 If two systems are connected to the same link, there is usually no need for a network layer. However, if the two systems are attached to different networks (links) with connecting devices between the networks (links), there is often a need for the network layer to accomplish source-to-destination delivery.
+
+The network layer in the Internet today is a **packet-switched** network. In this type of network, a message from the upper layer is divided into manageable packets and each packet is sent through the network. The packets are assembled at the destination.
 
 #### Transport Layer
 The transport layer is responsible for **process-to-process delivery** of the entire message. A process is an application program running on the host.
@@ -118,10 +140,26 @@ The transport layer is represented in the TCP/IP suite by two protocols: **User 
 The application layer allows a user to access the services of our private internet or the global Internet.
 - the unit of communication at the application layer is a **message**.
 
-![TCP/IP Model](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-model-addresses.png)
+### Addressing
 
+![TCP/IP Addresses](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-model-addresses.png)
 
+#### Ports
+The label assigned to a process is called a **port address**. 
+- a port address is 16 bits in length.
 
+Physical addresses change from hop to hop, but the logical and port addresses usually remain the same.
+
+### IP Address v4
+Two devices on the Internet can never have the same address at the same time. However, if a device has two connections to the Internet, via two networks, it has two IPv4 addresses. The IPv4 addresses are universal in the sense that the addressing system must be accepted by any host that wants to be connected to the Internet.
+- an IPv4 address is 32 bits long,
+- the address space of IPv4 is 2^32 or 4,294,967,296.
+
+In **classful addressing**, the address space is divided into five classes: A, B, C, D, and E.
+
+![IPv4 classful addressing](https://raw.githubusercontent.com/ttulka/programming/master/asserts/classful-addressing.png)
+
+![IPv4 classes](https://raw.githubusercontent.com/ttulka/programming/master/asserts/ipv4-classes.png)
 
 
 ## References
