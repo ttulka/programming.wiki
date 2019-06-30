@@ -81,6 +81,48 @@ The session layer is the network dialog controller. It establishes, maintains, a
 The processes (running programs) in two systems are usually exchanging information in the form of character strings, numbers, and so on. The information should be changed to bit streams before being transmitted. Because different computers use different encoding systems, the presentation layer is responsible for interoperability between these different encoding methods.
 - syntax and semantics of the information exchanged between two systems.
 
+## TCP/IP Protocol Suite
+The application layer in the suite is usually considered to be the combination of three layers in the OSI model (session, presentation, and application).
+
+![TCP/IP Model](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-suite.png)
+
+**Link** is a network that allows a set of computers to communicate with each other.
+
+#### Physical Layer
+TCP/IP does not define any specific protocol for the physical layer. It supports all of the standard and proprietary protocols. 
+- communication is between two hops or nodes, either a computer or router, 
+- the unit of communication is a single **bit**.
+
+#### Data Link Layer
+TCP/IP does not define any specific protocol for the data link layer either. It supports all of the standard and proprietary protocols.
+- two nodes communicate logically at the data link layer, not physically,
+- unit of communication however, is a packet called a **frame**.
+
+A frame is a packet that encapsulates the data received from the network layer with an added header and sometimes a trailer. The head, among other communication information, includes the source and destination of frame.
+
+#### Network Layer
+The **Internet Protocol (IP)** is the transmission mechanism used by the TCP/IP protocols. 
+- IP transports data in packets called **datagrams**, each of which is transported separately. 
+
+Datagrams can travel along different routes and can arrive out of sequence or be duplicated. IP does not keep track of the routes and has no facility for reordering datagrams once they arrive at their destination.
+
+#### Transport Layer
+The network layer is responsible for sending individual datagrams from computer A to computer B; the transport layer is responsible for **delivering the whole message**, which is called a **segment**, a user datagram, or a packet, from A to B. 
+- a segment may consist of a few or tens of datagrams.
+
+The segments need to be broken into datagrams and each datagram has to be delivered to the network layer for transmission.
+
+The transport layer is represented in the TCP/IP suite by two protocols: **User Datagram Protocol (UDP)** and **Transmission Control Protocol (TCP)** and *Stream Control Transmission Protocol (SCTP)**.
+
+#### Application Layer
+The application layer allows a user to access the services of our private internet or the global Internet.
+- the unit of communication at the application layer is a **message**.
+
+![TCP/IP Model](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-model-addresses.png)
+
+
+
+
 
 ## References
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
