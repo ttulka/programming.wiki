@@ -281,5 +281,23 @@ When the mobile host sends a packet to the remote host, there is no inefficiency
 
 ![Mobile IP inefficiency](https://raw.githubusercontent.com/ttulka/programming/master/asserts/mobile-ip-inefficiency.png)
 
+### Multicasting
+A multicast router is response to send a copy of a multicast packet to all members of the corresponding group.
+- In multicasting, there is one source and a group of destinations. 
+- Multicast routing is more difficult than unicast routing.
+
+![Multicast vs multiple unicast](https://raw.githubusercontent.com/ttulka/programming/master/asserts/multicast-vs-multiple-unicast.png)
+
+Emulation of multicasting through multiple unicasting is not efficient and may create long delays, particularly with a large group.
+
+**Flooding** accomplishes the first goal of multicasting: every network with active members receives the packet. However,
+so will networks without active members. This is a broadcast, not a multicast. There is another problem: it creates loops. A packet that has left the router may come back again from another interface or the same interface and be forwarded again. Some flooding protocols keep a copy of the packet for a while and discard any duplicates to avoid loops. The next strategy, reverse path forwarding, corrects this defect.
+- Flooding broadcasts packets, but creates loops in the systems.
+
+**Reverse path forwarding (RPF)** is a modified flooding strategy. To prevent loops, only one copy is forwarded; the other copies are dropped. In RPF, a router forwards only the copy that has traveled the shortest path from the source to the router. To find this copy, RPF uses the unicast routing table.
+- RPF eliminates the loop in the flooding process.
+
+TBD
+
 ## References
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
