@@ -71,6 +71,10 @@ A **router** is a three-layer device; it operates in the physical, data link, an
 A repeater or a bridge connects segments of a LAN.
 A router connects independent LANs or WANs to create an internetwork (internet).
 
+Packets pass through physical networks to reach these hosts and routers.
+At the physical level, the hosts and routers are recognized by their physical addresses. 
+A physical address is a local address. Its jurisdiction is a local network. It should be unique locally, but not necessarily universally. It is called a physical address because it is usually (but not always) implemented in hardware. Examples of physical addresses are 48-bit MAC addresses in the Ethernet protocol, which are imprinted on the NIC installed in the host or router.
+
 #### Data Link Layer
 The data link layer transforms the physical layer, a raw transmission facility, to a reliable link. It makes the physical layer appear error-free to the upper layer (network layer).
 - **framing** (divides the stream of bits received from the network layer into manageable data units called frames),
@@ -207,7 +211,71 @@ The first address (with the suffix set all to 0s) in a block defines the network
 The last address in a block or subblock (with the suffix set all to 1s) can be used as a direct broadcast address. This address is usually used by a router to send a packet to all hosts in a specific network. All hosts will accept a packet having this type of destination address.
 
 ### Network Address Translation (NAT)
-TBD
+Network address translation (NAT) allows a site to use a set of **private addresses for internal communication** and a set of global Internet addresses (at least one) for communication with the rest of the world.
+
+In most situations only a portion of computers in a small network need access to the Internet simultaneously. This means that the number of allocated addresses does not have to match the number of computers in the network.
+
+#### Address Translation
+All of the outgoing packets go through the NAT router, which replaces the source address in the packet with the global NAT address. All incoming packets also pass through the NAT router, which replaces the destination address in the packet (the NAT router global address) with the appropriate private address.
+
+![NAT address translation](https://raw.githubusercontent.com/ttulka/programming/master/asserts/nat-address-translation.png)
+
+Using only one global address by the NAT router allows only one private-network host to access the same external host. To remove this restriction, the NAT router can use a pool of global addresses.
+
+No private-network host can access two external server programs (e.g., HTTP and TELNET) at the same time. And, likewise, two private-network hosts cannot access the same external server program (e.g., HTTP or TELNET) at the same time.
+
+To allow a many-to-many relationship between private-network hosts and external server programs, we need more information in the **translation table**.
+
+### Internet Protocol Version 4 (IPv4)
+IP is an unreliable and connectionless datagram protocol a **best-effort delivery service**.
+- If reliability is important, IP must be paired with a reliable protocol such as TCP
+IP is a connectionless protocol for a packet switching network that uses the datagram approach.
+- Datagrams sent by the same source to the same destination could arrive out of order.
+
+Packets in the network (internet) layer are called **datagrams** - variable-length packets consisting of two parts: header
+and data.
+
+**Checksum** in IP covers only the header, not the data.
+
+#### Fragmentation
+In order to make the IP protocol independent of the physical network, the designers decided to make the maximum length of the IP datagram equal to 65,535 bytes. This makes transmission more efficient if we use a protocol with an MTU of this size. However, for other physical networks, we must divide the datagram to make it possible to pass through these networks.
+
+The source usually does not fragment the IP packet. The transport layer will instead segment the data into a size that can be accommodated by IP and the data link layer in use.
+
+When a datagram is fragmented, each fragment has its own header with most of the fields repeated, but some changed. A fragmented datagram may itself be fragmented if it encounters a network with an even smaller MTU. In other words, a datagram can be fragmented several times before it reaches the final destination.
+
+A datagram can be fragmented by the source host or any router in the path. The reassembly of the datagram, however, is done only by the destination host because each fragment becomes an independent datagram. Whereas the fragmented datagram can travel through different routes, and we can never control or guarantee which route a fragmented datagram may take, all of the fragments belonging to the same datagram should finally arrive at the destination host. So it is logical to do the reassembly at the final destination. An even stronger objection for reassembling packets during the transmission is the loss of efficiency it incurs.
+
+When a datagram is fragmented, required parts of the header must be copied by all fragments.
+- Only data in a datagram is fragmented.
+
+### Address Resolution Protocol (ARP)
+ARP associates an IP address with its physical address. On a typical physical network, such as a LAN, each device on a link is identified by a physical or station address that is usually imprinted on the NIC.
+
+Anytime a host, or a router, needs to find the physical address of another host or router on its network, it sends an ARP query packet. The packet includes the physical and IP addresses of the sender and the IP address of the receiver. Because the sender does not know the physical address of the receiver, the query is broadcast over the network.
+
+- Delivery of a packet to a host or router requires two levels of addresses: logical and physical. A logical address identifies a host or router at the network level. TCP/IP calls this logical address an IP address. A physical address identifies a host or router at the physical level.
+- Mapping of a logical address to a physical address can be static or dynamic. Static mapping involves a list of logical and physical addresses; maintenance of the list requires high overhead.
+- The address resolution protocol (ARP) is a dynamic mapping method that finds a physical address given a logical address. An ARP request is broadcast to all devices on the network. An ARP reply is unicast to the host requesting the mapping.
+- In proxy ARP, a router represents a set of hosts. When an ARP request seeks the physical address of any host in this set, the router sends its own physical address. This creates a subnetting effect.
+
+An ARP request is broadcast; an ARP reply is unicast.
+
+### Internet Control Message Protocol (ICMP)
+The Internet Control Message Protocol (ICMP) supports the unreliable and connectionless Internet Protocol (IP).
+
+ICMP messages are encapsulated in IP datagrams. There are two categories of ICMP messages: _error-reporting_ and _query messages_. The error-reporting messages report problems that a router or a host (destination) may encounter when it processes an IP packet. The query messages, which occur in pairs, help a host or a network manager get specific information from a router or another host.
+
+The checksum for ICMP is calculated using both the header and the data fields of the ICMP message.
+
+There are several tools that can be used in the Internet for debugging. We can find if a host or router is alive and running. Two of these tools are _ping_ and _traceroute_.
+
+### Mobile IP
+When a host moves from one network to another, the IP addressing structure needs to be modified.
+
+Mobile IP has two addresses for a mobile host: one home address and one care-of address. The home address is permanent; the care-of address changes as the mobile host moves from one network to another.
+
+![Mobile IP](https://raw.githubusercontent.com/ttulka/programming/master/asserts/mobile-ip.png)
 
 ## References
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
