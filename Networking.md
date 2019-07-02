@@ -277,5 +277,9 @@ Mobile IP has two addresses for a mobile host: one home address and one care-of 
 
 ![Mobile IP](https://raw.githubusercontent.com/ttulka/programming/master/asserts/mobile-ip.png)
 
+When the mobile host sends a packet to the remote host, there is no inefficiency; the communication is local. However, when the remote host sends a packet to the mobile host, the packet crosses the Internet twice.
+
+![Mobile IP inefficiency](https://raw.githubusercontent.com/ttulka/programming/master/asserts/mobile-ip-inefficiency.png)
+
 ## References
 - Behrouz A. Forouzan: TCP/IP Protocol Suite (4th)
