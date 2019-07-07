@@ -127,18 +127,85 @@ TCP/IP does not define any specific protocol for the data link layer either. It 
 A frame is a packet that encapsulates the data received from the network layer with an added header and sometimes a trailer. The head, among other communication information, includes the source and destination of frame.
 
 #### Network Layer
+The network layer is responsible for communication at the computer level (host-to-host communication). A network layer protocol can deliver the message only to the destination computer.
+
 The **Internet Protocol (IP)** is the transmission mechanism used by the TCP/IP protocols. 
 - IP transports data in packets called **datagrams**, each of which is transported separately. 
 
 Datagrams can travel along different routes and can arrive out of sequence or be duplicated. IP does not keep track of the routes and has no facility for reordering datagrams once they arrive at their destination.
 
 #### Transport Layer
-The network layer is responsible for sending individual datagrams from computer A to computer B; the transport layer is responsible for **delivering the whole message**, which is called a **segment**, a user datagram, or a packet, from A to B. 
+A transport layer protocol is responsible for delivery of the message to the appropriate process.
+
+The local host and the remote host are defined using IP addresses. To define the processes, we need second identifiers called port numbers (integers between 0 and 65,535).
+
+The network layer sends individual datagrams from computer A to computer B; the transport layer is responsible for **delivering the whole message**, which is called a **segment**, a user datagram, or a packet, from A to B. 
 - a segment may consist of a few or tens of datagrams.
 
 The segments need to be broken into datagrams and each datagram has to be delivered to the network layer for transmission.
 
 The transport layer is represented in the TCP/IP suite by two protocols: **User Datagram Protocol (UDP)** and **Transmission Control Protocol (TCP)** and *Stream Control Transmission Protocol (SCTP)**.
+
+The client program defines itself with a port number, called the **ephemeral port number**. The word ephemeral means short lived and is used because the life of a client is normally short.
+
+##### ICANN Ranges
+ICANN has divided the port numbers into three ranges: well-known, registered, and dynamic (or private).
+- **Well-known ports** ranging from 0 to 1,023 are assigned and controlled by ICANN.
+- **Registered ports** ranging from 1,024 to 49,151 are not assigned or controlled by ICANN.
+- **Dynamic ports** ranging from 49,152 to 65,535 are neither controlled nor registered (the original recommendation
+was that the ephemeral port numbers for clients be chosen from this range).
+
+##### Socket Addresses
+The combination of an IP address and a port number is called a **socket address**.
+- Part of the network-layer packet header and the transport-layer packet header. 
+- The first header contains the IP addresses; the second header contains the port numbers.
+
+##### Multiplexing and Demultiplexing
+Whenever an entity accepts items from more than one source, it is referred to as **multiplexing** (many to one); whenever an entity delivers items to more than one source, it is referred to as **demultiplexing** (one to many). 
+- The transport layer at the source performs multiplexing; 
+- the transport layer at the destination performs demultiplexing.
+
+##### Connectionless and Connection-Oriented Services
+In a **connectionless** service, the source process (application program) needs to divide its message into chunks of data of the size acceptable by the transport layer and deliver them to the transport layer one by one. The transport layer treats each chunk as a single unit without any relation between the chunks.
+- No flow control, error control, or congestion control can be effectively implemented in a connectionless service.
+
+In a **connection-oriented** service, the client and the server first need to establish a connection between themselves.The data exchange can only happen after the connection establishment. After data exchange, the connection needs to be teared down.
+
+At the transport layer, connection-oriented service involves only the two hosts; the service is end to end. This means that we should be able to make a connection-oriented protocol over either a connectionless or connection-oriented protocol.
+
+##### User Datagram Protocol (UDP)
+UDP is a connectionless, unreliable transport protocol. It does not add anything to the services of IP except for providing process-to-process communication instead of host-to-host communication.
+- Requires little overhead and offers fast delivery.
+- UDP packet is called a user datagram.
+- No flow control mechanism and there is no acknowledgment for received packets,
+- provides error control to some extent (if UDP detects an error in the received packet, it silently drops it; checksum).
+- Suitable for a process that requires simple request-response communication with little concern for flow and error control,
+- normally used for real-time applications that cannot tolerate uneven delay between sections of a received message.
+
+When the IP software delivers the UDP user datagram to the UDP layer, it has already dropped the IP header.
+
+##### Transmission Control Protocol (TCP)
+TCP is a connection-oriented protocol.
+- A virtual connection, not a physical connection.
+- A packet in TCP is called a segment.
+- The use of the checksum in TCP is mandatory.
+
+The TCP segment is encapsulated in an IP datagram and can be sent out of order, or lost, or corrupted, and then resent. Each may be routed over a different path to reach the destination. There is no physical connection. TCP creates a stream-oriented environment in which it accepts the responsibility of delivering the bytes in order to the other site.
+
+TCP, unlike UDP, is a stream-oriented protocol. In UDP, a process sends messages with predefined boundaries to UDP for delivery. UDP adds its own header to each of these messages and delivers it to IP for transmission. Each message from the process is called a user datagram, and becomes, eventually, one IP datagram. Neither IP nor UDP recognizes any relationship between the datagrams.
+
+TCP offers full-duplex service, where data can flow in both directions at the same time.
+
+TCP is a reliable transport protocol. It uses an acknowledgment mechanism to check the safe and sound arrival of data.
+
+TCP, on the other hand, allows the sending process to deliver data as a stream of bytes and allows the receiving process to obtain data as a stream of bytes. TCP creates an environment in which the two processes seem to be connected by an imaginary “tube” that carries their bytes across the Internet.
+
+Because the sending and the receiving processes may not necessarily write or read data at the same rate, TCP needs buffers for storage. There are two buffers, the sending buffer and the receiving buffer, one for each direction.
+
+The bytes of data being transferred in each connection are numbered by TCP. The numbering starts with an arbitrarily generated number.
+
+After the bytes have been numbered, TCP assigns a sequence number to each segment that is being sent. The sequence number for each segment is the number of the first byte of data carried in that segment.
+- The value of the acknowledgment field in a segment defines the number of the next byte a party expects to receive.
 
 #### Application Layer
 The application layer allows a user to access the services of our private internet or the global Internet.
