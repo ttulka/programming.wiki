@@ -211,6 +211,14 @@ The bytes of data being transferred in each connection are numbered by TCP. The 
 After the bytes have been numbered, TCP assigns a sequence number to each segment that is being sent. The sequence number for each segment is the number of the first byte of data carried in that segment.
 - The value of the acknowledgment field in a segment defines the number of the next byte a party expects to receive.
 
+###### Error control
+Error control includes mechanisms for detecting and resending corrupted segments, resending lost segments, storing out-oforder segments until missing segments arrive, and detecting and discarding duplicated segments. Error control in TCP is achieved through the use of three simple tools: checksum, acknowledgment, and time-out.
+
+###### Congestion detection
+TCP uses congestion control to avoid and detect congestion in the network. The slow start (exponential increase), congestion avoidance (additive increase), and congestion detection (multiplicative decrease) strategies are used for congestion control. In the slow start algorithm the size of the congestion window increases exponentially until it reaches a threshold. In the congestion avoidance algorithm the size of the congestion window increases additively until congestion is detected.
+
+TCP uses four timers (retransmission, persistence, keepalive, and time-wait) in its operation.
+
 #### Application Layer
 The application layer allows a user to access the services of our private internet or the global Internet.
 - the unit of communication at the application layer is a **message**.
