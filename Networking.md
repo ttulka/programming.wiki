@@ -283,6 +283,78 @@ The sftp program is an interactive program that can work like FTP and uses a set
 - TFTP uses the services of UDP on the well-known port 69.
 - No provision for security: There is no user identification or password.
 
+##### HTTP
+The Hypertext Transfer Protocol (HTTP) is a protocol used mainly to access data on the World Wide Web.
+- No separate control connection; only data are transferred between the client and the server.
+- HTTP uses the services of TCP on well-known port 80.
+- A request message consists of a request line, a header, and sometimes a body.
+- A response message consists of a status line, header lines, a blank line and sometimes a body.
+- A persistent connection is the default in version 1.1
+
+![HTTP Transaction](https://raw.githubusercontent.com/ttulka/programming/master/asserts/http-transaction.png)
+
+Although HTTP uses the services of TCP, HTTP itself is a stateless protocol, which means that the server does not keep information about the client. The client initializes the transaction by sending a request. The server replies by sending a response.
+
+###### Methods
+| Method  | Action |
+| ------- | ------ |
+| GET     | Requests a document from the server |
+| HEAD    | Requests information about a document but not the document itself |
+| POST    | Sends some information from the client to the server |
+| PUT     | Sends a document from the server to the client |
+| TRACE   | Echoes the incoming request |
+| CONNECT | Reserved |
+| DELETE  | Remove the Web page |
+| OPTIONs | Enquires about available options |
+
+###### Request Header Names
+| Header            | Description |
+| ----------------- | ----------- |
+| User-agent        | Identifies the client program
+| Accept            | Shows the media format the client can accept
+| Accept-charset    | Shows the character set the client can handle
+| Accept-encoding   | Shows the encoding scheme the client can handle
+| Accept-language   | Shows the language the client can accept
+| Authorization     | Shows what permissions the client has
+| Host              | Shows the host and port number of the client
+| Date              | Shows the current date
+| Upgrade           | Specifies the preferred communication protocol
+| Cookie            | Returns the cookie to the server
+| If-Modified-Since | Returns the cookie to the server
+
+###### Response Header Names
+| Header           | Description |
+| ---------------- | ----------- |
+| Date             | Shows the current date
+| Upgrade          | Specifies the preferred communication protocol
+| Server           | Gives information about the server
+| Set-Cookie       | The server asks the client to save a cookie
+| Content-Encoding | Specifies the encoding scheme
+| Content-Language | Specifies the language
+| Content-Length   | Shows the length of the document
+| Content-Type     | Specifies the media type
+| Location         | To ask the client to send the request to another site
+| Accept-Ranges    | The server will accept the requested byte-ranges
+| Last-modified    | Gives the date and time of the last change
+
+![HTTP Reques/Response](https://raw.githubusercontent.com/ttulka/programming/master/asserts/http-request-response.png)
+
+A client can add a condition in its request. In this case, the server will send the requested Web page if the condition is met or inform the client otherwise (eg. _If-Modified-Since_):
+```
+GET http://www.example.com/information/file1 HTTP/1.1
+If-Modified-Since: Thu, Sept 04 00:00:00 GMT
+```
+```
+HTTP/1.1 304 Not Modified
+Date: Sat, Sept 06 08 16:22:46 GMT
+Server: example.com
+(Empty Body)
+```
+###### Persistent Connection
+HTTP version 1.1 specifies a persistent connection by default. In a persistent connection, the server leaves the connection open for more requests after sending a response. The server can close the connection at the request of a client or if a time-out has been reached. The sender usually sends the length of the data with each response. However, there are some occasions when the sender does not know the length of the data. This is the case when a document is created dynamically or actively. In these cases, the server informs the client that the length is not known and closes the connection after sending the data so the client knows that the end of the data has been reached.
+
+![HTTP persistent connection](https://raw.githubusercontent.com/ttulka/programming/master/asserts/http-persistent-connection.png)
+
 ### Addressing
 ![TCP/IP Addresses](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-model-addresses.png)
 
