@@ -219,12 +219,71 @@ TCP uses congestion control to avoid and detect congestion in the network. The s
 
 TCP uses four timers (retransmission, persistence, keepalive, and time-wait) in its operation.
 
+##### Stream Control Transmission Protocol (SCTP)
+SCTP is a message-oriented, reliable protocol that combines the good features of UDP and TCP. SCTP provides additional services not provided by UDP or TCP, such as multiple-stream and multihoming services. 
+- A connection-oriented protocol. 
+- An SCTP connection is called an association. 
+- SCTP provides flow control, error control, and congestion control.
+
+SCTP uses the term packet to define a transportation unit. Control information and data information are carried in separate chunks.
+
+To distinguish between different streams, SCTP uses the sequence identifier (SI).
+To distinguish between different data chunks belonging to the same stream, SCTP uses the stream sequence number (SSN).
+
 #### Application Layer
 The application layer allows a user to access the services of our private internet or the global Internet.
 - the unit of communication at the application layer is a **message**.
 
-### Addressing
+An interface is a set of instructions designed for interaction between two entities.
 
+Several interfaces have been designed for communication. Three among them are common: socket interface, transport layer interface (TLI), and STREAM. Although a network programmer needs to be familiar with all of these interfaces, we briefly discuss only the socket interface in this chapter to give the general idea of network communication at the application layer.
+
+##### Socket Interfaces
+The socket interface, as a set of instructions, is located between the operating system and the application programs. To access the services provided by the TCP/IP protocol suite, an application needs to use the instructions defined in the socket interface.
+
+![Socket Interface relation to OS](https://raw.githubusercontent.com/ttulka/programming/master/asserts/socket-inteface-relation-to-os.png)
+
+A **socket** is a software abstract simulating a hardware socket we see in our daily life. To use the communication channel, an application program (client or server) needs to request the operating system to create a socket. The application program then can plug into the socket to send and receive data. For data communication to occur, a pair of sockets, each at one end of communication, is needed. In the Internet a socket is a software data structure.
+
+Most of the programming languages have a file interface, a set of instructions that allow the programmer to open a file, read from the file, write to the file, perform other operations on the file, and finally close the file. When a program needs to open the file, it uses the name of the file as it is known to the operation system. When the file is opened, the operating system returns a reference to the file (an integer or pointer) that can be used for other instructions, such as read and write.
+
+The format of data structure to define a socket depends on the underlying language used by the processes.
+
+##### Dynamic Host Configuration Protocol (DHCP)
+DHCP serves as a bootstrap when a host is booted and supposed to be connected to the Internet, but the host does not know its IP address.
+
+##### TELNET
+TELNET is a general-purpose client-server application program, standard TCP/IP protocol for virtual terminal service as proposed by ISO. 
+
+TELNET is a client-server application that allows a user to log on to a remote machine, giving the user access to the remote system. When a user accesses a remote system via the TELNET process, this is comparable to a time-sharing environment. A terminal driver correctly interprets the keystrokes on the local terminal or terminal emulator. This may not occur between a terminal and a remote terminal driver.
+
+TELNET uses the Network Virtual Terminal (NVT) system to encode characters on the local system. On the server machine, NVT decodes the characters to a form acceptable to the remote machine. NVT uses a set of characters for data and a set of characters for control.
+
+##### Secure Shell (SSH)
+Popular remote login application program. SSH, like TELNET, uses TCP as the underlying transport protocol, but SSH is more secure and provides more services than TELNET.
+
+**Port forwarding (SSH tunneling)** use the secured channels available in SSH to access an application program that does not provide security services. Application such as TELNET and SMTP can use the services of SSH using port forwarding mechanism. SSH port forwarding mechanism creates a tunnel through which the messages belonging to other protocol can travel.
+
+![SSH Tunneling](https://raw.githubusercontent.com/ttulka/programming/master/asserts/ssh-tunneling.png)
+
+We can change a direct, but insecure, connection between the TELNET client and the TELNET server by port forwarding. The TELNET client can use the SHH client on the local site to make a secure connection with the SSH server on the remote site. Any request from the TELNET client to the TELNET server is carried through the tunnel provided by the SSH client and server. Any response from the TELNET server to the TELNET client is also carried through the tunnel provided by the SSH client and server.
+
+##### File Transfer Protocol (FTP)
+File Transfer Protocol (FTP) is the standard mechanism provided by TCP/IP for copying a file from one host to another.
+
+FTP differs from other client-server applications in that it establishes two connections between the hosts. One connection is used for data transfer, the other for control information (commands and responses).
+
+The **control connection** remains connected during the entire interactive FTP session. The data connection is opened and then closed for each file transferred.
+
+To transfer files using a secure channel is to use another independent protocol called **Secure File Transfer Protocol (SFTP)**. This is actually a program in Unix called sftp that is part of the SSH protocol.
+
+The sftp program is an interactive program that can work like FTP and uses a set of interface commands to transfer files between the SSH client and SSH server.
+
+**Trivial File Transfer Protocol (TFTP)** is designed for need to simply copy a file without the need for all of the features of the FTP protocol.
+- TFTP uses the services of UDP on the well-known port 69.
+- No provision for security: There is no user identification or password.
+
+### Addressing
 ![TCP/IP Addresses](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-model-addresses.png)
 
 #### Ports
