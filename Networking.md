@@ -190,6 +190,10 @@ TCP is a connection-oriented protocol.
 - A packet in TCP is called a segment.
 - The use of the checksum in TCP is mandatory.
 
+The connection establishment in TCP is called **three-way handshaking**.
+
+![TCP state transition diagram](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-state-diagram.png)
+
 The TCP segment is encapsulated in an IP datagram and can be sent out of order, or lost, or corrupted, and then resent. Each may be routed over a different path to reach the destination. There is no physical connection. TCP creates a stream-oriented environment in which it accepts the responsibility of delivering the bytes in order to the other site.
 
 TCP, unlike UDP, is a stream-oriented protocol. In UDP, a process sends messages with predefined boundaries to UDP for delivery. UDP adds its own header to each of these messages and delivers it to IP for transmission. Each message from the process is called a user datagram, and becomes, eventually, one IP datagram. Neither IP nor UDP recognizes any relationship between the datagrams.
