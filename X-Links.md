@@ -109,3 +109,5 @@ Design Colors: https://coolors.co/app
 Tips for web design: https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886
 
 CSS Tips: https://medium.com/@bretcameron/parallax-images-sticky-footers-and-more-8-useful-css-tricks-eef12418f676
+
+Unraveling the JPEG: https://parametric.press/issue-01/unraveling-the-jpeg/
