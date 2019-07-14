@@ -505,6 +505,68 @@ A datagram can be fragmented by the source host or any router in the path. The r
 When a datagram is fragmented, required parts of the header must be copied by all fragments.
 - Only data in a datagram is fragmented.
 
+### Internet Protocol Version 6 (IPv6)
+An IPv6 address is 128 bits or 16 bytes (octet) long (four times of the length address in IPv4).
+- The address space of IPv6 contains 2^128 addresses
+
+To make addresses more readable, IPv6 specifies **colon hexadecimal notation** (or colon hex for short) - 128 bits are divided into eight sections:
+```
+FDEC : BA98 : 7654 : 3210 : ADBF : BBFF : 2922 : FFFF
+```
+**Zero compression**, can be applied to colon hex notation if there are consecutive sections consisting of zeros only. We can remove all the zeros altogether and replace them with a double semicolon (allowed only once per address):
+```
+FDEC : 0 : 0 : 0 : 0 : BBFF : 0 : FFFF  =>  FDEC :: BBFF : 0 : FFFF
+```
+**Mixed representation** of an IPv6 address: colon hex and dotteddecimal notation. This is appropriate during the transition period in which an IPv4 address is embedded in an IPv6 address (as the rightmost 32 bits):
+```
+FDEC:14AB:2311:BBFE:AAAA:BBBB:130.24.24.18
+```
+For example, the following is a legitimate address in IPv6, in which the zero compression shows that all 96 leftmost bits of the address are all zeros:
+```
+::130.24.24.18
+```
+**CIDR Notation**: IPv6 uses hierarchical addressing. For this reason, IPv6 allows classless addressing and CIDR notation:
+```
+FDEC::BBFF:0:FFFF/60
+```
+
+#### Address Types
+In IPv6, a destination address can belong to one of three categories: unicast, anycast, and multicast.
+
+**Unicast Address** defines a single interface (computer or router). The packet sent to a unicast address will be routed to the intended recipient. As we see shortly, IPv6 has designated a large block from which unicast addresses can be assigned to interfaces.
+
+**Anycast Address** defines a group of computers that all share a single address. A packet with an anycast address is delivered to only one member of the group, the most reachable one.
+
+**Multicast Address** also defines a group of computers, each member of the group receives a copy.
+IPv6 has designated a block for multicasting from which the same address is assigned to the members of the group.
+
+##### Broadcasting and Multicasting
+IPv6 does not define broadcasting, even in a limited version, as IPv4 does.
+IPv6 considers broadcasting as a special case of multicasting.
+
+#### Assigned and Reserved Blocks
+**IPv4 Compatible Addresses**:  Addresses that use the prefix (00000000) are reserved, but part of it is used to define some IPv4 compatible addresses. In CIDR notation, this block can be defined as `0000::/8`.
+
+**Unspecified Address** in IPv6 is `::/128` (all-zero address). It should never be used as a destination address.
+
+**Loopback Address** in IPv6 is `::1/128`. Used by a host to test itself without going into the network. In this case, a message is created in the application layer, sent to the transport layer, and passed to the network layer. However, instead of going to the physical network, it returns to the transport layer and then passes to the application layer. 
+- For testing the functions of software packages in these layers before even connecting the computer to the network.
+
+#### Extension Headers
+To give more functionality to the IP datagram, the base header can be followed by up to six extension headers.
+- hop-by-hop option,
+- source routing, 
+- fragmentation, 
+- authentication, 
+- encrypted security payload, 
+- destination option.
+
+#### Tunneling
+Tunneling is a strategy used when two computers using IPv6 want to communicate with each other and the packet must pass through a region that uses IPv4. To pass through this region, the packet must have an IPv4 address. So the IPv6 packet is encapsulated in an IPv4 packet when it enters the region, and it leaves its capsule when it exits the region.
+
+#### Header Translation
+Header translation is necessary when the majority of the Internet has moved to IPv6 but some systems still use IPv4. The sender wants to use IPv6, but the receiver does not understand IPv6. Tunneling does not work in this situation because the packet must be in the IPv4 format to be understood by the receiver. In this case, the header format must be totally changed through header translation. The header of the IPv6 packet is converted to an IPv4 header.
+
 ### Address Resolution Protocol (ARP)
 ARP associates an IP address with its physical address. On a typical physical network, such as a LAN, each device on a link is identified by a physical or station address that is usually imprinted on the NIC.
 
