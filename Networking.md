@@ -355,6 +355,52 @@ HTTP version 1.1 specifies a persistent connection by default. In a persistent c
 
 ![HTTP persistent connection](https://raw.githubusercontent.com/ttulka/programming/master/asserts/http-persistent-connection.png)
 
+##### E-mail
+**User agent (UA)** provides service to the user to make the process of sending and receiving a message easier.
+- Composes, reads, replies to, and forwards messages,
+- handles local mailboxes on the user computers,
+- e.g. _mail_, _pine_, and _elm_, or Outlook.
+
+Secure e-mail is possible through two technologies: Pretty Good Privacy (PGP) and SMIME (Secure MIME).
+
+###### Simple Mail Transfer Protocol (SMTP)
+The actual mail transfer is done through message transfer agents (MTAs). To send mail, a system must have the client MTA, and to receive mail, a system must have a server MTA. The formal protocol that defines the MTA client and server in the Internet is called Simple Mail Transfer Protocol (SMTP).
+
+![E-mail transfer](https://raw.githubusercontent.com/ttulka/programming/master/asserts/email-transfer.png)
+
+SMTP is a push protocol; it pushes the message from the client to the server. The client must pull messages from the server. Currently two message access protocols are available: POP3 and IMAP4.
+
+![POP3, IMAP4](https://raw.githubusercontent.com/ttulka/programming/master/asserts/pop3-imap4.png)
+
+###### Post Office Protocol, v3 (POP3)
+Post Office Protocol, version 3 (POP3) is simple and limited in functionality.
+
+The client opens a connection to the server on TCP port 110. It then sends its user name and password to access the mailbox. The user can then list and retrieve the mail messages, one by one.
+
+POP3 has two modes: the delete mode and the keep mode. In the delete mode, the mail is deleted from the mailbox after each retrieval. In the keep mode, the mail remains in the mailbox after retrieval.
+
+###### Internet Mail Access Protocol, v4 (IMAP4)
+IMAP4 is similar to POP3, but it has more features; IMAP4 is more powerful and more complex.
+- A user can **check the e-mail header** prior to downloading,
+- a user can **search the contents** of the e-mail for a specific string,
+- a user can **partially download** e-mail,
+- a user can **create, delete, or rename mailboxes** on the mail server,
+- a user can create a **hierarchy of mailboxes**.
+
+###### MINE
+Multipurpose Internet Mail Extensions (MIME) is a supplementary protocol that allows non-ASCII data to be sent through e-mail.
+
+MIME is a set of software functions that transforms non-ASCII data to ASCII data and vice versa.
+
+MIME defines five headers that can be added to the original e-mail header section.
+- MIME-Version
+- Content-Type (Text, Multipart, Message, Image, Video, Audio, Application)
+- Content-Transfer-Encoding (7bit, 8bit, Binary, Base64, Quoted-printable)
+- Content-Id
+- Content-Description
+
+![MINE](https://raw.githubusercontent.com/ttulka/programming/master/asserts/mine.png)
+
 ### Addressing
 ![TCP/IP Addresses](https://raw.githubusercontent.com/ttulka/programming/master/asserts/tcp-ip-model-addresses.png)
 
