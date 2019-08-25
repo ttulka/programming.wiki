@@ -846,6 +846,25 @@ for (let i of list){
 }
 ```
 
+The `in` operator can be used to check if a property name exists in an object:
+```javascript
+'b' in [a:1, b:2]  // true 
+1 in [a:1, b:2]  // false 
+```
+
+The `in` operator, when used together with arrays, will check if an index exists:
+```javascript
+'b' in ['a', 'b']  // false  
+1 in ['a', 'b']  // true 
+```
+
+You can check for properties on built-in data types:
+```javascript
+'length' in []  // true 
+'constructor' in Object  // true 
+'a' in {a:1}  // true 
+```
+
 #### Switch with ranges
 ```javascript
 switch (true) {
