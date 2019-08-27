@@ -718,6 +718,13 @@ const a2 = [...new Set(a1)];  // [1,3]
 
 [1,2,3,4,5].some(x => x > 2)   // true
 [1,2,3,4,5].every(x => x > 2)  // false
+
+// ES10
+[1,2,[3,4,[5,6]]].flat()  // [1, 2, 3, 4, Array(2)]
+[1,2,[3,4,[5,6]]].flat().flat()  // [1, 2, 3, 4, 5, 6]
+
+// ES10
+[1,2,3].flatMap(x => [x,x])  // [1, 1, 2, 2, 3, 3]
 ```
 ```javascript
 // takes functions as parameters, each function takes x as a parameter
