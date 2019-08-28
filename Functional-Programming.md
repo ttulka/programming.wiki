@@ -84,6 +84,7 @@ print yell('Hello')
 
 **Closures** allow us to model behavior by encapsulating both code and context into a single construct.
 - Capture the context, not the state.
+- Objects are data with functions. Closures are functions with data.
 
 The key concept is that when you define a function, it can refer to not only its own local variables, but also to everything outside of the context of the function:
 ```javascript
