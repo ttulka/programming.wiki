@@ -115,3 +115,5 @@ CSS Tips: https://medium.com/@bretcameron/parallax-images-sticky-footers-and-mor
 Unraveling the JPEG: https://parametric.press/issue-01/unraveling-the-jpeg/
 
 Calculus: https://m.youtube.com/watch?v=zfHEkt-1sqo
+
+Dynamic Programming Introduction: https://www.javacodegeeks.com/2014/02/dynamic-programming-introduction.html
