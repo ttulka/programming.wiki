@@ -247,3 +247,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - Implementation Inheritance: https://pragmaticobjects.com/chapters/005_implementation_inheritance_paranoia.html
 - Don't use IDs in domain entities: https://enterprisecraftsmanship.com/2014/12/27/dont-use-ids-domain-entities/
 - Two layer repositories in Spring: https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/
+- DRY is about knowledge: http://verraes.net/2014/08/dry-is-about-knowledge/
