@@ -117,3 +117,5 @@ Unraveling the JPEG: https://parametric.press/issue-01/unraveling-the-jpeg/
 Calculus: https://m.youtube.com/watch?v=zfHEkt-1sqo
 
 Dynamic Programming Introduction: https://www.javacodegeeks.com/2014/02/dynamic-programming-introduction.html
+
+Algorithm Questions with Solutions: https://github.com/mre/the-coding-interview/tree/master/problems
