@@ -245,6 +245,7 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - Immutability and Pure Functions (for OOP): http://sidburn.github.io/blog/2016/03/14/immutability-and-pure-functions
 - Don't Create Objects That End With -ER: https://www.youtube.com/watch?v=WpP4rIhh5e4
 - Implementation Inheritance: https://pragmaticobjects.com/chapters/005_implementation_inheritance_paranoia.html
+- At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/
 - Don't use IDs in domain entities: https://enterprisecraftsmanship.com/2014/12/27/dont-use-ids-domain-entities/
 - Two layer repositories in Spring: https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/
 - DRY is about knowledge: http://verraes.net/2014/08/dry-is-about-knowledge/
