@@ -26,7 +26,7 @@ Docker Image to a Container is like a Java class and an instance. Dockerfile is 
 
 ### Network between containers
 ```
-docker network ls               # show available networks
+docker network ls               # show available networks, 'bridge' is default
 docker network create testnet   # creates a 'testnet' network
 # runs 'c1' container as a deamon
 docker run -d --rm --name c1 --network testnet alpine tail -f /dev/null    
