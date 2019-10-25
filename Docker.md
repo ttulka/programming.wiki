@@ -37,12 +37,21 @@ docker container exec -it c1 sh       # executes an interactive command
 ^D
 ```
 
+### Detach from a container and attach
+You can only detach from a container if you started it with the `-it` flags.
+```
+docker run -it --rm --name c1 alpine sh
+^P
+^Q
+docker container attach c1
+```
+
 ### Stop a running container
 Sending ^C send SIGINT to the Docker client and the client forwards it into the process with PID 1. The container terminates if and only if the process with PID 1 terminates.
 ```
 docker container ls    # show running containers
-docker container stop c1  # stops gracefully 
-docker container kill c1  # sends a kill or specified signal
+docker container stop c1  # stops gracefully (SIGTERM first and then a SIGKILL)
+docker container kill c1  # sends SIGKILL or specified signal
 
 ### Network between containers
 ```
