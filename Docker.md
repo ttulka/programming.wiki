@@ -81,6 +81,10 @@ $ df -h
 ^P^Q
 docker volume ls   # show volumes included the just created anonymous volume.
 ```
+Create a named volume inside a container mapped to `/data`:
+```sh
+docker run -it -v my-volume:/data alpine
+```
 
 ### Network between containers
 ```sh
