@@ -41,8 +41,7 @@ docker container exec -it c1 sh       # executes an interactive command
 You can only detach from a container if you started it with the `-it` flags.
 ```sh
 docker run -it --rm --name c1 alpine sh
-^P
-^Q
+^P^Q
 docker container attach c1
 ```
 
@@ -71,6 +70,16 @@ Paths must be absolute.
 docker run -v /home/ttulka/html:/var/www/html:ro ...   # local:container read-only (ro)
 docker run -v $(pwd)/html:/var/www/html:ro ...   # within the working directory
 docker run --mount type=bind,src="$(pwd)/html",destination/var/www/html,readonly ... 
+```
+Binds are dependent on the filesystem of the host, volumes are completely managed by Docker.
+```sh
+docker run -it --volume /data alpine
+$ df -h
+/
+/data
+...
+^P^Q
+docker volume ls   # show volumes included the just created anonymous volume.
 ```
 
 ### Network between containers
