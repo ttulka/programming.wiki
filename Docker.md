@@ -10,5 +10,10 @@ Docker is a standard for Linux containers.
 
 **Docker Engine** - The code which manages Docker stuff. Creates and runs Docker Containers.
 
+**Image Layer** - Images are built in layers.
+- Layers receive an ID, calculated via a SHA256 hash of the layer contents. 
+- Tags are references to IDs.
+- The format of the full tag name is: `[REGISTRYHOST/] [USERNAME/]NAME[:TAG]`
+
 ## References
 - https://springframework.guru
