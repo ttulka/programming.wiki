@@ -69,7 +69,7 @@ Paths must be absolute.
 ```sh
 docker run -v /home/ttulka/html:/var/www/html:ro ...   # local:container read-only (ro)
 docker run -v $(pwd)/html:/var/www/html:ro ...   # within the working directory
-docker run --mount type=bind,src="$(pwd)/html",destination/var/www/html,readonly ... 
+docker run --mount type=bind,src="$(pwd)/html",dst=/var/www/html,readonly ... 
 ```
 #### Volumes
 Binds are dependent on the filesystem of the host, volumes are completely managed by Docker.
@@ -85,7 +85,7 @@ docker volume ls   # show volumes included the just created anonymous volume.
 Create a named volume inside a container mapped to `/data`:
 ```sh
 docker run -it -v my-volume:/data alpine
-docker run -it --mount type=volume,src=my-volume,destination/data alpine
+docker run -it --mount type=volume,src=my-volume,dst=/data alpine
 ```
 Starting a new container with an existing volume can access the persisted data in the volume with the container.
 
