@@ -83,6 +83,8 @@ $ df -h
 docker volume ls   # show volumes included the just created anonymous volume.
 ```
 - Docker will automatically delete anonymous volumes that were created for containers started with the `--rm` flag.
+- When mounting a new volume to a path that already contains files and directories, those will be copied into the volume.
+- When mounting an existing volume to a path that already contains files and directories, the volume will contain only the data in the volume, not the pre-existing data.
 
 Create a **named volume** inside a container mapped to `/data`:
 ```sh
@@ -97,6 +99,7 @@ A container can use volumes from another and access data simultaneously:
 ```sh
 docker run --volumes-from c1 ...
 ```
+Anonymous volume is created when a container based on the Dockerfile is created without mounting a volume:
 ```dockerfile
 # create a volume in the Dockerfile
 VOLUME /var/lib/myapp/data
