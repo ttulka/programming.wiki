@@ -57,7 +57,7 @@ RUN rm /var/log/myapp.log && ln -s /dev/stdout /var/log/myapp.log
 ```
 
 ### Stop a running container
-Sending ^C send SIGINT to the Docker client and the client forwards it into the process with PID 1. The container terminates if and only if the process with PID 1 terminates.
+Sending ^C (SIGINT) to the Docker client and the client forwards it into the process with PID 1. The container terminates if and only if the process with PID 1 terminates.
 ```sh
 docker container ls    # show running containers
 docker container stop c1  # stops gracefully (SIGTERM first and then a SIGKILL)
@@ -82,16 +82,28 @@ $ df -h
 ^P^Q
 docker volume ls   # show volumes included the just created anonymous volume.
 ```
-Create a named volume inside a container mapped to `/data`:
+- Docker will automatically delete anonymous volumes that were created for containers started with the `--rm` flag.
+
+Create a **named volume** inside a container mapped to `/data`:
 ```sh
 docker run -it -v my-volume:/data alpine
 docker run -it --mount type=volume,src=my-volume,dst=/data alpine
 ```
-Starting a new container with an existing volume can access the persisted data in the volume with the container.
-```
+Starting a new container with an existing volume can access (and share) the persisted data in the volume with the container.
+```sh
 docker volume prune    # delete all unused volumes
 ```
-Use volumes for sensitive data.
+A container can use volumes from another and access data simultaneously:
+```sh
+docker run --volumes-from c1 ...
+```
+```dockerfile
+# create a volume in the Dockerfile
+VOLUME /var/lib/myapp/data
+```
+- Use volumes for sensitive data.
+- Use volumes for persisting the data.
+- Use volumes for sharing data between containers (backups, configurations).
 
 ### Network between containers
 ```sh
