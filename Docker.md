@@ -65,6 +65,11 @@ docker container stop c1  # stops gracefully (SIGTERM first and then a SIGKILL)
 docker container kill c1  # sends SIGKILL or specified signal
 ```
 
+### Bind mount to a container
+```
+docker run -v /home/ttulka/html:/var/www/html:ro    # local:container read-only (ro)
+```
+
 ### Network between containers
 ```
 docker network ls               # show available networks, 'bridge' is default
