@@ -37,6 +37,12 @@ docker container exec -it c1 sh       # executes an interactive command
 ^D
 ```
 
+### Stop a running container
+```
+docker container ls    # show running containers
+docker container stop c1  # stops gracefully 
+docker container kill c1  # sends a kill or specified signal
+
 ### Network between containers
 ```
 docker network ls               # show available networks, 'bridge' is default
