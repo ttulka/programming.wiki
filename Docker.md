@@ -42,6 +42,12 @@ $ ping c1    # c1 is a known network node now
 docker container stop c1
 ```
 
+### Pushing an image into a repository
+```
+docker image tag myimg:latest ttulka/myimg:latest    # tag the image
+docker image push ttulka/myimg:latest
+```
+
 ## References
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
