@@ -91,6 +91,7 @@ Starting a new container with an existing volume can access the persisted data i
 ```
 docker volume prune    # delete all unused volumes
 ```
+Use volumes for sensitive data.
 
 ### Network between containers
 ```sh
