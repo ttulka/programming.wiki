@@ -88,6 +88,9 @@ docker run -it -v my-volume:/data alpine
 docker run -it --mount type=volume,src=my-volume,dst=/data alpine
 ```
 Starting a new container with an existing volume can access the persisted data in the volume with the container.
+```
+docker volume prune    # delete all unused volumes
+```
 
 ### Network between containers
 ```sh
