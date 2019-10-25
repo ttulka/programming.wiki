@@ -47,10 +47,14 @@ docker container attach c1
 ```
 
 ### Log from a container
-Containers are using stdout for its logging.
+Containers are using stdout/stderr (`/dev/stdout` and `/dev/stderr`) for its logging.
 ```
 docker container logs c1
 docker container logs -f c1    # follow the output
+```
+Redirect a log file into the stdout by linking in the Dockerfile:
+```
+RUN rm /var/log/myapp.log && ln -s /dev/stdout /var/log/myapp.log
 ```
 
 ### Stop a running container
