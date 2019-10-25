@@ -15,5 +15,7 @@ Docker is a standard for Linux containers.
 - Tags are references to IDs.
 - The format of the full tag name is: `[REGISTRYHOST/] [USERNAME/]NAME[:TAG]`
 
+**Dockerfile** - a recipe for an image. 
+
 ## References
 - https://springframework.guru
