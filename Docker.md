@@ -29,6 +29,14 @@ CLI communicates with Docker Engine deamon via REST.
 
 - `DOCKER_HIDE_LEGACY_COMMANDS=true` to hide legacy commands from cli help.
 
+### Execute a command inside a running container
+```
+docker container ps    # show running containers
+docker container exec c1 echo Hello!  # executes 'echo Hello!' inside c1
+docker container exec -it c1 sh       # executes an interactive command
+^D
+```
+
 ### Network between containers
 ```
 docker network ls               # show available networks, 'bridge' is default
