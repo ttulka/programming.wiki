@@ -24,6 +24,11 @@ Docker Image to a Container is like a Java class and an instance. Dockerfile is 
 
 **Docker Swarm** orchestrates Docker containers over multiple servers (cloud). Alternative to Kubernetes, Openshift, Mesos.
 
+## Docker CLI
+CLI communicates with Docker Engine Deamon via REST.
+
+- `DOCKER_HIDE_LEGACY_COMMANDS=true` to hide legacy commands from cli help.
+
 ### Network between containers
 ```
 docker network ls               # show available networks, 'bridge' is default
