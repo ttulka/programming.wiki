@@ -21,6 +21,8 @@ Docker Image to a Container is like a Java class and an instance. Dockerfile is 
 
 **Docker Compose** to coordinate multiple Docker containers.
 
+**Docker Swarm** orchestrates Docker containers over multiple servers (cloud).
+
 ## References
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
