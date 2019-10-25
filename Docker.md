@@ -3,6 +3,7 @@ Docker is a standard for Linux containers.
 - own network interface
 - ‘Run’ processes as root (inside the container)
 - own disk space (can share with host too)
+- run in isolation (using linux kernel feature namespaces)
 
 **Docker Image** - The representation of a Docker Container. Kind of like a JAR or WAR file in Java. 
 
