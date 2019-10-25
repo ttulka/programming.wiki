@@ -86,7 +86,7 @@ Create a named volume inside a container mapped to `/data`:
 ```sh
 docker run -it -v my-volume:/data alpine
 ```
-Starting a new container with an existing volume will share the persisted data in the volume with the container.
+Starting a new container with an existing volume can access the persisted data in the volume with the container.
 
 ### Network between containers
 ```sh
