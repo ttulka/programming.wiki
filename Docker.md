@@ -117,7 +117,7 @@ docker run -d --rm --name c1 --network testnet alpine tail -f /dev/null
 # runs shell of a 'c2' container
 docker run --rm -it --name c2 --network testnet alpine sh    
 $ ping c1    # c1 is a known network node now
-^C ^D
+^C^D
 docker container stop c1
 ```
 
