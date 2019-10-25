@@ -1,7 +1,7 @@
 Docker is a standard for Linux containers. 
 - own process space
 - own network interface
-- ‘Run’ processes as root (inside the container)
+- *run* processes as root (inside the container)
 - own disk space (can share with host too)
 - run in isolation (using linux kernel feature namespaces)
 
