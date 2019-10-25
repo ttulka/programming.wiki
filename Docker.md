@@ -44,6 +44,7 @@ docker container stop c1
 
 ### Pushing an image into a repository
 ```
+docker login
 docker image tag myimg:latest ttulka/myimg:latest    # tag the image
 docker image push ttulka/myimg:latest
 ```
