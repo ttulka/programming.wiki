@@ -46,6 +46,13 @@ docker run -it --rm --name c1 alpine sh
 docker container attach c1
 ```
 
+### Log from a container
+Containers are using stdout for its logging.
+```
+docker container logs c1
+docker container logs -f c1    # follow the output
+```
+
 ### Stop a running container
 Sending ^C send SIGINT to the Docker client and the client forwards it into the process with PID 1. The container terminates if and only if the process with PID 1 terminates.
 ```
