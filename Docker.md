@@ -30,16 +30,16 @@ CLI communicates with Docker Engine deamon via REST.
 - `DOCKER_HIDE_LEGACY_COMMANDS=true` to hide legacy commands from cli help.
 
 ### Execute a command inside a running container
-```
+```sh
 docker container ls    # show running containers
-docker container exec c1 echo Hello!  # executes 'echo Hello!' inside c1
+docker container exec c1 echo Hello  # executes 'echo Hello' inside c1
 docker container exec -it c1 sh       # executes an interactive command
 ^D
 ```
 
 ### Detach from a container and attach
 You can only detach from a container if you started it with the `-it` flags.
-```
+```sh
 docker run -it --rm --name c1 alpine sh
 ^P
 ^Q
@@ -48,18 +48,18 @@ docker container attach c1
 
 ### Log from a container
 Containers are using stdout/stderr (`/dev/stdout` and `/dev/stderr`) for its logging.
-```
+```sh
 docker container logs c1
 docker container logs -f c1    # follow the output
 ```
 Redirect a log file into the stdout by linking in the Dockerfile:
-```
+```dockerfile
 RUN rm /var/log/myapp.log && ln -s /dev/stdout /var/log/myapp.log
 ```
 
 ### Stop a running container
 Sending ^C send SIGINT to the Docker client and the client forwards it into the process with PID 1. The container terminates if and only if the process with PID 1 terminates.
-```
+```sh
 docker container ls    # show running containers
 docker container stop c1  # stops gracefully (SIGTERM first and then a SIGKILL)
 docker container kill c1  # sends SIGKILL or specified signal
@@ -67,14 +67,14 @@ docker container kill c1  # sends SIGKILL or specified signal
 
 ### Bind mount to a container
 Paths must be absolute.
-```
+```sh
 docker run -v /home/ttulka/html:/var/www/html:ro ...   # local:container read-only (ro)
 docker run -v $(pwd)/html:/var/www/html:ro ...   # within the working directory
 docker run --mount type=bind,src="$(pwd)/html",destination/var/www/html,readonly ... 
 ```
 
 ### Network between containers
-```
+```sh
 docker network ls               # show available networks, 'bridge' is default
 docker network create testnet   # creates a 'testnet' network
 # runs 'c1' container as a deamon
@@ -87,7 +87,7 @@ docker container stop c1
 ```
 
 ### Pushing an image into a repository
-```
+```sh
 docker login
 docker image tag myimg:latest ttulka/myimg:latest    # tag the image
 docker image push ttulka/myimg:latest
