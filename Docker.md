@@ -85,6 +85,7 @@ docker volume ls   # show volumes included the just created anonymous volume.
 Create a named volume inside a container mapped to `/data`:
 ```sh
 docker run -it -v my-volume:/data alpine
+docker run -it --mount type=volume,src=my-volume,destination/data alpine
 ```
 Starting a new container with an existing volume can access the persisted data in the volume with the container.
 
