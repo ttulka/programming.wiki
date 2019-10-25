@@ -24,6 +24,15 @@ Docker Image to a Container is like a Java class and an instance. Dockerfile is 
 
 **Docker Swarm** orchestrates Docker containers over multiple servers (cloud). Alternative to Kubernetes, Openshift, Mesos.
 
+### Network between containers
+```
+docker network ls               # show available networks
+docker network create testnet   # creates a 'testnet' network
+docker container run -d --rm --name c1 --network testnet alpine tail -f /dev/null    # runs 'c1' container as a deamon
+docker container run --rm -it --name c2 --network test alpine sh    # runs shell of a 'c2' container
+$ ping c1    # c1 is a known network node now
+```
+
 ## References
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
