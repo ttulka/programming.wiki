@@ -67,7 +67,7 @@ docker container kill c1  # sends SIGKILL or specified signal
 
 ### Bind mount to a container
 ```
-docker run -v /home/ttulka/html:/var/www/html:ro    # local:container read-only (ro)
+docker run -v /home/ttulka/html:/var/www/html:ro ...   # local:container read-only (ro)
 ```
 
 ### Network between containers
