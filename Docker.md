@@ -71,7 +71,6 @@ docker run -v /home/ttulka/html:/var/www/html:ro ...   # local:container read-on
 docker run -v $(pwd)/html:/var/www/html:ro ...   # within the working directory
 docker run --mount type=bind,src="$(pwd)/html",destination/var/www/html,readonly ... 
 ```
-
 #### Volumes
 Binds are dependent on the filesystem of the host, volumes are completely managed by Docker.
 ```sh
