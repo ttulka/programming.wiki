@@ -34,9 +34,9 @@ CLI communicates with Docker Engine Deamon via REST.
 docker network ls               # show available networks, 'bridge' is default
 docker network create testnet   # creates a 'testnet' network
 # runs 'c1' container as a deamon
-docker container run -d --rm --name c1 --network testnet alpine tail -f /dev/null    
+docker run -d --rm --name c1 --network testnet alpine tail -f /dev/null    
 # runs shell of a 'c2' container
-docker container run --rm -it --name c2 --network testnet alpine sh    
+docker run --rm -it --name c2 --network testnet alpine sh    
 $ ping c1    # c1 is a known network node now
 ^C ^D
 docker container stop c1
