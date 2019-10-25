@@ -6,7 +6,7 @@ Docker is a standard for Linux containers.
 
 **Docker Image** - The representation of a Docker Container. Kind of like a JAR or WAR file in Java. 
 
-**Docker Container** - The standard runtime of Docker. Effectively a deployed and running Docker Image. Like a Spring Boot Executable JAR. Docker Image vs Container is an analogy of a Java class and an instance.
+**Docker Container** - The standard runtime of Docker. Effectively a deployed and running Docker Image. Like a Spring Boot Executable JAR. 
 
 **Docker Engine** - The code which manages Docker stuff. Creates and runs Docker Containers.
 
@@ -16,6 +16,8 @@ Docker is a standard for Linux containers.
 - The format of the full tag name is: `[REGISTRYHOST/] [USERNAME/]NAME[:TAG]`
 
 **Dockerfile** - a recipe for an image. 
+
+Docker Image to a Container is like a Java class and an instance. Dockerfile is like a .java source file.
 
 ## References
 - https://springframework.guru
