@@ -66,8 +66,11 @@ docker container kill c1  # sends SIGKILL or specified signal
 ```
 
 ### Bind mount to a container
+Paths must be absolute.
 ```
 docker run -v /home/ttulka/html:/var/www/html:ro ...   # local:container read-only (ro)
+docker run -v $(pwd)/html:/var/www/html:ro ...   # within the working directory
+docker run --mount type=bind,src="$(pwd)/html",destination/var/www/html,readonly ... 
 ```
 
 ### Network between containers
