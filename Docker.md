@@ -19,6 +19,8 @@ Docker is a standard for Linux containers.
 
 Docker Image to a Container is like a Java class and an instance. Dockerfile is like a .java source file.
 
+**Docker Compose** to coordinate multiple Docker containers.
+
 ## References
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
