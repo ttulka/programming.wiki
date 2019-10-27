@@ -131,6 +131,31 @@ docker image tag myimg:latest ttulka/myimg:latest    # tag the image
 docker image push ttulka/myimg:latest
 ```
 
+### Setting environment variables
+```sh
+# changes the prompt text to host and current working path
+docker run -it -e "PS1=\h:\w# " alpine sh
+b305c9a948f5:/# cd /etc/opt/
+b305c9a948f5:/etc/opt#
+```
+```dockerfile
+# setting an env var in the Dockerfile, could be overwritten with -e flag
+ENV PS1 "\h:\w# "
+ENV PS2 ">> "
+# alternatively:
+ENV PS1="\h:\w# " PS2=">> "
+```
+```sh
+# shows the current env vars
+docker run alpine env
+# sets env vars from a local file
+docker run --env-file app.conf alpine env
+```
+By setting an env var via the -e flag without a value Docker will look for an environment variable with the same name locally and use the value of that environment variable if it exists, otherwise will not be set:
+```sh
+docker run -e MYVAR alpine 
+```
+
 ## Dockerfile
 
 ### Copying files into the image
