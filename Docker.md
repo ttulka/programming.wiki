@@ -128,6 +128,14 @@ docker image tag myimg:latest ttulka/myimg:latest    # tag the image
 docker image push ttulka/myimg:latest
 ```
 
+## Dockerfile
+
+### Copying files into the image
+- `COPY` just copies files. Use this as default.
+- `ADD` behaves as `COPY` with additional functionality:
+    - Extracts `.tar` and `tar.gz` archives
+    - Downloads files if defines as a URL
+
 ## References
 - https://learndocker.online
 - https://springframework.guru
