@@ -109,9 +109,12 @@ VOLUME /var/lib/myapp/data
 - Use volumes for sharing data between containers (backups, configurations).
 
 ### Network between containers
+Working with networks over links the container resolves the IPs automatically using a DNS server (on 127.0.0.11).
+- You can use links to add an alias of a container (`--link name:alias`).
 ```sh
 docker network ls               # show available networks, 'bridge' is default
 docker network create testnet   # creates a 'testnet' network
+docker network inspect testnet  # shows info about the network
 # runs 'c1' container as a deamon
 docker run -d --rm --name c1 --network testnet alpine tail -f /dev/null    
 # runs shell of a 'c2' container
@@ -137,8 +140,23 @@ Golang wild cars could be used.
     - Extracts `.tar` and `tar.gz` archives
     - Downloads files if defines as a URL
 
+The source can be relative to the build path of of the docker image build command. 
+
 #### .dockerignore
 A list (new line separated) of files and folders not to include into the image.
+
+### Publishing ports
+`EXPOSE` instruction documents ports the service offers.
+```sh
+# publishes image ports 80 and 81 into local ports 127.0.0.1:8080 and 0.0.0.0:8081
+docker run -p 8080:80 -p 127.0.0.1:8081:81 ...  
+# publishes ranges 80-81 
+docker container run -p 80-81:80-81 ...
+# publishes the port 80 and assign a random local port
+docker run -p 80 ...
+# publishes all exposed ports to random local ports
+docker run -P ...
+```
 
 ## References
 - https://learndocker.online
