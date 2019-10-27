@@ -189,6 +189,44 @@ docker run -p 80 ...
 docker run -P ...
 ```
 
+## Docker Compose
+```yaml
+# docker-compose.yml
+version: '3.8'
+
+services:
+  webserver:
+    image: nginx:lastest
+    ports:
+      - 80:80
+    volumes:
+      ./html:/usr/share/nginx/html
+  database:
+   image: postgres:9.6-alpine
+   volumes: 
+     - pg-data:/var/lib/postgres/data
+  app:
+    image: ttulka/myapp1
+    build: 
+      context: ./myapp1 
+    ports:
+      - 8080:8080
+    depends_on:
+      - webserver
+      - database
+
+volumes:    # just for named volumes
+  pg-data:
+```
+```sh
+docker-compose up -d --build --scale app=3
+docker-compose ps
+docker-compose down
+docker-compose volume rm composeexample_pg-data
+```
+- will automatically tag the image with the name specified in the Compose file.
+- will take care of creating a network alias app for every container of the app service.
+
 ## References
 - https://learndocker.online
 - https://springframework.guru
