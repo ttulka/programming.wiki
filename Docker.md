@@ -131,6 +131,7 @@ docker image push ttulka/myimg:latest
 ## Dockerfile
 
 ### Copying files into the image
+Golang wild cars could be used.
 - `COPY` just copies files. Use this as default.
 - `ADD` behaves as `COPY` with additional functionality:
     - Extracts `.tar` and `tar.gz` archives
