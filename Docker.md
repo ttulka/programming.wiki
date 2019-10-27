@@ -63,6 +63,12 @@ docker container ls    # show running containers
 docker container stop c1  # stops gracefully (SIGTERM first and then a SIGKILL)
 docker container kill c1  # sends SIGKILL or specified signal
 ```
+When running a custom script as CMD, you can make bash to run a command not as a new process, otherwise it does not stop (as bash doesn't forward signals):
+```bash
+#!/usr/bin/env bash
+exec myapp   # replace the current process with the myapp
+```
+Generally saying, make sure that the right application becomes the process with the PID 1 and will receive signals.
 
 ### Bind mount to a container
 Paths must be absolute.
