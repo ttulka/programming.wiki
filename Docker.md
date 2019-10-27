@@ -137,6 +137,9 @@ Golang wild cars could be used.
     - Extracts `.tar` and `tar.gz` archives
     - Downloads files if defines as a URL
 
+#### .dockerignore
+A list (new line separated) of files and folders not to include into the image.
+
 ## References
 - https://learndocker.online
 - https://springframework.guru
