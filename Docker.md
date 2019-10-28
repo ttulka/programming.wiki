@@ -216,6 +216,16 @@ docker run -t myimage echo Hello    # with a custom command
 > setting up...
 > Hello
 ```
+You can use `ENTRYPOINT` to simulate a command:
+```dockerfile
+FROM alpine
+RUN apk update && apk add curl
+ENTRYPOINT ["/usr/bin/curl"]
+CMD ["--help"]
+```
+```sh
+docker run mycurl https://www.docker.com   # use a container as a command
+```
 
 #### .dockerignore
 A list (new line separated) of files and folders not to include into the image.
