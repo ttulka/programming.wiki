@@ -181,7 +181,7 @@ ARG MYARG1=Docker    # 'Docker' is the default value
 ARG MYARG2           # no default value
 
 ENV MYVAR1=$MYARG1      # resolves MYARG1 as the env var value
-ENV MYVAR1=${MYARG1}_x  # alternative format 
+ENV MYVAR1=${MYARG1}_x  # explicit boundaries for the variable name
 ENV MYVAR2=${MYARG2:-Mydef}  # explicit default value if MYARG2 not set
 ENV MYVAR3=${MYARG2:+true}   # explicit value if MYARG2 is set
 ```
