@@ -177,8 +177,12 @@ docker image inspect myimage   # shows image's layers
 ### Image arguments
 `ARG` variables are only available in the build-time. Use `ENV` to be available in the run-time.
 ```dockerfile
-ARG MYARG=Docker   # 'Docker' is the default value
-ENV MYVAR=$MYARG
+ARG MYARG1=Docker    # 'Docker' is the default value
+ARG MYARG2           # no default value
+
+ENV MYVAR1=$MYARG1      # resolves MYARG1 as the env var value
+ENV MYVAR1=${MYARG1}_x  # alternative format 
+ENV MYVAR1=${MYARG2:-Mydef}   # explicit default value
 ```
 ```sh
 docker build -t myimage --build-arg MYARG=Abc .
