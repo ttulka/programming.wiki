@@ -32,7 +32,7 @@ CLI communicates with Docker Engine deamon via REST.
 ### Execute a command inside a running container
 ```sh
 docker container ls    # show running containers
-docker container exec c1 echo Hello  # executes 'echo Hello' inside c1
+docker container exec c1 echo Hello   # executes 'echo Hello' inside c1
 docker container exec -it c1 sh       # executes an interactive command
 ^D
 ```
