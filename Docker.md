@@ -174,6 +174,16 @@ dcoker container run --memory 256M --cpus 0.25 ... # limits resources
 docker image inspect myimage   # shows image's layers
 ```
 
+### Image arguments
+`ARG` variables are only available in the build-time. Use `ENV` to be available in the run-time.
+```dockerfile
+ARG MYARG=Docker   # 'Docker' is the default value
+ENV MYVAR=$MYARG
+```
+```sh
+docker build -t myimage --build-arg MYARG=Abc .
+```
+
 ### Copying files into the image
 Golang wild cars could be used.
 - `COPY` just copies files. Use this as default.
