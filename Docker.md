@@ -186,6 +186,8 @@ The source can be relative to the build path of of the docker image build comman
 ### Execute a command
 - `CMD` defines the default command for the container run. It could be overwritten by execution.
 - `ENTRYPOINT` executes always, even when a custom execution is set.
+
+The `CMD` instruction will be passed to the `ENTRYPOINT` as arguments if the `ENTRYPOINT` uses the exec form
 ```dockerfile
 FROM alpine
 
