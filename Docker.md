@@ -65,7 +65,7 @@ docker container kill c1  # sends SIGKILL or specified signal
 ```
 When running a custom script as CMD, you can make bash to run a command not as a new process, otherwise it does not stop (as bash doesn't forward signals):
 ```bash
-#!/usr/bin/env bash
+#!/bin/sh
 exec myapp   # replace the current process with the myapp
 ```
 Generally saying, make sure that the right application becomes the process with the PID 1 and will receive signals.
@@ -162,6 +162,12 @@ By setting an env var via the -e flag without a value Docker will look for an en
 docker run -e MYVAR alpine 
 ```
 
+### Container resources
+```sh
+docker container stats    # shows statistics about running containers
+dcoker container run --memory 256M --cpus 0.25 ... # limits resources
+```
+
 ## Dockerfile
 **Layers** represent filesystem changes. Each instruction `COPY`, `ADD` and `RUN` resolves in a different layer. `CMD` and others only add metadata.
 ```sh
@@ -176,6 +182,34 @@ Golang wild cars could be used.
     - Downloads files if defines as a URL
 
 The source can be relative to the build path of of the docker image build command. 
+
+### Execute a command
+- `CMD` defines the default command for the container run. It could be overwritten by execution.
+- `ENTRYPOINT` executes always, even when a custom execution is set.
+```dockerfile
+...
+ENTRYPOINT ["./setup.sh"]   # executes always
+CMD ["./start.sh"]          # default, used if no custom command provided
+```
+```sh
+#!/bin/sh
+# setup.sh
+echo "setting up..."
+exec "$@"    # run a custom command as the main process
+```
+```sh
+#!/bin/sh
+# start.sh
+echo "starting..."
+```
+```sh
+docker run -t myimage
+> setting up...
+> starting...
+docker run -t myimage echo Hello
+> setting up...
+> Hello
+```
 
 #### .dockerignore
 A list (new line separated) of files and folders not to include into the image.
@@ -193,7 +227,15 @@ docker run -p 80 ...
 docker run -P ...
 ```
 
+### Running as a specific user
+```
+RUN adduser -u 1000 -D myuser    # add a new user
+USER myuser
+```
+The user is used only for execution commands like `RUN` or `CMD`, the copied files don't change their owner, this must be done on the application level.
+
 ## Docker Compose
+For testing and development purposes.
 ```yaml
 # docker-compose.yml
 version: '3.8'
