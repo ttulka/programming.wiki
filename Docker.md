@@ -188,6 +188,13 @@ The source can be relative to the build path of of the docker image build comman
 - `ENTRYPOINT` executes always, even when a custom execution is set.
 ```dockerfile
 ...
+FROM alpine
+
+COPY setup.sh /
+COPY start.sh /
+
+RUN chmod +x /setup.sh && chmod +x /start.sh
+
 ENTRYPOINT ["./setup.sh"]   # executes always
 CMD ["./start.sh"]          # default, used if no custom command provided
 ```
