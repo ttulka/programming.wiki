@@ -163,6 +163,10 @@ docker run -e MYVAR alpine
 ```
 
 ## Dockerfile
+**Layers** represent filesystem changes. Each instruction `COPY`, `ADD` and `RUN` resolves in a different layer. `CMD` and others only add metadata.
+```sh
+docker image inspect myimage   # shows image's layers
+```
 
 ### Copying files into the image
 Golang wild cars could be used.
@@ -226,8 +230,12 @@ docker-compose volume rm composeexample_pg-data
 ```
 - will automatically tag the image with the name specified in the Compose file.
 - will take care of creating a network alias app for every container of the app service.
+```sh
+docker-compose run --rm myapp mvn test    # run a command inside the container
+```
 
 ## References
+
 - https://learndocker.online
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
