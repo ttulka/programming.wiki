@@ -70,6 +70,11 @@ exec myapp   # replace the current process with the myapp
 ```
 Generally saying, make sure that the right application becomes the process with the PID 1 and will receive signals.
 
+In Dockerfile `STOPSIGNAL` specifies the signal that will be send to the PID 1 when the container is stopped:
+```dockerfile
+STOPSIGNAL SIGQUIT
+```
+
 ### Bind mount to a container
 Paths must be absolute.
 ```sh
