@@ -272,6 +272,22 @@ USER myuser
 ```
 The user is used only for execution commands like `RUN` or `CMD`, the copied files don't change their owner, this must be done on the application level.
 
+### Multi-Step Builds
+We can use multiple base-image in a Dockerfile when we need a different image for a preparing phase of the image building and don't need all dependencies from those images in the final image.
+
+Example: Final image dumps everything from the *builder* image:
+```dockerfile
+FROM node:alpine as builder
+WORKDIR /app
+COPY package.json
+RUN npm install
+COPY . .
+RUN npm run builder
+
+FROM nginx
+COPY --from=builder /app/build /usr/share/nginx/html
+```
+
 ## Docker Compose
 For testing and development purposes.
 ```yaml
