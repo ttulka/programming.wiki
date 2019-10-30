@@ -330,6 +330,19 @@ docker-compose volume rm composeexample_pg-data
 docker-compose run --rm myapp mvn test    # run a command inside the container
 ```
 
+## Kubernetes
+System for running many different containers over multiple different machines.
+- Expects all images already be built.
+- We have to manually set all networking.
+
+Kinds of objects:
+- **Pod**: Runs one or more closely related containers. Basic kind of object, the smallest thing to deploy. A grouping of one or more containers that must run together. 
+- **Service**: Sets up networking in a Kubernetes cluster.
+    - ClusterIP
+    - NodePort: Exposes a container to the outside world (DEV purposes only!).
+    - LoadBalancer
+    - Ingress
+
 ## References
 
 - https://learndocker.online
