@@ -276,6 +276,8 @@ USER myuser
 ```
 The user is used only for execution commands like `RUN` or `CMD`, the copied files don't change their owner, this must be done on the application level.
 
+A new user inside a container is not a new user on the Docker host's main namespace and vice versa. But UID 0 (`root`) in a user namespace is not the same thing as UID 0 on the host, although running as `root` inside the container does increase the risk of potential security exploits.
+
 ### Multi-Step Builds
 We can use multiple base-image in a Dockerfile when we need a different image for a preparing phase of the image building and don't need all dependencies from those images in the final image.
 
@@ -353,3 +355,4 @@ Kinds of objects:
 - https://springframework.guru
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
 - https://busybox.net
+- Sean P. Kane: Docker Up and Running
