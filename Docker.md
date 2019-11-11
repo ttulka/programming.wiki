@@ -350,13 +350,33 @@ System for running many different containers over multiple different machines.
 - Expects all images already be built.
 - We have to manually set all networking.
 
+Everything in Kubernetes is a desclarative configuration object that represents the desired state of the system. The service takes actions to ensure the desired state becomes the actual state.
+
 Kinds of objects:
-- **Pod**: Runs one or more closely related containers. Basic kind of object, the smallest thing to deploy. A grouping of one or more containers that must run together. 
-- **Service**: Sets up networking in a Kubernetes cluster.
+- **Pod**: Groups of one or more closely related containers. Basic kind of object, the smallest thing to deploy. A grouping of one or more containers that must run together. 
+- **Service**: Sets up networking in a Kubernetes cluster, load-balancing, naming, discovery.
     - ClusterIP
     - NodePort: Exposes a container to the outside world (DEV purposes only!).
     - LoadBalancer
     - Ingress
+- **Namespace**: Provides isolation and access control, so that each microservice can control the degree to which other services interact with it.
+- **Ingress*: Provides an easy-to-use frontend that can combine multiple microservices into a single externalized API. Ingress is a HTTP-based load-balancing system implementing the "virtual hosting" pattern.
+- **Deployment**: Manages the release of new versions, enables to easily move from one version of code to the next.
+- **Job**: Made to once run short-lived, one-off tasks that run until successful termination (ie. exit with 0) such as database migrations or batch jobs. Automatically picks a unique label to identify the Pods it creates.
+    - CronJob is responsible for creating a new Job objects at a particular interval.
+
+*Application liveness* health check runs application-specific logic (eg. loading a web page) to verify that the application is not just still running, but is functioning properly.
+
+*Labels* are used to identify and optionally group objects in a cluster. Also used in selector queries to provide flexible runtime grouping of objects such as Pods.
+
+*Annotations* provide object-scoped key/value storage of metadata that can be used by automation tooling and client libraries.
+
+*DeamonSet* ensures a copy of a Pod is running across a set of nodes in a cluster. Used to deploy system deamons such as log collectors and monitoring agents, which typically must run on every node.
+- Not traditional serving application, but rather additional capabilities and features of the cluster itself.
+
+*ReplicaSet* should be used when the application is completely decoupled from the node and multiple copies can be run on a given node without special consideration. Used when a single copy of the application must run on all or a subset of the nodes in the cluster.
+
+*ConfigMaps* and secrets are a great way to provide dynamic configuration in the application.
 
 ## References
 
@@ -365,3 +385,4 @@ Kinds of objects:
 - https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/
 - https://busybox.net
 - Sean P. Kane: Docker Up and Running
+- Burns, Hightower, Beda: Kubernetes Up and Running
