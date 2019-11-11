@@ -29,6 +29,10 @@ CLI communicates with Docker Engine deamon via REST.
 
 - `DOCKER_HIDE_LEGACY_COMMANDS=true` to hide legacy commands from cli help.
 
+The `docker` command-line tool and `dockerd` deamon talk to each other over network sockets. Docker has registered two ports with IANA: TCP ports 2375 for unencrypted traffic and 2376 for encrypted SSL connection.
+
+On a Mac or Windows a Linux virtual machine is neeeded in order to run `dockerd` server. On Linux `dockerd` can be run natively.
+
 ### Execute a command inside a running container
 ```sh
 docker container ls    # show running containers
