@@ -139,6 +139,9 @@ $ ping c1    # c1 is a known network node now
 docker container stop c1
 ```
 
+A container can be run without the whole default networking configuration on a per-container basis with the `--net=host` command-line switch.
+- Might be needed for high-throughput applications.
+
 ### Pushing an image into a repository
 ```sh
 docker login
