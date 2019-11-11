@@ -278,6 +278,12 @@ The user is used only for execution commands like `RUN` or `CMD`, the copied fil
 
 A new user inside a container is not a new user on the Docker host's main namespace and vice versa. But UID 0 (`root`) in a user namespace is not the same thing as UID 0 on the host, although running as `root` inside the container does increase the risk of potential security exploits.
 
+The `root` user in the container is actually the `root` user on the system with some extra contrains.
+
+Unless otherwise configured, Docker starts all services in container as `root`.
+
+A container is not a substitute for good security practices: If the application would traditionally run as nonprivileged user on a server, then it should be run in the same manner inside the container.
+
 ### Multi-Step Builds
 We can use multiple base-image in a Dockerfile when we need a different image for a preparing phase of the image building and don't need all dependencies from those images in the final image.
 
