@@ -12,6 +12,8 @@ Java 12 Switch Expressions: https://blog.codefx.org/java/switch-expressions/
 
 New APIs in Java 11: http://download.eclipselab.org/jdkdiff/V10/V11/index.html
 
+Java Versions Features: https://dzone.com/articles/a-guide-to-java-versions-and-features
+
 Java volatile vs AtomicInteger: https://dzone.com/articles/java-concurrency-atomicinteger
 
 An easier path to functional programming in Java: https://www.ibm.com/developerworks/library/j-java8idioms1/
