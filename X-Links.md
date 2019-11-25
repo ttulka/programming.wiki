@@ -125,3 +125,5 @@ Big O Cheatsheet: https://www.bigocheatsheet.com/
 Algorithm Questions Blog: http://www.ardendertat.com/2011/09/17/programming-interview-questions-1-array-pair-sum/
 
 Algorithm Questions with Solutions: https://github.com/mre/the-coding-interview/tree/master/problems
+
+Security Cheatsheets: https://pragmaticwebsecurity.com/cheatsheets.html
