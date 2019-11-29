@@ -127,3 +127,5 @@ Algorithm Questions Blog: http://www.ardendertat.com/2011/09/17/programming-inte
 Algorithm Questions with Solutions: https://github.com/mre/the-coding-interview/tree/master/problems
 
 Security Cheatsheets: https://pragmaticwebsecurity.com/cheatsheets.html
+
+Evolution of software developer: https://medium.com/@webseanhickey/the-evolution-of-a-software-engineer-db854689243 
