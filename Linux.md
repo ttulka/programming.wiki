@@ -5,11 +5,11 @@
 - `which java` - prints the whole path to the `java` command
 - `history` - shows executed commands history
 - `!!` - executes the last commands one more
-- ^A - to the beginning of the command line
-- ^E - to the end of the command line
-- ^L - cleans the screen
-- ^C - ends the command
-- ^D - ends typing (exit)
+- `^A` - to the beginning of the command line
+- `^E` - to the end of the command line
+- `^L` - cleans the screen
+- `^C` - ends the command
+- `^D` - ends typing (exit)
 - `diff file1 file2 --side-by-side --color` - compares two files
 - `touch file1` - creates a new file, update the timestamp if exists
 - `watch ps` - executes `ps` every second
