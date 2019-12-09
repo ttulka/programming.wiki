@@ -11,4 +11,11 @@ JIT uses two different compilers for different levels (1-4)
 
 Code cache is used by JIT
 - `XX:+PrintCodeCache`prints information about the code cache
-- 
+- Code cache can be changed by:
+    - `XX:InitialCodeCacheSize`
+    - `XX:ReservedCodeCacheSize`
+    - `XX:CodeCacheExpansionSize`
+- Could be monitored by `jconsole`: Memory > Memory Pool "Code Cache"
+    - *Windows:* 
+        1. make sure `/Users/<user>/AppData/Local/Temp/hsperfdata_<user>` is writable for Everyone (Security tab) 
+        2. env var `TMP` must be different from `TEMP`, set `TMP` to eg. `c:\tmp`
