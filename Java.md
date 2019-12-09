@@ -16,6 +16,15 @@ Code cache is used by JIT
     - `XX:ReservedCodeCacheSize`
     - `XX:CodeCacheExpansionSize`
 - Could be monitored by `jconsole`: Memory > Memory Pool "Code Cache"
+    - Uses extra cache for the communication JVM<->jconsole
     - *Windows:* 
         1. make sure `/Users/<user>/AppData/Local/Temp/hsperfdata_<user>` is writable for Everyone (Security tab) 
         2. env var `TMP` must be different from `TEMP`, set `TMP` to eg. `c:\tmp`
+
+JVM 64bit can run with either client and server compiler.
+- Use the `-client` compiler for short-time apps with a quick startup 
+    - avoids overheads of JIT compilation
+    - only if heap < 3GB
+- Use the `-server` compiler for long-live apps
+    - might be faster with `long` and `double`
+    - necessary for heap > 4GB
