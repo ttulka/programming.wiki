@@ -7,7 +7,7 @@
 - Stack stores only primitives.
 - Complex objects are stored on the **heap**.
 - There is only one heap shared across all threads.
-- Pointers to the stack are stored on the 
+- Pointers to objects in the heap are stored on the stack.
 
 ## Just In Time compilation (JIT)
 JVM compiles snippets of frequently run byte code into native code.
