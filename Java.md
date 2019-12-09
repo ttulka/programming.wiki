@@ -1,3 +1,10 @@
+- `java -XX:+PrintFlagsFinal` prints all the flags available 
+- `jinfo -flag <flag> <pid>` shows actual value of the flag for the process
+- `jps` prints all java running processes
+
+## Java Memory
+
+
 ## Just In Time compilation (JIT)
 JVM compiles snippets of frequently run byte code into native code.
 - code runs faster the longer it is left to run
