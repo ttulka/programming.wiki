@@ -74,3 +74,6 @@ JVM 64bit can run with either client and server compiler.
 - Use the `-server` compiler for long-live apps
     - might be faster with `long` and `double`
     - necessary for heap > 4GB
+
+## References
+- Mission Control Java Profiler: https://github.com/openjdk/jmc
