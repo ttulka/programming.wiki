@@ -78,3 +78,5 @@ JVM 64bit can run with either client and server compiler.
 ## References
 - Mission Control Java Profiler: https://github.com/openjdk/jmc
 - Microbenchmark Harness Java Benchmarking: https://openjdk.java.net/projects/code-tools/jmh/
+- OpenJ9: https://www.eclipse.org/openj9
+- GraalVM: https://www.graalvm.org
