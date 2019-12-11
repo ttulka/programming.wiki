@@ -16,11 +16,32 @@
 ### Garbage Collection
 Any objects which is not reachable through a reference from the stack is eligible for garbage collection.
 - Java Troubleshooting Tool: https://visualvm.github.io 
+- `-verbose:gc` prints info about garbage collecting
+
+Types of collector:
+- Serial `-XX:+UseSerialGC` one-threaded, stops processing 
+- Parallel `-XX:+UseParallelGC` multi-threaded, minimizes processing paused (default Java 8)
+- Mostly Concurent 
+    - `-XX:+UseConcMarkSweeepGC` (default Java 9)
+    - Garbage First (G1) `-XX:+UseG1GC` (default Java 10)
+        - `-XX:ConcGCThreads=N`
+        - `-XX:InitiatingHeapOccupancyPercent=N`
+- Low-latency
+    - Z Garbage Collector `-XX:+UseZGC -XX:+UnlockExperimentalVMOptions ` 
+        - designed to work well with huge amounts of memory
+        - available on 64-bit Linux.
+- Passive or "no-op"
+    - Epsilon GC `-XX:+UseEpsilonGC -XX:+UnlockExperimentalVMOptions` 
+        - useful for measuring and managing application performance
+        - removes the impact GC has on performance
+        - handles memory allocation but doesn't recycle it when objects are no longer used
+        - allow the application to run out of memory and crash
 
 #### Memory leaks
 - **Soft Leak** - no longer needed objects remains referenced
 - **Heap Dump** - file containing info about the heap at any moment of time
     - `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=path/to/file`
+    - `jmap -dump:live,format=b,file=heap.bin <pid>` creates a heap dump file
     - Java heap analyzer: Memory Analyzer (MAT) https://www.eclipse.org/mat
 
 ## Just In Time compilation (JIT)
