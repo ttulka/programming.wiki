@@ -9,6 +9,8 @@
 - There is only one heap shared across all threads.
 - Pointers to objects in the heap are stored on the stack.
 - Primitives are passed to a method as a copy, objects as a reference.
+- `-Xmx` or `-XX:MaxHeapSize=4g` sets the maximum heap size capacity
+- `-Xms` or `-XX:InitialHeapSize=600m` sets the initial heap size capacity
 - **Metaspace** contains general metadata and serves as a stack for static variables.
 
 ## Just In Time compilation (JIT)
