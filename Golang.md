@@ -70,6 +70,6 @@ func main() {
     go sum(s[len(s)/2:], c)
     x, y := <-c, <-c // receive from c
 
-    fmt.Println(x, y, x+y)
+    fmt.Println(x, y, x+y)  // -5 17 12
 }
 ```
