@@ -73,3 +73,6 @@ func main() {
     fmt.Println(x, y, x+y)  // -5 17 12
 }
 ```
+Channels can be _buffered_. Provide the buffer length: `ch := make(chan int, 100)`
+- Sends to a buffered channel block only when the buffer is full. 
+- Receives block when the buffer is empty.
