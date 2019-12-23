@@ -44,3 +44,4 @@ func (v *Vertex) Scale(f float64) {
     v.Y = v.Y * f
 }
 ```
+- More efficient as it doesn't copy the value on each method call. 
