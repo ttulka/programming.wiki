@@ -9,3 +9,17 @@ func c() (i int) {
     return 1
 }
 ```
+
+**Method** is just a function with a receiver argument defined on types.
+```go
+type Vertex struct {
+    X, Y float64
+}
+func Abs(v Vertex) float64 {
+    return math.Sqrt(v.X*v.X + v.Y*v.Y)
+}
+func main() {
+    v := Vertex{3, 4}
+    fmt.Println(Abs(v))
+}
+```
