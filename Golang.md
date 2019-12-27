@@ -50,6 +50,50 @@ func (v *Vertex) Scale(f float64) {
 ```
 - More efficient as it doesn't copy the value on each method call. 
 
+### Goroutines
+A **goroutine** is a lightweight thread managed by the Go runtime.
+- `go f(x, y, z)` starts a new goroutine running `f(x, y, z)`.
+- Goroutines run in the same address space, so access to shared memory must be synchronized.
+```go
+func say(s string) {
+    for i := 0; i < 5; i++ {
+        time.Sleep(100 * time.Millisecond)
+        fmt.Println(s)
+    }
+}
+func main() {
+    go say("world")
+    say("hello")
+} // prints world hello hello world world hello ...
+```
+
+### Select
+The `select` statement lets a goroutine wait on multiple communication operations.
+- A `select` blocks until one of its cases can run, then it executes that case. 
+```go
+func fibonacci(c, quit chan int) {
+    x, y := 0, 1
+    for {
+    select {
+        case c <- x:
+            x, y = y, x+y
+        case <-quit:
+            fmt.Println("quit")
+            return
+        }    }
+}
+func main() {
+    c := make(chan int)
+    quit := make(chan int)
+    go func() {
+        for i := 0; i < 10; i++ {
+            fmt.Println(<-c)
+        }
+        quit <- 0
+    }()
+    fibonacci(c, quit)
+} // prints 0 1 1 2 3 5 8 13 21 34 quit
+``` 
 ### Channels
 **Channels** are a typed conduit through which you can send and receive values with the channel operator `<-`.
 ```go
@@ -100,5 +144,5 @@ func main() {
     for i := range c {
         fmt.Println(i)
     }
-}
+} // prints 0 1 1 2 3 5 8 13 21 34
 ```
