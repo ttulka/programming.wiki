@@ -374,6 +374,15 @@ fmt.Println(m, ok, second)
 // map[First:1] false 0
 ```
 
+### Errors
+Go programs express error state with `error` values. 
+- The `error` type is a built-in interface:
+```go
+type error interface {
+    Error() string
+}
+```
+
 ### Defer, Panic, and Recover
 **Defer** statement pushes a function call onto a list.
 - A deferred function's arguments are evaluated when the defer statement is evaluated.
