@@ -47,6 +47,40 @@ func main() {
 } // prints 7 10
 ```
 
+Functions are values too. They can be passed around just like other values.
+- may be used as function arguments and return values.
+```go
+func compute(fn func(float64, float64) float64) float64 {
+    return fn(3, 4)
+}
+func main() {
+    hypot := func(x, y float64) float64 {
+        return math.Sqrt(x*x + y*y)
+    }
+    fmt.Println(hypot(5, 12))       // 13
+    fmt.Println(compute(hypot))     // 5
+    fmt.Println(compute(math.Pow))  // 81
+}
+```
+
+The **closures functions** may access and assign to the referenced variables:
+```go
+func fibonacci() func() int {
+    m := 0
+    n := 1
+    return func() int {
+        tmp := m
+        m = n
+        n += tmp
+        return tmp
+    } }
+func main() {
+    f := fibonacci()
+    for i := 0; i < 10; i++ {
+        fmt.Println(f())
+    } }
+```
+
 ### Variables
 The `var` statement declares a list of variables; as in function argument lists, the type is last.
 - can be at package or function level.
@@ -116,7 +150,7 @@ Variables declared without an explicit initial value are given their **zero valu
 - `0` for numeric types,
 - `false` for the boolean type, and
 - `""` (the empty string) for strings.
-- `nil` for slices
+- `nil` for pointers, slices, maps
 
 ### For
 Go has only one looping construct, the `for` loop.
@@ -188,7 +222,6 @@ default:
 ### Pointers
 A **pointer** holds the memory address of a value.
 - The type `*T` is a pointer to a `T` value. 
-- Its zero value is `nil`.
 - The `&` operator generates a pointer to its operand.
 - The `*` operator denotes the pointer's underlying value.
 ```go
@@ -302,6 +335,45 @@ s := []int{1, 2, 3}    // len=3 cap=3 [1 2 3]
 s = append(s, 88, 99)  // len=5 cap=8 [1 2 3 88 99]
 ```
 
+The `range` form of the `for` loop iterates over a slice or map.
+-  Two values are returned for each iteration: 1) index, 2) copy of the element at that index
+```go
+pows := []int{2, 4, 8}
+
+for i, v := range pows {
+    fmt.Printf("%d=%d\n", i, v)
+} // 0=2, 1=4, 2=8
+```
+You can skip the index or value by assigning to `_`:
+```go
+for i, _ := range pow
+for _, v := range pow
+
+for i := range pow  // only index
+```
+
+### Maps
+A map maps keys to values.
+```go
+m := make(map[string]int)
+m["First"] = 1
+m["Second"] = 2
+// or
+m := map[string]int{
+    "First": 1,
+    "Second": 2,
+}
+
+fmt.Println(m, m["First"], m["Second"])  
+// map[First:1 Second:2] 1 2
+
+delete(m, "Second")
+second, ok := m["Second"]
+
+fmt.Println(m, ok, second) 
+// map[First:1] false 0
+```
+
 ### Defer, Panic, and Recover
 **Defer** statement pushes a function call onto a list.
 - A deferred function's arguments are evaluated when the defer statement is evaluated.
@@ -380,6 +452,89 @@ func (v *Vertex) Scale(f float64) {
 }
 ```
 - More efficient as it doesn't copy the value on each method call. 
+
+### Interfaces
+An **interface** type is defined as a set of method signatures.
+- Calling a method on an interface value executes the method of the same name on its underlying type.
+- If the concrete value inside the interface itself is nil, the method will be called with a nil receiver.
+    -  it is common to write methods that gracefully handle being called with a nil receiver (`if t == nil`)
+```go
+type Abser interface {
+    Abs() float64
+}
+type MyFloat float64
+
+func (f MyFloat) Abs() float64 {
+    if f < 0 {
+        return float64(-f)
+    }
+    return float64(f)
+}
+func main() {
+    var a Abser
+    f := MyFloat(-math.Sqrt2)
+
+    a = f  // a MyFloat implements Abser
+
+    fmt.Println(a.Abs())  // 1.4142135623730951
+}
+
+The interface type that specifies zero methods is known as the **empty interface**: `interface{}`.
+- An empty interface may hold values of any type.
+- Empty interfaces are used by code that handles values of unknown type.
+```go
+func describe(i interface{}) {
+    fmt.Printf("(%v, %T)\n", i, i)
+}
+func main() {
+    var i interface{}
+    describe(i)
+
+    i = 42
+    describe(i)
+
+    i = "hello"
+    describe(i)
+}
+```
+
+A **type assertion** provides access to an interface value's underlying concrete value.
+- Asserts that the interface value `i` holds the concrete type `T` and assigns the underlying `T` value to the variable `t`.
+- If `i` does not hold a `T`, the statement will trigger a panic.
+- `t := i.(T)` or `t, ok := i.(T)`
+```go
+var i interface{} = "hello"
+
+s := i.(string)
+fmt.Println(s)      // hello
+
+s, ok := i.(string)
+fmt.Println(s, ok)  // hello true
+
+f, ok := i.(float64)
+fmt.Println(f, ok)  // 0 false
+
+f = i.(float64) // panic
+```
+
+#### Stringer
+`Stringer` is one of the most ubiquitous interfaces defined by the `fmt` package.
+```go
+type Stringer interface {
+    String() string
+}
+```
+A Stringer is a type that can describe itself as a string. 
+- The fmt package (and many others) look for this interface to print values.
+```go
+type Person struct {
+    Name string
+    Age  int
+}
+func (p Person) String() string {
+    return fmt.Sprintf("%v (%v years)", p.Name, p.Age)
+}
+```
 
 ### Goroutines
 A **goroutine** is a lightweight thread managed by the Go runtime.
