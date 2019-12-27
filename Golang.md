@@ -82,7 +82,7 @@ Channels can be _buffered_. Provide the buffer length: `ch := make(chan int, 100
 - Sends to a buffered channel block only when the buffer is full. 
 - Receives block when the buffer is empty.
 
-Sender can close the channel to indicate that no more values will be sent.
+Sender can _close_ the channel to indicate that no more values will be sent.
 - Receivers can test whether a channel has been closed by assigning a second parameter `v, ok := <-ch`
 - The loop for i := range c receives values from the channel repeatedly until it is closed.
 ```go
