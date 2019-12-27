@@ -653,5 +653,15 @@ func main() {
 } // prints 0 1 1 2 3 5 8 13 21 34
 ```
 
+#### sync.Mutex
+Go's standard library provides mutual exclusion with sync.Mutex and its methods: `Lock` and `Unlock`.
+```go
+var mux sync.Mutex
+mux.Lock()
+// Lock so only one goroutine at a time can access the map c.v.
+value++
+mux.Unlock()
+```
+
 ## References
 - https://tour.golang.org
