@@ -1,4 +1,6 @@
-# Syntax
+## Syntax
+
+### Defer
 **Defer** statement pushes a function call onto a list.
 - A deferred function's arguments are evaluated when the defer statement is evaluated.
 - Deferred function calls are executed in Last In First Out order after the surrounding function returns.
@@ -11,6 +13,7 @@ func c() (i int) {
 }
 ```
 
+### Method
 **Method** is just a function with a receiver argument defined on types.
 ```go
 type Vertex struct {
@@ -47,6 +50,7 @@ func (v *Vertex) Scale(f float64) {
 ```
 - More efficient as it doesn't copy the value on each method call. 
 
+### Channels
 **Channels** are a typed conduit through which you can send and receive values with the channel operator `<-`.
 ```go
 ch <- v    // Send v to channel ch.
