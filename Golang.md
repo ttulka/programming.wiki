@@ -184,6 +184,50 @@ default:
 }
 ```
 
+### Pointers
+A **pointer** holds the memory address of a value.
+- The type `*T` is a pointer to a `T` value. 
+- Its zero value is `nil`.
+- The `&` operator generates a pointer to its operand.
+- The `*` operator denotes the pointer's underlying value.
+```go
+var p *int
+i := 42
+p = &i
+
+fmt.Println(*p) // read i through the pointer p
+*p = 21         // set i through the pointer p
+```
+
+### Structs
+A `struct` is a collection of fields.
+- Struct fields are accessed using a dot.
+```go
+type Vertex struct {
+    X int
+    Y int
+}
+func main() {
+    v := Vertex{1, 2}
+    v.X = 4
+    fmt.Println(v.X)  // 4
+}
+```
+Struct fields can be accessed through a struct pointer:
+```go
+v := Vertex{1, 2}
+p := &v
+p.X = 1e5
+fmt.Println(v)  // {100000 2}
+```
+A **struct literal* denotes a newly allocated struct value by listing the values of its fields:
+```go
+v1 := Vertex{1, 2}  // has type Vertex
+v2 := Vertex{X: 1}  // Y:0 is implicit
+v3 := Vertex{}      // X:0 and Y:0
+p  := &Vertex{1, 2} // has type *Vertex
+```
+
 ### Defer, Panic, and Recover
 **Defer** statement pushes a function call onto a list.
 - A deferred function's arguments are evaluated when the defer statement is evaluated.
