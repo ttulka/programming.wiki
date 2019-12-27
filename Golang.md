@@ -664,4 +664,7 @@ mux.Unlock()
 ```
 
 ## References
-- https://tour.golang.org
+- Packages: https://golang.org/pkg/
+- How to Code: https://golang.org/doc/code.html
+- Language Specification: https://golang.org/ref/spec
+- Go Tour: https://tour.golang.org
