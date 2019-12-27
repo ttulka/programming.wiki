@@ -116,6 +116,7 @@ Variables declared without an explicit initial value are given their **zero valu
 - `0` for numeric types,
 - `false` for the boolean type, and
 - `""` (the empty string) for strings.
+- `nil` for slices
 
 ### For
 Go has only one looping construct, the `for` loop.
@@ -226,6 +227,79 @@ v1 := Vertex{1, 2}  // has type Vertex
 v2 := Vertex{X: 1}  // Y:0 is implicit
 v3 := Vertex{}      // X:0 and Y:0
 p  := &Vertex{1, 2} // has type *Vertex
+```
+
+### Arrays
+The type `[n]T` is an array of n values of type `T`.
+- `var a [10]int` declares a variable `a` as an array of ten integers.
+- arrays cannot be resized.
+```go
+var a [2]string
+a[0] = "Hello"
+a[1] = "World"
+fmt.Println(a[0], a[1])  // Hello World
+fmt.Println(a)           // [Hello World]
+
+primes := [5]int{2, 3, 5, 7, 11}
+fmt.Println(primes)      // [2 3 5 7 11]
+```
+The type `[]T` is a slice with elements of type `T`.
+- A **slice** is a dynamically-sized, flexible view into the elements of an array.
+- A slice is formed by specifying two indices, a low and high bound, separated by a colon: `a[low : high]`
+- includes the first element, but excludes the last one.
+- does not store any data, it just describes a section of an underlying array.
+    - `[]int{1, 2, 3}` creates an array, then builds a slice that references it.
+```go
+primes := [6]int{2, 3, 5, 7, 11, 13}
+
+var s []int = primes[1:4]
+fmt.Println(s)      // [3 5 7]
+	
+s[0] = 999
+fmt.Println(s)      // [999 5 7]
+
+fmt.Println(primes) // [2 999 5 7 11 13]
+```
+High or low bounds can be omitted to use their defaults instead:
+```go
+var a [10]int
+// these are equivalent:
+a[0:10]
+a[:10]
+a[0:]
+a[:]
+```
+A slice has both a _length_ and a _capacity_.
+- The length of a slice is the number of elements it contains.
+- The capacity of a slice is the number of elements in the underlying array, counting from the first element in the slice.
+```go
+s := []int{1, 2, 3, 4, 5, 6} // len(s)=6 cap(s)=6
+s = s[2:4]                   // len(s)=2 cap(s)=4
+```
+Slices can be created with the built-in `make` function:
+```go
+a := make([]int, 5)     // len(a)=5
+b := make([]int, 0, 5)  // len(b)=0, cap(b)=5
+
+b = b[:cap(b)]          // len(b)=5, cap(b)=5
+b = b[1:]               // len(b)=4, cap(b)=4
+```
+Slices can contain any type, including other slices:
+```go
+board := [][]string{
+    []string{"_", "_", "_"},
+    []string{"_", "_", "_"},
+    []string{"_", "_", "_"},
+}
+board[0][0] = "X"
+board[2][2] = "O"
+```
+Built-in `append` function appends new elements to a slice: `func append(s []T, vs ...T) []T`
+- The first parameter `s` of `append` is a slice of type `T`, and the rest are `T` values to append to the slice.
+- The resulting value of append is a slice containing all the elements of the original slice plus the provided values.
+```go
+s := []int{1, 2, 3}    // len=3 cap=3 [1 2 3]
+s = append(s, 88, 99)  // len=5 cap=8 [1 2 3 88 99]
 ```
 
 ### Defer, Panic, and Recover
@@ -414,3 +488,6 @@ func main() {
     }
 } // prints 0 1 1 2 3 5 8 13 21 34
 ```
+
+## References
+- https://tour.golang.org
