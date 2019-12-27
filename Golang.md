@@ -226,7 +226,7 @@ func g(i int) {
 }
 ```
 
-### Method
+### Methods
 **Method** is just a function with a receiver argument defined on types.
 ```go
 type Vertex struct {
