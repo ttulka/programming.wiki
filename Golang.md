@@ -67,7 +67,7 @@ func main() {
 } // prints world hello hello world world hello ...
 ```
 
-### Select
+#### Select
 The `select` statement lets a goroutine wait on multiple communication operations.
 - A `select` blocks until one of its cases can run, then it executes that case. 
 ```go
@@ -94,6 +94,17 @@ func main() {
     fibonacci(c, quit)
 } // prints 0 1 1 2 3 5 8 13 21 34 quit
 ``` 
+The `default` case in is run if no other case is ready.
+```go
+select {
+case i := <-c:
+    // use i
+default:
+    fmt.Println("Channel not ready yet...")
+    time.Sleep(50 * time.Millisecond)
+}
+```
+
 ### Channels
 **Channels** are a typed conduit through which you can send and receive values with the channel operator `<-`.
 ```go
