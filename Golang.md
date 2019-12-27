@@ -1,6 +1,190 @@
 ## Syntax
 
-### Defer
+### Packages
+Every Go program is made up of packages.
+- Programs start running in package `main`.
+```go
+package main
+
+import (
+    "fmt"
+    "math/rand"
+)
+
+func main() {
+    fmt.Println("My favorite number is", rand.Intn(10))
+}
+```
+A name is exported if it begins with a capital letter. 
+
+### Functions
+A **function** can take zero or more arguments.
+```go
+func add(x int, y int) int {
+    return x + y
+}
+// or add(x, y int)
+```
+A function can return any number of results:
+```go
+func swap(x, y string) (string, string) {
+    return y, x
+}
+func main() {
+    a,b := swap("hello", "world")
+    fmt.Println(a, b)
+} // prints world hello
+```
+Return values may be named:
+```go
+func split(sum int) (x, y int) {
+    x = sum * 4 / 9
+    y = sum - x
+    return
+}
+func main() {
+    fmt.Println(split(17))
+} // prints 7 10
+```
+
+### Variables
+The `var` statement declares a list of variables; as in function argument lists, the type is last.
+- can be at package or function level.
+```go
+var c, python, java bool
+
+func main() {
+    var i int
+    fmt.Println(i, c, python, java)
+} // prints 0 false false false
+```
+A `var` declaration can include initializers, one per variable:
+```go
+var i, j int = 1, 2
+
+func main() {
+    var c, python, java = true, false, "no!"
+    fmt.Println(i, j, c, python, java)
+}
+```
+- If an initializer is present, the type can be omitted.
+
+Inside a function, the `:=` **short assignment statement** can be used in place of a var declaration with implicit type:
+func main() {
+    i := 3
+    fmt.Println(i)
+} // prints 3
+- Outside a function the `:=` construct is not available.
+
+### Basic types
+- `bool`
+- `string`
+- `int`, `int8`, `int16`, `int32`, `int64`
+- `uint`, `uint8`, `uint16`, `uint32`, `uint64`, `uintptr`
+- `byte` - alias for `uint8`
+- `rune` - alias for `int32`, represents a Unicode code point
+- `float32`, `float64`
+- `complex64`, `complex128`
+
+The `int`, `uint`, and `uintptr` types are usually 32 bits wide on 32-bit systems and 64 bits wide on 64-bit systems.
+
+The expression `T(v)` converts the value `v` to the type `T`:
+```go
+i := 42
+f := float64(i)
+u := uint(f)
+```
+
+When declaring a variable without specifying an explicit type the variable's type is inferred from the value on the right hand side:
+```go
+var i int
+j := i // j is an int
+```
+When the right hand side contains an untyped numeric constant, the new variable type depends on the precision of the constant:
+```go
+i := 42           // int
+f := 3.142        // float64
+g := 0.867 + 0.5i // complex128
+```
+
+**Constants** are declared like variables, but with the `const` keyword.
+- cannot be declared using the `:=` syntax.
+- `const World = "Welt"`
+
+#### Zero values
+Variables declared without an explicit initial value are given their **zero value**.
+- `0` for numeric types,
+- `false` for the boolean type, and
+- `""` (the empty string) for strings.
+
+### For
+Go has only one looping construct, the `for` loop.
+- _init statement_: executed before the first iteration
+- _condition expression_: evaluated before every iteration
+- _post statement_: executed at the end of every iteration
+```go
+sum := 0
+for i := 0; i < 10; i++ {
+    sum += i
+}
+fmt.Println(sum)
+```
+The init and post statements are optional:
+```go
+sum := 1
+for ; sum < 1000; {  // for sum < 1000 {
+    sum += sum
+}
+fmt.Println(sum)
+```
+If the loop condition is omitted it loops forever: `for {}`
+
+### If
+`if` statement can start with a short statement to execute before the condition:
+```go
+if v := math.Pow(x, n); v < lim {
+    // do something
+} else {
+    // do else
+}
+```
+
+### Switch
+Go only runs the selected case, not all the cases that follow.
+- break statement that is needed at the end of each case.
+```go
+switch os := runtime.GOOS; os {
+case "darwin":
+    fmt.Println("OS X.")
+case "linux":
+    fmt.Println("Linux.")
+default:
+    // freebsd, openbsd, plan9, windows...
+    fmt.Printf("%s.\n", os)
+}
+```
+Evaluates cases from top to bottom, stopping when a case succeeds.
+```go
+switch i {
+case 0:
+case f():  // does not call `f` if `i==0`
+}
+```
+Switch without a condition is the same as `switch true`.
+- can be a clean way to write long if-then-else chains.
+```go
+t := time.Now()
+switch {
+case t.Hour() < 12:
+    fmt.Println("Good morning!")
+case t.Hour() < 17:
+    fmt.Println("Good afternoon.")
+default:
+    fmt.Println("Good evening.")
+}
+```
+
+### Defer, Panic, and Recover
 **Defer** statement pushes a function call onto a list.
 - A deferred function's arguments are evaluated when the defer statement is evaluated.
 - Deferred function calls are executed in Last In First Out order after the surrounding function returns.
@@ -10,6 +194,35 @@
 func c() (i int) {
     defer func() { i++ }()
     return 1
+}
+```
+
+**Panic** is a built-in function that stops the ordinary flow of control and begins panicking. 
+
+**Recover** is a built-in function that regains control of a panicking goroutine.
+```go
+func main() {
+    f()
+    fmt.Println("Returned normally from f.")
+}
+func f() {
+    defer func() {
+        if r := recover(); r != nil {
+            fmt.Println("Recovered in f", r)
+        }
+    }()
+    fmt.Println("Calling g.")
+    g(0)
+    fmt.Println("Returned normally from g.")
+}
+func g(i int) {
+    if i > 3 {
+        fmt.Println("Panicking!")
+        panic(fmt.Sprintf("%v", i))
+    }
+    defer fmt.Println("Defer in g", i)
+    fmt.Println("Printing in g", i)
+    g(i + 1)
 }
 ```
 
