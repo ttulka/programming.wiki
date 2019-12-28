@@ -82,7 +82,4 @@ JVM 64bit can run with either client and server compiler.
 - OpenJ9: https://www.eclipse.org/openj9
 - GraalVM: https://www.graalvm.org
 - Dynamic Languages Support: https://www.oracle.com/technical-resources/articles/javase/dyntypelang.html
-- Serialization: 
- 
-  -  https://cr.openjdk.java.net/~briangoetz/amber/serialization.html 
-   - https://m.youtube.com/watch?v=dOgfWXw9VrI  
+- Serialization: [better](https://cr.openjdk.java.net/~briangoetz/amber/serialization.html), [problems](https://m.youtube.com/watch?v=dOgfWXw9VrI)
