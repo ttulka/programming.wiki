@@ -76,7 +76,9 @@ JVM 64bit can run with either client and server compiler.
     - necessary for heap > 4GB
 
 ## References
+- Java Specification: https://docs.oracle.com/javase/specs/
 - Mission Control Java Profiler: https://github.com/openjdk/jmc
 - Microbenchmark Harness Java Benchmarking: https://openjdk.java.net/projects/code-tools/jmh/
 - OpenJ9: https://www.eclipse.org/openj9
 - GraalVM: https://www.graalvm.org
+- Dynamic Languages Support: https://www.oracle.com/technical-resources/articles/javase/dyntypelang.html
