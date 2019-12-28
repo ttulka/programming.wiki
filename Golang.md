@@ -663,8 +663,59 @@ value++
 mux.Unlock()
 ```
 
+## Organization
+- Keep all Go code in a single **workspace**.
+- A workspace contains many version control **repositories**.
+- Each repository contains one or more **packages**.
+- Each package consists of one or more Go source files in a single directory.
+- The path to a package's directory determines its **import path**.
+
+### Workspaces
+A workspace is a directory hierarchy with two directories at its root:
+- `src` contains Go source files, and
+- `bin` contains executable commands.
+```
+bin
+  └─hello
+src
+  └─github.com
+    └─ttulka
+      └─golang-samples
+          ├─hello
+          | └─hello.go
+          └─stringutil
+            └─stringutil.go
+```
+#### GOPATH
+The `GOPATH` environment variable specifies the location of your workspace.
+- `go env GOPATH`
+
+#### Install a program
+```
+go install $GOPATH/src/github.com/ttulka/golang-samples/hello
+$GOPATH/bin/hello
+```
+#### Build a library
+```
+go build $GOPATH/src/github.com/ttulka/golang-samples/stringutil
+```
+```go
+import (
+    "fmt"
+    "github.com/ttulka/golang-samples/stringutil"
+) 
+```
+
+### Testing
+Go has a lightweight test framework composed of the `go test` command and the `testing` package.
+```
+go test github.com\ttulka\golang-samples\stringutil
+```
+
 ## References
-- Packages: https://golang.org/pkg/
-- How to Code: https://golang.org/doc/code.html
 - Language Specification: https://golang.org/ref/spec
+- Packages: https://golang.org/pkg
+- Testing: https://golang.org/pkg/testing
+- How to Code: https://golang.org/doc/code.html
 - Go Tour: https://tour.golang.org
+- Effective Go: https://golang.org/doc/effective_go.html
