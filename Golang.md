@@ -2,7 +2,10 @@
 
 ### Packages
 Every Go program is made up of packages.
-- Programs start running in package `main`.
+- **Reusable**: code used as "helpers".
+- **Executable**: generates a runnable file
+    - Programs start running in package `main`.
+    - Must have a func `main()`
 ```go
 package main
 
