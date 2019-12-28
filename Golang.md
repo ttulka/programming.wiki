@@ -763,7 +763,7 @@ src
     └─ttulka
       └─golang-samples
           ├─hello
-          | └─hello.go
+          │ └─hello.go
           └─stringutil
             └─stringutil.go
 ```
