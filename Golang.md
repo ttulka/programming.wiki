@@ -786,6 +786,14 @@ import (
     "github.com/ttulka/golang-samples/stringutil"
 ) 
 ```
+#### Run a program from source code
+```
+go run $GOPATH/src/github.com/ttulka/golang-samples/hello/hello.go
+```
+#### Download a remote source code
+```
+go get -u github.com/gorilla/mux
+```
 
 ### Testing
 Go has a lightweight test framework composed of the `go test` command and the `testing` package.
@@ -795,10 +803,12 @@ go test $GOPATH/src/github.com/ttulka/golang-samples/stringutil
 
 ### Formatting
 ```
+// a file or all files direct in the folder
+go fmt $GOPATH/src/github.com/ttulka/golang-samples/hello/hello.go
+go fmt $GOPATH/src/github.com/ttulka/golang-samples/hello
+// all files recursively 
 gofmt $GOPATH/src/github.com/ttulka/golang-samples
 ```
-
-
 
 ## References
 - Language Specification: https://golang.org/ref/spec
