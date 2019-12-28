@@ -110,6 +110,12 @@ func main() {
 } // prints 3
 - Outside a function the `:=` construct is not available.
 
+#### Redeclaration and reassignment
+```go
+f, err := os.Open(name)
+d, err := f.Stat()       // err is re-assigned 
+```
+
 ### Basic types
 - `bool`
 - `string`
@@ -262,6 +268,26 @@ v3 := Vertex{}      // X:0 and Y:0
 p  := &Vertex{1, 2} // has type *Vertex
 ```
 
+#### Embedding structs
+```go
+type ReaderData struct {
+    Read int
+}
+type WriterData struct {
+    Written int
+}
+
+type ProcessorData struct {
+    *ReaderData
+    *WriterData
+}
+
+func main() {
+    proc := ProcessorData{&ReaderData{123}, &WriterData{456}}	
+    fmt.Println(proc.Read, proc.Written)  // 123 456
+}
+```
+
 ### Arrays
 The type `[n]T` is an array of n values of type `T`.
 - `var a [10]int` declares a variable `a` as an array of ten integers.
@@ -352,6 +378,27 @@ for _, v := range pow
 for i := range pow  // only index
 ```
 
+#### `new` vs `make`
+
+##### Allocation with `new`
+`new`, a built-in function allocates memory, but it does not _initialize_ the memory, it only _zeros_ it.
+- `new(T)` allocates zeroed storage for a new item of type `T` and returns its address, a value of type `*T`.
+
+##### Allocation with `make`
+`make(T, args)`, a built-in function creates slices, maps, and channels only, and it returns an initialized (not zeroed) value of type `T` (not `*T`).
+- these three data structures must be initialized before use. 
+```go
+var p *[]int = new([]int)       // allocates slice structure; *p == nil; rarely useful
+var v  []int = make([]int, 100) // the slice v now refers to a new array of 100 ints
+
+// Unnecessarily complex:
+var p *[]int = new([]int)
+*p = make([]int, 100, 100)
+
+// Idiomatic:
+v := make([]int, 100)
+```
+
 ### Maps
 A map maps keys to values.
 ```go
@@ -397,6 +444,15 @@ func c() (i int) {
 ```
 
 **Panic** is a built-in function that stops the ordinary flow of control and begins panicking. 
+- `panic`, a built-in function in effect creates a run-time error that will stop the program.
+- takes a single argument of arbitrary type—often a string—to be printed as the program dies.
+```go
+func init() {
+    if os.Getenv("USER") == "" {
+        panic("no value for $USER")
+    }
+}
+```
 
 **Recover** is a built-in function that regains control of a panicking goroutine.
 ```go
@@ -407,7 +463,7 @@ func main() {
 func f() {
     defer func() {
         if r := recover(); r != nil {
-            fmt.Println("Recovered in f", r)
+            fmt.Println("Recovered in f, cause:", r)
         }
     }()
     fmt.Println("Calling g.")
@@ -416,11 +472,11 @@ func f() {
 }
 func g(i int) {
     if i > 3 {
-        fmt.Println("Panicking!")
-        panic(fmt.Sprintf("%v", i))
-    }
-    defer fmt.Println("Defer in g", i)
-    fmt.Println("Printing in g", i)
+        fmt.Printf("Panicking with %v!\n", i)
+        panic(fmt.Sprintf("Wrong value (%v)", i))
+    }	
+    defer fmt.Println("Defer in g", i)	
+    fmt.Println("Printing in g", i)	
     g(i + 1)
 }
 ```
@@ -545,6 +601,22 @@ func (p Person) String() string {
 }
 ```
 
+#### Embedding
+Go does not provide the typical, type-driven notion of subclassing, but it does have the ability to “borrow” pieces of an implementation by _embedding_ types within a struct or interface.
+```go
+type Reader interface {
+    Read(p []byte) (n int, err error)
+}
+type Writer interface {
+    Write(p []byte) (n int, err error)
+}
+// Processor can do what Reader does and what Writer does
+type Processor interface {
+    Reader
+    Writer
+}
+```
+
 ### Goroutines
 A **goroutine** is a lightweight thread managed by the Go runtime.
 - `go f(x, y, z)` starts a new goroutine running `f(x, y, z)`.
@@ -663,6 +735,15 @@ value++
 mux.Unlock()
 ```
 
+### Printing
+```go
+// each line produces the same output
+fmt.Printf("Hello %d\n", 23)
+fmt.Fprint(os.Stdout, "Hello ", 23, "\n")
+fmt.Println("Hello", 23)
+fmt.Println(fmt.Sprint("Hello ", 23))
+```
+
 ## Organization
 - Keep all Go code in a single **workspace**.
 - A workspace contains many version control **repositories**.
@@ -709,8 +790,15 @@ import (
 ### Testing
 Go has a lightweight test framework composed of the `go test` command and the `testing` package.
 ```
-go test github.com\ttulka\golang-samples\stringutil
+go test $GOPATH/src/github.com/ttulka/golang-samples/stringutil
 ```
+
+### Formatting
+```
+gofmt $GOPATH/src/github.com/ttulka/golang-samples
+```
+
+
 
 ## References
 - Language Specification: https://golang.org/ref/spec
