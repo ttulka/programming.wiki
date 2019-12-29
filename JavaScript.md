@@ -1210,6 +1210,7 @@ asyncFuncPromise1()
 - Ved Antani: Mastering JavaScript
 - Federico Kereki: Mastering JavaScript Functional Programming
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference
+- Alternatives to Classes in JS: https://youtu.be/1AJsAPszZJ0 
 - https://blog.risingstack.com/javascript-clean-coding-best-practices-node-js-at-scale
 - https://medium.freecodecamp.org/9-neat-javascript-tricks-e2742f2735c3
 - https://davidwalsh.name/javascript-objects
