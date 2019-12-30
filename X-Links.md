@@ -129,3 +129,5 @@ Algorithm Questions with Solutions: https://github.com/mre/the-coding-interview/
 Security Cheatsheets: https://pragmaticwebsecurity.com/cheatsheets.html
 
 Evolution of software developer: https://medium.com/@webseanhickey/the-evolution-of-a-software-engineer-db854689243 
+
+Free Images: https://github.com/neutraltone/awesome-stock-resources
