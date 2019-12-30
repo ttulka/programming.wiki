@@ -136,6 +136,7 @@ The expression `T(v)` converts the value `v` to the type `T`:
 i := 42
 f := float64(i)
 u := uint(f)
+b := []byte("string")
 ```
 
 When declaring a variable without specifying an explicit type the variable's type is inferred from the value on the right hand side:
