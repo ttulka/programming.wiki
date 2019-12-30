@@ -804,6 +804,17 @@ Go has a lightweight test framework composed of the `go test` command and the `t
 ```
 go test $GOPATH/src/github.com/ttulka/golang-samples/stringutil
 ```
+```go
+import "testing"
+
+func TestReverse(t *testing.T) {
+    got := reverse("abc")
+
+    if got != "cba" {
+        t.Errorf("Expected 'cba', but got '%v'", got)
+    }
+}	
+```
 
 ### Formatting
 ```
