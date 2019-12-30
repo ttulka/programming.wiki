@@ -1099,10 +1099,17 @@ albert.speak();  // Ecce homo!\nE=m*c^2
 ```javascript
 let obj = {
   a: "foo",
-  b: 12,
-  c: "bar"
+  b: 123,
+  c: { 
+    d: "bar"
+  }
 };
-let { a, b } = obj;
+let { a, b, c: {d} } = obj;
+a  // 'foo'
+b  // 123
+c  // not defined
+d  // 'bar'
+
 // Property renaming
 let { a: newName1, b: newName2 } = obj;
 ```
