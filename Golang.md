@@ -865,6 +865,7 @@ gofmt $GOPATH/src/github.com/ttulka/golang-samples
 - Language Specification: https://golang.org/ref/spec
 - Packages: https://golang.org/pkg
 - Testing: https://golang.org/pkg/testing
+- Playground: https://play.golang.org
 - How to Code: https://golang.org/doc/code.html
 - Go Tour: https://tour.golang.org
 - Effective Go: https://golang.org/doc/effective_go.html
