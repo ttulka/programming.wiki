@@ -278,6 +278,28 @@ func main() {
     fmt.Println(jim)
 }
 ```
+```go
+func updateString(s *string, v string) {
+    *s = v
+}
+func main() {
+    s := "abc"  
+    updateString(&s, "def")
+    fmt.Println(s)  // def
+}
+```
+
+**Value types** need using pointer to change the value in a function:
+- `int`, `float`, `string`, `bool`
+- structs
+- arrays
+
+**Reference types** don't need explicitly using pointer:
+- slices
+- maps
+- channels
+- functions
+- pointers
 
 ### Structs
 A `struct` is a collection of fields.
@@ -393,6 +415,21 @@ board := [][]string{
 board[0][0] = "X"
 board[2][2] = "O"
 ```
+
+Slice values are not passed by value:
+- The slice _is_ passed by value, but it still pointing to the original underlying array.
+- Slices are reference types.
+```go
+func updateSlice(a []int, v int) {
+    a[0] = v
+}
+func main() {
+    a := []int{1, 2, 3}  
+    updateSlice(a, 999)
+    fmt.Println(a)  // [999 2 3]
+}
+```
+
 Built-in `append` function appends new elements to a slice: `func append(s []T, vs ...T) []T`
 - The first parameter `s` of `append` is a slice of type `T`, and the rest are `T` values to append to the slice.
 - The resulting value of append is a slice containing all the elements of the original slice plus the provided values.
