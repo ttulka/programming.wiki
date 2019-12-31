@@ -301,6 +301,22 @@ func main() {
 - functions
 - pointers
 
+_Everything_ in Go is pass by value:
+```go
+func main() {
+   s := "abc" 
+   p := &s
+
+   fmt.Println(p)   // 0xc000044240
+   fmt.Println(&p)  // 0xc0000a0020
+   printPointer(p)  // 0xc0000a0028
+} 
+
+func printPointer(p *string) {
+   fmt.Println(&p)
+}
+```
+
 ### Structs
 A `struct` is a collection of fields.
 - Struct fields are accessed using a dot.
