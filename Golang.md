@@ -406,6 +406,10 @@ a[:10]
 a[0:]
 a[:]
 ```
+For a slice, Go will automatically create which two data structures:
+- an array, 
+- a structure that records the length of the slice, the capacity of the slice, and a reference to the underlying array.
+
 A slice has both a _length_ and a _capacity_.
 - The length of a slice is the number of elements it contains.
 - The capacity of a slice is the number of elements in the underlying array, counting from the first element in the slice.
