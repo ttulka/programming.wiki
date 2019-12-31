@@ -516,6 +516,10 @@ second, ok := m["Second"]
 
 fmt.Println(m, ok, second) 
 // map[First:1] false 0
+
+for k, v := range m {
+    fmt.Println("Key", k, "has value", v)
+}
 ```
 
 ### Errors
