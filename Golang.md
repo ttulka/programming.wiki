@@ -289,12 +289,12 @@ func main() {
 }
 ```
 
-**Value types** need using pointer to change the value in a function:
+**Value types** need using pointers to change the value in a function:
 - `int`, `float`, `string`, `bool`
 - structs
 - arrays
 
-**Reference types** don't need explicitly using pointer:
+**Reference types** don't need explicitly using pointers:
 - slices
 - maps
 - channels
