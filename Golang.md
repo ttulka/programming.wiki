@@ -644,6 +644,21 @@ func main() {
 
     fmt.Println(a.Abs())  // 1.4142135623730951
 }
+```
+
+**Assembling interface** brings multiple interfaces together to create another interface.
+```go
+type ReadCloser interface {
+	Reader
+	Closer
+}
+type Reader interface {
+	Read(p []byte) (n int, err error)
+}
+type Closer interface {
+	Close() error
+}
+```
 
 The interface type that specifies zero methods is known as the **empty interface**: `interface{}`.
 - An empty interface may hold values of any type.
