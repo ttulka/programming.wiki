@@ -822,7 +822,7 @@ Channels can be _buffered_. Provide the buffer length: `ch := make(chan int, 100
 
 Sender can _close_ the channel to indicate that no more values will be sent.
 - Receivers can test whether a channel has been closed by assigning a second parameter `v, ok := <-ch`
-- The loop for i := range c receives values from the channel repeatedly until it is closed.
+- The loop `for i := range c` receives values from the channel repeatedly until it is closed.
 ```go
 func fibonacci(n int, c chan int) {
     x, y := 0, 1
