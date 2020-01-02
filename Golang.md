@@ -769,6 +769,15 @@ go func() {
     doSomethingConcurrently()
 }
 ```
+A variable should be passed as a parameter, rather than reading it from a closure:
+```go
+starts := []int{10,40,70,100}
+for _, j := range starts{
+    go func(s int) {
+        count(s, s + 20, 10)
+    }(j)
+}
+```
 
 #### Select
 The `select` statement lets a goroutine wait on multiple communication operations.
