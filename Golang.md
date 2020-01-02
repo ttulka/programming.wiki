@@ -859,6 +859,8 @@ fmt.Fprint(os.Stdout, "Hello ", 23, "\n")
 fmt.Println("Hello", 23)
 fmt.Println(fmt.Sprint("Hello ", 23))
 ```
+
+Wait for a value to be sent into a channel, then print it immediately:
 ```go
 fmt.Println(<- channel)
 ```
