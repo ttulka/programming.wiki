@@ -859,6 +859,9 @@ fmt.Fprint(os.Stdout, "Hello ", 23, "\n")
 fmt.Println("Hello", 23)
 fmt.Println(fmt.Sprint("Hello ", 23))
 ```
+```go
+fmt.Println(<- channel)
+```
 
 ## Organization
 - Keep all Go code in a single **workspace**.
