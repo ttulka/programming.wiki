@@ -750,6 +750,14 @@ func main() {
 } // prints world hello hello world world hello ...
 ```
 
+We can use **function literals** in goroutines:
+```go
+go func() {
+    time.Sleep(5 * time.Second)
+    doSomethingConcurrently()
+}
+```
+
 #### Select
 The `select` statement lets a goroutine wait on multiple communication operations.
 - A `select` blocks until one of its cases can run, then it executes that case. 
