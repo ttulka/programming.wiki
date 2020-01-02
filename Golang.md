@@ -151,9 +151,21 @@ f := 3.142        // float64
 g := 0.867 + 0.5i // complex128
 ```
 
-**Constants** are declared like variables, but with the `const` keyword.
+**Constants** expression is repeated by the other constants until another assignment or type declaration shows up.
 - cannot be declared using the `:=` syntax.
 - `const World = "Welt"`
+
+**Iota** are declared like variables, but with the `const` keyword.
+```go
+type Day int
+
+const (
+    Monday Day = iota + 1
+    Tuesday
+    Wednesday
+    ...
+)
+```
 
 #### Zero values
 Variables declared without an explicit initial value are given their **zero value**.
