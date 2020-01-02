@@ -555,6 +555,19 @@ func c() (i int) {
     return 1
 }
 ```
+Since defer will always get
+executed when the surrounding function returns, it is a good place to attach cleanup code such as:
+- Closing open files
+- Releasing network resources
+- Closing the Go channel
+- Committing database transactions
+```go
+file, err := os.Open("data.txt")
+if err != nil {
+    return nil, err
+}
+defer file.Close()
+```
 
 **Panic** is a built-in function that stops the ordinary flow of control and begins panicking. 
 - `panic`, a built-in function in effect creates a run-time error that will stop the program.
@@ -767,7 +780,7 @@ We can use **function literals** in goroutines:
 go func() {
     time.Sleep(5 * time.Second)
     doSomethingConcurrently()
-}
+}()
 ```
 A variable should be passed as a parameter, rather than reading it from a closure:
 ```go
@@ -826,6 +839,7 @@ v := <-ch  // Receive from ch, and assign value to v.
 - The data flows in the direction of the arrow.
 - Channels must be created before use: `ch := make(chan int)`
 - By default, sends and receives block until the other side is ready.
+- Can be declared as send- or receive-only: func doSmt(in chan<- int, out <-chan int) { }`
 ```go
 func sum(s []int, c chan int) {
     sum := 0
@@ -845,9 +859,19 @@ func main() {
     fmt.Println(x, y, x+y)  // -5 17 12
 }
 ```
-Channels can be _buffered_. Provide the buffer length: `ch := make(chan int, 100)`
+Channels can be _buffered_. Provide the buffer length: `ch := make(chan int, 128)`
 - Sends to a buffered channel block only when the buffer is full. 
 - Receives block when the buffer is empty.
+
+Sending to an unbuffered channel can easily cause a deadlock if the operation is not wrapped
+in a goroutine:
+```go
+ch := make(chan int)
+ch <- 12             // deadlock
+fmt.Println(<-ch)
+```
+- Fix by using a buffered channel: `ch := make(chan int, 2)`
+- Fix by using a goroutine: `go func() { ch <- 1 }()`
 
 Sender can _close_ the channel to indicate that no more values will be sent.
 - Receivers can test whether a channel has been closed by assigning a second parameter `v, ok := <-ch`
