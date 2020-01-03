@@ -973,6 +973,7 @@ go get -u github.com/gorilla/mux
 Go has a lightweight test framework composed of the `go test` command and the `testing` package.
 ```
 go test $GOPATH/src/github.com/ttulka/golang-samples/stringutil
+go test -cover  // with coverage
 ```
 ```go
 import "testing"
