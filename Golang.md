@@ -945,6 +945,28 @@ src
 The `GOPATH` environment variable specifies the location of your workspace.
 - `go env GOPATH`
 
+#### GOBIN
+The `GOBIN` environment variable specifies the location where binaries are installed.
+```
+export GOBIN=$GOPATH/bin
+export PATH=$PATH:$GOBIN
+```
+
+#### GOHOME
+The `GOHOME` environment variable specifies the Go SDK location.
+```
+export GOROOT=$HOME/go
+export PATH=$PATH:$GOROOT/bin
+```
+
+#### GOOS
+The `GOOS` environment variable specifies the target operation system for which to compile code.
+- `linux`, `darwin`, `windows`
+
+#### GOARCH
+The `GOARCH` environment variable specifies the architecture, or processor, for which to compile code.
+- `amd64`, `386`, `arm`, `ppc64`
+
 #### Install a program
 ```
 go install $GOPATH/src/github.com/ttulka/golang-samples/hello
