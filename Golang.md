@@ -961,11 +961,14 @@ export PATH=$PATH:$GOROOT/bin
 
 #### GOOS
 The `GOOS` environment variable specifies the target operation system for which to compile code.
-- `linux`, `darwin`, `windows`
+- `linux`, `darwin`, `windows`, ...
+```
+GOOS=windows GOARCH=amd64 go install
+```
 
 #### GOARCH
 The `GOARCH` environment variable specifies the architecture, or processor, for which to compile code.
-- `amd64`, `386`, `arm`, `ppc64`
+- `amd64`, `386`, `arm`, `ppc64`, ...
 
 #### Install a program
 ```
