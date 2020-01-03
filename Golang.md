@@ -952,8 +952,8 @@ export GOBIN=$GOPATH/bin
 export PATH=$PATH:$GOBIN
 ```
 
-#### GOHOME
-The `GOHOME` environment variable specifies the Go SDK location.
+#### GOROOT
+The `GOROOT` environment variable specifies the Go SDK location.
 ```
 export GOROOT=$HOME/go
 export PATH=$PATH:$GOROOT/bin
