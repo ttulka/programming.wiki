@@ -8,6 +8,8 @@ Java Design Patterns: https://java-design-patterns.com/patterns/
 
 JVM Architecture 101 - Get to Know Your Virtual Machine: https://blog.takipi.com/jvm-architecture-101-get-to-know-your-virtual-machine/
 
+JVM language and compiler: http://jakubdziworski.github.io/categories.html#Enkel-ref
+
 Java 12 Switch Expressions: https://blog.codefx.org/java/switch-expressions/
 
 New APIs in Java 11: http://download.eclipselab.org/jdkdiff/V10/V11/index.html
