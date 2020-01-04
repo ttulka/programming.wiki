@@ -1,6 +1,6 @@
 https://hackernoon.com/50-data-structure-and-algorithms-interview-questions-for-programmers-b4b1ac61f5b0
 
-HTTP/2 Demo: https://http2.akamai.com/demo
+HTTP/2 Demo: https://http2.akamai.com/demo https://imagekit.io/demo/http2-vs-http1
 
 Oracle Datavase Horror: https://news.ycombinator.com/item?id=18442941
 
