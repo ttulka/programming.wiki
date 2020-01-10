@@ -240,6 +240,15 @@ default:
     fmt.Println("Good evening.")
 }
 ```
+Switch can have multiple case options:
+```go
+switch protocol {
+case "tcp", "tcp4", "tcp6", "unix":  // all is fine
+default:
+    fmt.Println("Unsupported protocol:", protocol)
+    os.Exit(2)
+}
+```
 
 ### Pointers
 A **pointer** holds the memory address of a value.
