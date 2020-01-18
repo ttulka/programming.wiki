@@ -1235,3 +1235,4 @@ asyncFuncPromise1()
 - Cheatsheet for JavaScript array methods: https://gist.github.com/rauschma/f7b96b8b7274f2e2d8dab899803346c3
 - Tips for JavaScript: https://medium.com/@bretcameron/12-javascript-tricks-you-wont-find-in-most-tutorials-a9c9331f169d
 - JavaScript Quiz: http://davidshariff.com/js-quiz
+- Clean Code in JavaScript: https://github.com/ryanmcdermott/clean-code-javascript
