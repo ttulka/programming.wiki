@@ -1039,3 +1039,4 @@ gofmt $GOPATH/src/github.com/ttulka/golang-samples
 - Go Tour: https://tour.golang.org
 - Effective Go: https://golang.org/doc/effective_go.html
 - From Java to Go: https://m.youtube.com/watch?v=4dSw3tkclQ4
+- Go compiler for microcontrollers and WebAssembly: https://tinygo.org
