@@ -135,3 +135,5 @@ Evolution of software developer: https://medium.com/@webseanhickey/the-evolution
 Free Images: https://github.com/neutraltone/awesome-stock-resources
 
 Would aliens understand lambda calculus: http://tomasp.net/blog/2018/alien-lambda-calculus/
+
+Why IKEA sells hotdogs? https://limmatreframe.com/why-does-ikea-sell-hot-dogs/
