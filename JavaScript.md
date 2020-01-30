@@ -1236,3 +1236,4 @@ asyncFuncPromise1()
 - Tips for JavaScript: https://medium.com/@bretcameron/12-javascript-tricks-you-wont-find-in-most-tutorials-a9c9331f169d
 - JavaScript Quiz: http://davidshariff.com/js-quiz
 - Clean Code in JavaScript: https://github.com/ryanmcdermott/clean-code-javascript
+- Async Patterns: https://jdxcode.com/posts/2020-01-19-async-javascript-patterns-for-2020/
