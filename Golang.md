@@ -1041,3 +1041,4 @@ gofmt $GOPATH/src/github.com/ttulka/golang-samples
 - Effective Go: https://golang.org/doc/effective_go.html
 - From Java to Go: https://m.youtube.com/watch?v=4dSw3tkclQ4
 - Go compiler for microcontrollers and WebAssembly: https://tinygo.org
+- 12 Factor CLI Apps: https://medium.com/@jdxcode/12-factor-cli-apps-dd3c227a0e46
