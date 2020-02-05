@@ -1,3 +1,7 @@
+*Object-oriented programming makes code understandable by encapsulating moving parts. Functional programming makes code understandable by minimizing moving parts. -- Michael Feathers*
+
+
+
 Functions are:
 
 1. *Total*: They return an output for every input.
