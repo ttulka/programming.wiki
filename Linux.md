@@ -23,3 +23,10 @@
 - `pdiof vim` - prints PID for the process
 - `2>$1` - redirects the stderr to stdout
 - `strace -p 123` - traces the process (prints input)
+- `stress -cpu 2 -io 1 -vm 1 -vm-bytes 128M -timeout 10s -verbose` - stress CPU
+
+**Traffic control (tc)** - package iproute2
+- `tc qdisc add dev eth0 root netem delay 100ms 20ms` - delay
+- `tc qdisc add dev eth0 root netem loss 0.1%` - packet loss
+- `tc qdisc add dev eth0 root netem duplicate 1%` - packet duplication
+- `tc qdisc add dev eth0 root netem corrupt 0.1%` - packet corruption
