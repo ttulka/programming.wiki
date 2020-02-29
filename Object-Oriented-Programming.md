@@ -250,3 +250,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - Two layer repositories in Spring: https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/
 - DRY is about knowledge: http://verraes.net/2014/08/dry-is-about-knowledge/
 - Fully encapsulated: https://blog.g4s8.wtf/fully-encapsulated/
+- Composition and Dependency Injection is OOP: https://youtu.be/OMPfEXIlTVE
