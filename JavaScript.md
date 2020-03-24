@@ -52,6 +52,13 @@ console.log(user)  // { name: 'Tomas' }
 #### Hoisting
 Only `var` variables are partialy hoisted (only the variable name, not its value), functions are fully hoisted, `let` and `const` variables are not hoisted.
 
+```js
+// prints Hello!
+function a(){ console.log('Hi!') }
+a(); 
+function a(){ console.log('Hello!') }
+```
+
 Wherever a var appears inside a scope, that declaration is taken to belong to the entire scope and accessible everywhere throughout.
 ```javascript 
 a = 2
