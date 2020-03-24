@@ -570,6 +570,8 @@ console.log(2);
 ```
 
 ### `this`
+`this` is the object that the function is a property of.
+
 `this` represents the function’s context.
 
 `this` is an implicit input.
