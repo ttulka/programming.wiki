@@ -81,6 +81,17 @@ var foo = function bar() { ... }
 ```
 The variable identifier `foo` is hoisted and attached to the enclosing scope (global) of this program, so `foo()` doesn’t fail as a `ReferenceError`. But `foo` has no value yet (as it would if it had been a true function declaration instead of expression). So, `foo()` is attempting to invoke the `undefined` value, which is a `TypeError` illegal operation.
 
+Hoisting happends on every execution context:
+```javascript
+var a = 'A'; 
+function f() { 
+    console.log('1: a is', a);   // 1: a is undefined
+    var a = 'AA';
+    console.log('2: a is', a);   // 2: a is AA
+}
+f();
+```
+
 #### Special values `null` and `undefined`
 Absence of meaningful values is indicated by two special values — `null`, when the non-value is deliberate, and `undefined`, when the value is not assigned to the variable yet.
 ```
