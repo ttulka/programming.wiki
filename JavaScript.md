@@ -472,6 +472,8 @@ for (let i = 0; i < 10 ; i++) {
 sum3 = x => y => z => x + y + z;
 sum3(1)(2)(3); // 6
 ```
+
+#### Patial application
 ```js
 const multiply = (a,b) => a*b
 const multiplyByTwo = multiply.bind(this, 2)
