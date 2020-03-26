@@ -573,7 +573,7 @@ Promise.resolve('Success').then(function(value) {
 Promises are handled by the **Job Queue** in the JavaScript Runtime (browser, Node.js) which has higher priority than the Callback Queue (used for `setTimeout`) for the Event Loop:
 ```js
 setTimeout(()=>console.log(1), 0)
-Promise.resolve(2).then(d=>console.log(d))
+Promise.resolve(2).then(console.log)
 console.log(3)
 // 3 2 1 
 ```
