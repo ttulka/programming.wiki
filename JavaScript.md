@@ -1013,7 +1013,7 @@ function willThrowException(){
 }
 ```
 
-#### ES0
+#### ES10
 ```js
 try {
     ...
