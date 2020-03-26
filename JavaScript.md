@@ -549,6 +549,14 @@ Promise.resolve('Success').then(function(value) {
 });
 ```
 
+Promises are handled by the **Job Queue** in the JavaScript Runtime (browser, Node.js) which has higher priority than the Callback Queue (used for `setTimeout`) for the Event Loop:
+```js
+setTimeout(()=>console.log(1), 0)
+Promise.resolve(2).then(d=>console.log(d))
+console.log(3)
+// 3 2 1 
+```
+
 #### async/await functions
 - The `async` function declaration defines an **asynchronous function**, which returns an `AsyncFunction` object.
 - The `await` operator is used to **wait for a Promise**. It can only be used inside an `async` function.
