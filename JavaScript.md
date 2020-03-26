@@ -530,8 +530,10 @@ const promisify = fn => (...args) => new Promise((resolve, reject) =>
 );
 
 promisify(/* do something expensive */)
-  .then(data => /* success */)
-  .catch(err => /* error */)
+  .then(data => /* success 1 */)
+  .then(data => /* success 2 */)
+  .catch(err => /* error */)    // catchs only error happened before
+  .then(data => /* success 3 */)
 ;
 ```
 ```javascript
