@@ -1013,6 +1013,15 @@ function willThrowException(){
 }
 ```
 
+#### ES0
+```js
+try {
+    ...
+} catch {
+    console.log('Something went wrong.');
+}
+```
+
 ### JSON (JavaScript Object Notation)
 ```javascript
 let json = JSON.stringify({ name:"Tomas", surname:"Tulka"}) 
