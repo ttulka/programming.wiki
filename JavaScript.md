@@ -483,14 +483,14 @@ multiplyByTwo(5)  // 10
 #### Modules
 Modules are used to mimic classes and focus on public and private access to variables and functions.
 ```javascript
-var moduleName = function() {
+var moduleName = (function() {
   // private state
   // private functions
   return {
     // public state
     // public variables
   }
-}
+})()
 ```
 
 ### Asynchrony 
