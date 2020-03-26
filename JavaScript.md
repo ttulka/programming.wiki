@@ -504,7 +504,8 @@ export default function myfn2() { ... }
 // module3.js
 export default function myfn3A() { ... }
 export function myfn3B() { ... }
-
+```
+```html
 // index.html
 <script type="module">
   import { myfn1 } from './module1.js';
