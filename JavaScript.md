@@ -295,7 +295,7 @@ Date.now()  // 1520777340140
 - `get/setFullYear`, `get/setMonth`, `get/setDate`, `get/setHours`, `get/setMinutes`, `get/setSeconds` (and sets)
 - `get/setTime`
 
-### Functions, Closures, and Modules
+### Functions and Closures
 There are many ways how to create a function:
 - named function declaration: `function first(...) {...};`
 - anonymous function expression: `var second = function(...) {...};`
@@ -480,7 +480,7 @@ const multiplyByTwo = multiply.bind(this, 2)
 multiplyByTwo(5)  // 10
 ```
 
-#### Modules
+### Modules
 Modules are used to mimic classes and focus on public and private access to variables and functions.
 ```javascript
 var moduleName = (function() {
@@ -491,6 +491,26 @@ var moduleName = (function() {
     // public variables
   }
 })()
+```
+
+#### ES6 Modules
+```js
+// module1.js
+export function myfn1() { ... }
+
+// module2.js
+export default function myfn2() { ... }
+
+// module3.js
+export default function myfn3A() { ... }
+export function myfn3B() { ... }
+
+// index.html
+<script type="module">
+  import { myfn1 } from './module1.js';
+  import myfn2 from './module2.js';
+  import myfn3A, { myfn3B } from './module3.js';
+</script>
 ```
 
 ### Asynchrony 
