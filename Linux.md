@@ -1,3 +1,7 @@
+## Command Line
+
+### Command Tips
+
 - `cd` - to the home dir
 - `cd -` - to the previous location
 - `mkdir -p a/b/c` - create dirs for the whole path
