@@ -1,5 +1,75 @@
 ## Command Line
 
+### Working with Files
+#### Finding Files
+- `find [path..] expression` recursively finds files in path that match expression.
+```sh
+$ find . -name MyFile
+$ find . -iname myfile  # ignores case
+$ find . -name My*
+
+# files starting with My with size 10 MB or greater and performs ls upon them:
+$ find / -name My* -size +10MB -ls
+```
+
+#### Removing Files
+- `rm file` removes a file.
+- `rm -r dir` removes a directory and its content recursively.
+- `rm -f file` forces removal.
+
+#### Copying and Moving Files
+- `cp src dest` copies a file.
+- `cp -r srcdir destdir` copies a directory recursively.
+
+- `mv src dest` moves or renames a file.
+
+#### Archiving Files
+- `tar c|x|t f tarfile [pattern]` tars a file.
+```sh
+# create a tar archive:
+$ tar cf archive.tar ./archive
+# extract the content from a tar file:
+$ tar xf archive.tar 
+# tar and compress a file:
+$ tar -czvf archive.tar.gz ./archive --exclude=*.mp4
+# extract a compressed file to a directory:
+$ tar -xzvf archive.tar.gz -C /tmp
+```
+
+### Input & Output
+In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.).
+- stdin: `0`
+- stdout: `1`
+- stderr: `2`
+
+- `>` redirects stdout to a file and overrides (same as `1>`).
+- `>>` redirects stdout to a file and appends.
+- `<` redirects input from a file to a command.
+```sh
+$ echo Hello > hello.txt
+$ echo Hello2 >> hello.txt
+$ sort < ls -l
+```
+
+- `&` used with redirection to signal what a file descriptor is used.
+- `2>&1` combinates strerr with stdout.
+- `2>file` redirects stderr to a file.
+```sh
+$ ls here not-here 1> out.txt 2> err.txt
+```
+
+- `>/dev/null` ignores output.
+```sh
+$ ls here not-here 2>/dev/null
+here 
+$ ls here not-here >/dev/null 2>&1 
+```
+
+### Comparing Files
+- `diff file1 file2` compares two files.
+- `sdiff file1 file2` side-by-side comparison.
+- `vimdiff file1 file2` higlights differences in vim.
+
 ### Command Tips
 
 - `cd` - to the home dir
