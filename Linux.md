@@ -89,6 +89,12 @@ $ ls here not-here >/dev/null 2>&1
 - `process &` starts the process in background.
 - `Ctrl-c` kills the foreground process .
 - `Ctrl-z` suspends the foreground process.
+- `bg [%num]` backgrounds a suspended process.
+- `fg [%num]` foregrounds a background process.
+- `jobs [%num]` lists jobs.
+- `kill PID` kills a process PID.
+  - `-15, -TERM` default: SIGTERM, termination.
+  - `-9, -SIGKILL` KILLSIG.
 
 ### Command Tips
 
