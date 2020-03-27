@@ -1,6 +1,7 @@
 ## Command Line
 
 ### Working with Files
+
 #### Finding Files
 - `find [path..] expression` recursively finds files in path that match expression.
 ```sh
@@ -23,6 +24,8 @@ $ find / -name My* -size +10MB -ls
 
 - `mv src dest` moves or renames a file.
 
+- `scp src dest` copies a file securely over network.
+
 #### Archiving Files
 - `tar c|x|t f tarfile [pattern]` tars a file.
 ```sh
@@ -35,6 +38,17 @@ $ tar -czvf archive.tar.gz ./archive --exclude=*.mp4
 # extract a compressed file to a directory:
 $ tar -xzvf archive.tar.gz -C /tmp
 ```
+
+#### Searching a file
+- `grep pattern file` displays lines matching pattern.
+  - `-i` ignores case.
+  - `-c` counts the occurrences.
+  - `-v` inverting match, lines that don't match.
+
+#### Comparing Files
+- `diff file1 file2` compares two files.
+- `sdiff file1 file2` side-by-side comparison.
+- `vimdiff file1 file2` higlights differences in vim.
 
 ### Input & Output
 In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.).
@@ -65,10 +79,16 @@ here
 $ ls here not-here >/dev/null 2>&1 
 ```
 
-### Comparing Files
-- `diff file1 file2` compares two files.
-- `sdiff file1 file2` side-by-side comparison.
-- `vimdiff file1 file2` higlights differences in vim.
+### Processes
+- `ps`
+  - `-e, -A` everything, all processes.
+  - `-f` full.
+  - `-u` username.
+  - `-p pid` displays info about the process with PID.
+
+- `process &` starts the process in background.
+- `Ctrl-c` kills the foreground process .
+- `Ctrl-z` suspends the foreground process.
 
 ### Command Tips
 
