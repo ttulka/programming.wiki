@@ -1,4 +1,16 @@
 ## Command Line
+- `Ctrl-a` to the beginning of the command line.
+- `Ctrl-e` to the end of the command line.
+- `Ctrl-d` delete a character the cursor is currently upon.
+- `Ctrl-f` forwards one char at the time.
+- `Ctrl-b` backwards one char at the time.
+- `Alt-f` forwards one word at the time.
+- `Alt-b` backwards one word at the time.
+- `Alt-u` uppercases one word at the current position.
+- `Alt-l` lowercases one word at the current position.
+- `Ctrl-k` cuts the line forwards from the current position.
+- `Ctrl-u` cuts the line backwards from the current position.
+- `Ctrl-l` clears the screen (same as `clear`).
 
 ### Working with Files
 
@@ -48,13 +60,21 @@ $ tar -xzvf archive.tar.gz -C /tmp
 #### Comparing Files
 - `diff file1 file2` compares two files.
 - `sdiff file1 file2` side-by-side comparison.
-- `vimdiff file1 file2` higlights differences in vim.
+- `vimdiff file1 file2` highlights differences in vim.
+
+#### Links to Files
+- `ln orig hardlink` creates a hard-link.
+  - Basically a different name for the same file (same inode, same size and content).
+  - Hard-link are not effected by deleting the original file.
+  - Not allowed for directories.
+- `ln -s orig softlink` creates a soft-link (symbolic link).
 
 ### Input & Output
-In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.).
+In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.) - Index node (inode).
 - stdin: `0`
 - stdout: `1`
 - stderr: `2`
+- `ls -i file` displays the file descriptor number for the file.
 
 - `>` redirects stdout to a file and overrides (same as `1>`).
 - `>>` redirects stdout to a file and appends.
@@ -124,6 +144,7 @@ $ ls here not-here >/dev/null 2>&1
 - `2>$1` - redirects the stderr to stdout
 - `strace -p 123` - traces the process (prints input)
 - `stress -cpu 2 -io 1 -vm 1 -vm-bytes 128M -timeout 10s -verbose` - stress CPU
+- `cal -3` - shows three monts, previous, current and upcoming.
 
 **Traffic control (tc)** - package iproute2
 - `tc qdisc add dev eth0 root netem delay 100ms 20ms` - delay
