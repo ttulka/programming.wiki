@@ -57,7 +57,55 @@
 - `gt`, `gT` moves tabs forwards, resp. backwards.
 - `:tabclose` closes tab.
 
-### Working with Files
+### Input & Output
+In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.) - Index node (inode).
+- stdin: `0`
+- stdout: `1`
+- stderr: `2`
+- `ls -i file` displays the file descriptor number for the file.
+
+- `>` redirects stdout to a file and overrides (same as `1>`).
+- `>>` redirects stdout to a file and appends.
+- `<` redirects input from a file to a command.
+```sh
+$ echo Hello > hello.txt
+$ echo Hello2 >> hello.txt
+$ sort < ls -l
+```
+
+- `&` used with redirection to signal what a file descriptor is used.
+- `2>&1` combinates strerr with stdout.
+- `2>file` redirects stderr to a file.
+```sh
+$ ls here not-here 1> out.txt 2> err.txt
+```
+
+- `>/dev/null` ignores output.
+```sh
+$ ls here not-here 2>/dev/null
+here 
+$ ls here not-here >/dev/null 2>&1 
+```
+```sh
+# reverse sorts a file content, output into a file:
+$ sort -r < file1.txt > file1-reverse-order.txt
+```
+
+- `tee` copies stdin to file(s) and also to stdout.
+```sh
+# copies output of ls command to out1 and out2 files:
+$ ls -la | tee out1 out2
+```
+
+- `xargs` builds and execute command lines from stdin.
+```sh
+# does not work because echo accepts only arguments:
+$ ls | echo
+# builds arguments from output of ls:
+$ ls | xargs echo
+```
+
+### Files
 - `man hier` describes the filesystem hierarchy.
 
 #### Finding Files
@@ -117,36 +165,6 @@ grep "final class" -r src/ --include=*.java
   - Hard-link are not effected by deleting the original file.
   - Not allowed for directories.
 - `ln -s orig softlink` creates a soft-link (symbolic link).
-
-### Input & Output
-In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.) - Index node (inode).
-- stdin: `0`
-- stdout: `1`
-- stderr: `2`
-- `ls -i file` displays the file descriptor number for the file.
-
-- `>` redirects stdout to a file and overrides (same as `1>`).
-- `>>` redirects stdout to a file and appends.
-- `<` redirects input from a file to a command.
-```sh
-$ echo Hello > hello.txt
-$ echo Hello2 >> hello.txt
-$ sort < ls -l
-```
-
-- `&` used with redirection to signal what a file descriptor is used.
-- `2>&1` combinates strerr with stdout.
-- `2>file` redirects stderr to a file.
-```sh
-$ ls here not-here 1> out.txt 2> err.txt
-```
-
-- `>/dev/null` ignores output.
-```sh
-$ ls here not-here 2>/dev/null
-here 
-$ ls here not-here >/dev/null 2>&1 
-```
 
 ### Processes
 - `ps`
