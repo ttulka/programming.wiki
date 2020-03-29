@@ -12,6 +12,51 @@
 - `Ctrl-u` cuts the line backwards from the current position.
 - `Ctrl-l` clears the screen (same as `clear`).
 
+### vim
+- `i`, `a` switches into insert mode (insert, append).
+- `:` switches into last line mode (from command mode).
+  - `w` writes changs into file.
+  - `q` quits editor.
+  - `!` forces action.
+    - `wq!` forces to write and quit.
+  - `e <file>` edits file.
+  - `set ic` sets ignore-case for all searches and replaces.
+  - `set noic` sets case-sensitive for all searches and replaces (default).
+- `Esc` switches into command mode.
+  - `h`, `j`, `k`, `l` moves cursor left, down, up, right.
+  - `w` next word, `3w` next three words etc.
+  - `b` back one word, `3b` back three words etc.
+  - `e` end of current word, `3e` end of third word etc.
+  - `0` beginning of line, `3` beginning of third line etc.
+  - `$` end of line.
+  - `G` end of file.
+  - `gg` beginning of file.
+  - `x` deletes char, `3x` deletes three chars etc.
+  - `dd` deletes line, `3dd` deletes three lines etc.
+  - `dw` deletes word, `3dw` deletes three words etc.
+  - `d0` deletes from current to beginning of line.
+  - `d$` deletes from current to end of line.  
+  - `dG` deletes from current to end of file.
+  - `dgg` deletes from current to beginning of file.
+  - `u` undoes last command.
+  - `Ctrl r` redoes the last undo.
+  - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
+    - `n` searches next.
+    - `N` searches previous.
+  - `:%s/<find>/<replace>/gc` replaces globaly with confirm.
+  - `yy` copies line.
+  - `yw` copies word.
+  - `v` higlights one char at a time (together with moves).
+    - `y` copies selected.
+    - `p` pastes, `3p` pastes three times etc.
+    - `d` deletes.
+
+#### Tabs
+- `:tabedit <file>` edits file in a new tab.
+- `:tabs` shows tabs.
+- `gt`, `gT` moves tabs forwards, resp. backwards.
+- `:tabclose` closes tab.
+
 ### Working with Files
 
 #### Finding Files
