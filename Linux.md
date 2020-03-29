@@ -56,6 +56,9 @@ $ tar -xzvf archive.tar.gz -C /tmp
   - `-i` ignores case.
   - `-c` counts the occurrences.
   - `-v` inverting match, lines that don't match.
+```sh
+grep "final class" -r src/ --include=*.java
+```
 
 #### Comparing Files
 - `diff file1 file2` compares two files.
