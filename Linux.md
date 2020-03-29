@@ -205,15 +205,16 @@ grep "final class" -r src/ --include=*.java
 - `head -n 1 file1` prints the first one line from the file
 - `echo test{1..3}` prints `test1`, `test2` and `test3`
 - `touch test{1,3}` touches test1 and test3
-- `screen` starts a new terminal to run commands in a detached mode (^D)
+- `screen` starts a new terminal to run commands in detached mode (^D)
 - `top` system performance
 - `pdiof vim` prints PID for the process
 - `2>$1` redirects the stderr to stdout
 - `strace -p 123` traces the process (prints input)
 - `stress -cpu 2 -io 1 -vm 1 -vm-bytes 128M -timeout 10s -verbose` stress CPU
-- `cal -3` shows three monts, previous, current and upcoming.
-- `df -h` shows disk usages in human readable form.
-- `du -h \home` shows disk usage for directories in human readable form.
+- `cal -3` shows three months, previous, current and upcoming.
+- `df -h` shows disk usages in human-readable form.
+- `du -h \home` shows disk usage for directories in human-readable form.
+- `sudo netstat -tulpn | grep LISTEN` lists all open ports.
 
 ## BASH Scripting
 
