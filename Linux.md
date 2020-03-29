@@ -215,6 +215,74 @@ grep "final class" -r src/ --include=*.java
 - `df -h` shows disk usages in human readable form.
 - `du -h \home` shows disk usage for directories in human readable form.
 
+## BASH Scripting
+
+```sh
+#!/bin/bash
+# this is a comment
+
+echo "Total Arguments Count:" $#
+echo "All Arguments values:" $@
+echo "First->"  $1
+echo "Second->" $2
+
+rank=captain
+
+if [ "$rank" = colonel ]
+then
+  echo Hannibal Smith
+elif [ "$rank" = captain ]
+then
+  echo Howling Mad Murdock
+elif [ "$rank" = lieutenant ]
+then
+  echo Templeton Peck
+else
+  echo B.A. Baracus
+fi
+
+case $rank in
+    colonel) echo Hannibal Smith;;
+    captain) echo Howling Mad Murdock;;
+    lieutenant) echo Templeton Peck;;
+    sergeant) echo B.A. Baracus;;
+    *) echo OOPS;;
+esac
+
+counter=0
+
+while [ $counter -lt 10 ]
+do
+  echo $counter
+  counter=`expr $counter + 1`
+done
+
+until [ $lines -eq 10000 ]
+do
+    lines=`wc -l dates | awk '{print $1}'`
+    sleep 5
+done
+
+for myval in Abel Bertha Charlie Delta Easy Fox Gumbo Henry India
+do
+  echo $myval Company
+done
+```
+```sh
+$ chmod +x script.sh
+$ ./script.sh
+```
+
+Works on the command line as well:
+```sh
+# echos files from ls output:
+$ for myfile in $(ls); do echo $myfile; done
+# echos numbers from 1 to 5:
+$ for i in {1..5}; do echo $i; done
+```
+
+## Extras
+
 **Traffic control (tc)** - package iproute2
 - `tc qdisc add dev eth0 root netem delay 100ms 20ms` - delay
 - `tc qdisc add dev eth0 root netem loss 0.1%` - packet loss
