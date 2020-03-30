@@ -12,6 +12,16 @@
 - `Ctrl-u` cuts the line backwards from the current position.
 - `Ctrl-l` clears the screen (same as `clear`).
 
+- `?` env variable contains the return value of the last executed command.
+```sh
+$ ls not-exists
+ls: cannot access 'not-exists': No such file or directory
+$ echo $?
+2
+$ echo $?
+0
+```
+
 ### vim
 - `i`, `a` switches into insert mode (insert, append).
 - `:` switches into last line mode (from command mode).
