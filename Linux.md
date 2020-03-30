@@ -172,6 +172,7 @@ grep "final class" -r src/ --include=*.java
   - `-f` full.
   - `-u` username.
   - `-p pid` displays info about the process with PID.
+- `pstree PID` prints a process tree.
 
 - `process &` starts the process in background.
 - `Ctrl-c` kills the foreground process .
