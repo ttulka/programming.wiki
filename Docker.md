@@ -386,3 +386,5 @@ Kinds of objects:
 - https://busybox.net
 - Sean P. Kane: Docker Up and Running
 - Burns, Hightower, Beda: Kubernetes Up and Running
+- [Understanding and Hardening
+Linux Containers](https://www.nccgroup.trust/globalassets/our-research/us/whitepapers/2016/april/ncc_group_understanding_hardening_linux_containers-1-1.pdf)
