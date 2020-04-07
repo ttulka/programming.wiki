@@ -77,6 +77,7 @@ JVM 64bit can run with either client and server compiler.
 
 ## References
 - Java Specification: https://docs.oracle.com/javase/specs/
+- http://jdk.java.net/archive/
 - Mission Control Java Profiler: https://github.com/openjdk/jmc
 - Microbenchmark Harness Java Benchmarking: https://openjdk.java.net/projects/code-tools/jmh/
 - OpenJ9: https://www.eclipse.org/openj9
