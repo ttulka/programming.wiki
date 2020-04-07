@@ -1,4 +1,4 @@
-## Command Line
+## BASH Shell
 - `Ctrl-a` to the beginning of the command line.
 - `Ctrl-e` to the end of the command line.
 - `Ctrl-d` delete a character the cursor is currently upon.
