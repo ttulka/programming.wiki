@@ -302,12 +302,18 @@ $ for i in {1..5}; do echo $i; done
 - `tc qdisc add dev eth0 root netem corrupt 0.1%` - packet corruption
 
 ## Kernel
+Kernel starts with `/sbin/init` as PID 1, subsequently reads `/etc/inittab`.
 
 ### Kernel Files
 - `/boot/vmlinux` - old, no compression,
 - `/boot/vmlinuz` - compressed with zlib.
 - `uname -r` prints the running version of Kernel.
 - `/boot/initrd.img` or `/boot/initramfs` - initial RAM disk file.
+
+### Services
+Service scripts are located in `/etc/init.d`.
+- `service --status-all` shows services.
+- `systemctl` system service units.
 
 ## References
 - https://www.yoctoproject.org
