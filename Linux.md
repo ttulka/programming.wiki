@@ -300,3 +300,15 @@ $ for i in {1..5}; do echo $i; done
 - `tc qdisc add dev eth0 root netem loss 0.1%` - packet loss
 - `tc qdisc add dev eth0 root netem duplicate 1%` - packet duplication
 - `tc qdisc add dev eth0 root netem corrupt 0.1%` - packet corruption
+
+## Kernel
+
+### Kernel Files
+- `/boot/vmlinux` - old, no compression,
+- `/boot/vmlinuz` - compressed with zlib.
+- `uname -r` prints the running version of Kernel.
+- `/boot/initrd.img` or `/boot/initramfs` - initial RAM disk file.
+
+## References
+- https://www.yoctoproject.org
+- https://busybox.net
