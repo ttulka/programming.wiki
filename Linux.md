@@ -53,6 +53,7 @@ $ echo $?
   - `d$` deletes from current to end of line.  
   - `dG` deletes from current to end of file.
   - `dgg` deletes from current to beginning of file.
+  - `:123` moves to line 123.
   - `u` undoes last command.
   - `Ctrl r` redoes the last undo.
   - `/<text>` searches <text> forwards, `?<text>` backwards, `/<text>\c` case-insensitive.
