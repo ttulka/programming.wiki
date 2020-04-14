@@ -11,7 +11,9 @@
 - `Ctrl-k` cuts the line forwards from the current position.
 - `Ctrl-u` cuts the line backwards from the current position.
 - `Ctrl-l` clears the screen (same as `clear`).
+- `Ctrl-r` shows the history (start typing to search).
 
+- `!!` last command (`sudo !!` runs last cmd as su).
 - `?` env variable contains the return value of the last executed command.
 ```sh
 $ ls not-exists
