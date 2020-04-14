@@ -297,6 +297,7 @@ $ for i in {1..5}; do echo $i; done
 ```
 
 ## Extras
+- `echo "Hello world" | cowsay` prints a cow saying the text.
 
 **Traffic control (tc)** - package iproute2
 - `tc qdisc add dev eth0 root netem delay 100ms 20ms` - delay
