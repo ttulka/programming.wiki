@@ -25,6 +25,8 @@ $ echo $?
 0
 ```
 
+- `nohup` no hang up. Cmd continues execution even when terminal is closed (`nohup cp ~/bigfile .`).
+
 ### vim
 - `i`, `a` switches into insert mode (insert, append).
 - `:` switches into last line mode (from command mode).
