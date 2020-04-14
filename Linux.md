@@ -14,6 +14,7 @@
 - `Ctrl-r` shows the history (start typing to search).
 
 - `!!` last command (`sudo !!` runs last cmd as su).
+- `!$` last command argument  (`mkdir mydir` and `cd !$`)
 - `?` env variable contains the return value of the last executed command.
 ```sh
 $ ls not-exists
