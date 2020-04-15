@@ -1308,4 +1308,5 @@ asyncFuncPromise1()
 - Async Patterns: https://jdxcode.com/posts/2020-01-19-async-javascript-patterns-for-2020/
 - AST Explorer: https://astexplorer.net/
 - Equality Coercion Table: https://dorey.github.io/JavaScript-Equality-Table/
+- [JavaScript Visualized Serie](https://dev.to/lydiahallie/javascript-visualized-event-loop-3dif)
 - [Can (a== 1 && a ==2 && a==3) ever evaluate to true?](https://stackoverflow.com/questions/48270127/can-a-1-a-2-a-3-ever-evaluate-to-true)
