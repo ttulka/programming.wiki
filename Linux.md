@@ -73,6 +73,31 @@ $ echo $?
 - `gt`, `gT` moves tabs forwards, resp. backwards.
 - `:tabclose` closes tab.
 
+#### ~/.vimrc
+```vim
+set encoding=utf-8
+
+" Show line numbers
+set number
+
+" Speed up scrolling in Vim
+set ttyfast
+
+" Converting tabs to spaces
+:set expandtab
+:set tabstop=4
+:set shiftwidth=4
+:retab
+
+" Highlight matching search patterns
+set hlsearch
+" Enable incremental search
+set incsearch
+
+" Fixes common backspace problems
+set backspace=indent,eol,start
+```
+
 ### Input & Output
 In Linux all I/O are files. Files descriptors are numbers (`0`, `1`, `2`, etc.) - Index node (inode).
 - stdin: `0`
