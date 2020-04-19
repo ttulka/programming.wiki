@@ -239,16 +239,17 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 ## References
 - David West: Object Thinking
 - Yegor Bugayenko: Elegant Objects
-- https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html
-- Constructors or Static Factory Methods? https://www.yegor256.com/2017/11/14/static-factory-methods.html
-- OOP Alternative to Utility Classes: https://www.yegor256.com/2014/05/05/oop-alternative-to-utility-classes.html
-- Immutability and Pure Functions (for OOP): http://sidburn.github.io/blog/2016/03/14/immutability-and-pure-functions
+- [Why getter and setter methods are evil](https://www.javaworld.com/article/2073723/why-getter-and-setter-methods-are-evil.html)
+- [Why extend is evil](https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html)
+- [Constructors or Static Factory Methods?](https://www.yegor256.com/2017/11/14/static-factory-methods.html)
+- [OOP Alternative to Utility Classes](https://www.yegor256.com/2014/05/05/oop-alternative-to-utility-classes.html)
+- [Immutability and Pure Functions (for OOP)](http://sidburn.github.io/blog/2016/03/14/immutability-and-pure-functions)
 - Don't Create Objects That End With -ER: https://www.youtube.com/watch?v=WpP4rIhh5e4
-- Implementation Inheritance: https://pragmaticobjects.com/chapters/005_implementation_inheritance_paranoia.html
-- At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/
-- Don't use IDs in domain entities: https://enterprisecraftsmanship.com/2014/12/27/dont-use-ids-domain-entities/
-- Two layer repositories in Spring: https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/
-- DRY is about knowledge: http://verraes.net/2014/08/dry-is-about-knowledge/
-- Fully encapsulated: https://blog.g4s8.wtf/fully-encapsulated/
-- Composition and Dependency Injection is OOP: https://youtu.be/OMPfEXIlTVE
+- [Implementation Inheritance](https://pragmaticobjects.com/chapters/005_implementation_inheritance_paranoia.html)
+- [At the Boundaries, Applications are Not Object-Oriented](https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/)
+- [Don't use IDs in domain entities](https://enterprisecraftsmanship.com/2014/12/27/dont-use-ids-domain-entities/)
+- [Two layer repositories in Spring](https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/)
+- [DRY is about knowledge](http://verraes.net/2014/08/dry-is-about-knowledge/)
+- [Fully encapsulated](https://blog.g4s8.wtf/fully-encapsulated/)
+- [Composition and Dependency Injection is OOP](https://youtu.be/OMPfEXIlTVE)
 - Joa Armstrong: [Why OO Sucks](http://harmful.cat-v.org/software/OO_programming/why_oo_sucks)
