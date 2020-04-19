@@ -139,3 +139,5 @@ Would aliens understand lambda calculus: http://tomasp.net/blog/2018/alien-lambd
 Why IKEA sells hotdogs? https://limmatreframe.com/why-does-ikea-sell-hot-dogs/
 
 Udi Dahan on Microservices: http://azuredevopspodcast.clear-measure.com/udi-dahan-on-microservices
+
+Finding Service Boundaries – illustrated in healthcare by Udi Dahan https://vimeo.com/113515335
