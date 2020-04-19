@@ -137,3 +137,5 @@ Free Images: https://github.com/neutraltone/awesome-stock-resources
 Would aliens understand lambda calculus: http://tomasp.net/blog/2018/alien-lambda-calculus/
 
 Why IKEA sells hotdogs? https://limmatreframe.com/why-does-ikea-sell-hot-dogs/
+
+Udi Dahan on Microservices: http://azuredevopspodcast.clear-measure.com/udi-dahan-on-microservices
