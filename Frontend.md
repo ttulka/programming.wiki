@@ -1,5 +1,15 @@
 ## HTML5
 
+### Link on a page
+```html
+<nav>
+    <a href="#intro">Intro</a>
+</nav>
+<section id="intro">
+    <p>This is intro</p>
+</section>
+```
+
 ## CCS3
 Cascading style sheets = multiple rules can be applied to a single element.
 
@@ -98,6 +108,12 @@ box-sizing: border-box; /* width/height = content + padding + border */
 +---------------------+
 ```
 
+### CSS Tips & Tricks
+```css
+:not(p) { color: blue; }
+a:not(.active) { color: blue; }
+```
+
 ## Web Components
 ```js
 const template = document.createElement('template');
@@ -143,3 +159,4 @@ customElements.define('buy-button', class extends HTMLElement {
 - [CSS Box Model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Box_model)
 - [Pseudo Classes on the MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 - [Dive deeper into Pseudo Elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
+- https://caniuse.com
