@@ -1,6 +1,15 @@
 ## HTML5
 
 ## CCS3
+Cascading style sheets = multiple rules can be applied to a single element.
+
+### Specificity
+Priorities for applying styles:
+1. in-line styles
+2. #ID selectors
+3. .class, :pseudo-class and [attribute] selectors
+4. <tag> and ::pseudo-element selectors
+5. appearance top-to-bottom
 
 ## Web Components
 ```js
