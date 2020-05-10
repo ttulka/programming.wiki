@@ -81,6 +81,23 @@ div p { /* p anywhere inside div */
 </div>
 ```
 
+### Box Model
+```css
+box-sizing: content-box; /* width/height = content */
+box-sizing: border-box; /* width/height = content + padding + border */
+```
+```
++---------------------+
+|        margin       |
+|  +---- border ----+ |
+|  |     padding    | |
+|  | +------------+ | |
+|  | |   content  | | | 
+|  | +------------+ | |
+|  +----------------+ |
++---------------------+
+```
+
 ## Web Components
 ```js
 const template = document.createElement('template');
@@ -122,3 +139,4 @@ customElements.define('buy-button', class extends HTMLElement {
 
 ## References 
 - [Reactive Frontend with Svelte](https://m.youtube.com/watch?v=AdNJ3fydeao)
+- [Margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Box_Model/Mastering_margin_collapsing)
