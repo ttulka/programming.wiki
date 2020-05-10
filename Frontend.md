@@ -33,7 +33,7 @@ h2 + p { /* p coming directly after h2 */
 </div>
 ```
 
-### General sibling `~`
+#### General sibling `~`
 ```css
 h2 ~ p { /* p coming somewhere after h2 */
     color: red;
