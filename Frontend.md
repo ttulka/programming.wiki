@@ -13,7 +13,7 @@ customElements.define('buy-button', class extends HTMLElement {
         super();    // mandatory
         // create private state
         this._id = Date.now();
-        this._buttonListener = e => console.log('Clicked')
+        this._buttonListener = e => this._buyAction();
     }
     connectedCallback() {
         // create DOM
