@@ -4,12 +4,82 @@
 Cascading style sheets = multiple rules can be applied to a single element.
 
 ### Specificity
-Priorities for applying styles:
+Specificity is all about resolving conflicts that arise from multiple CSS rules which target the same element.
+
 1. in-line styles
 2. #ID selectors
 3. .class, :pseudo-class and [attribute] selectors
 4. <tag> and ::pseudo-element selectors
 5. appearance top-to-bottom
+
+### Combinators
+Allow you to combine two selectors in a dependent way.
+
+#### Adjacent sibling `+`
+```css
+h2 + p { /* p coming directly after h2 */
+    color: red;
+}
+```
+```html
+<div>
+    <h2>Header</h2>
+    <p>**Red**</p>
+    <h2>Header</h2>
+    <div>Div</div>
+    <p>Regular</p>
+    <h2>Header</h2>
+    <p>**Red**</p>
+</div>
+```
+
+### General sibling `~`
+```css
+h2 ~ p { /* p coming somewhere after h2 */
+    color: red;
+}
+```
+```html
+<div>
+    <h2>Header</h2>
+    <p>**Red**</p>
+    <h2>Header</h2>
+    <div>Div</div>
+    <p>**Red**</p>
+</div>
+```
+
+#### Child `>`
+```css
+div > p { /* p direct inside div */
+    color: red;
+}
+```
+```html
+<div>
+    <h2>Header</h2>
+    <p>**Red**</p>
+    <section>
+        <p>Regular</p>
+    </section>
+    <p>**Red**</p>
+</div>
+```
+
+#### Descendant
+```css
+div p { /* p anywhere inside div */
+    color: red;
+}
+```
+```html
+<div>
+    <p>**Red**</p>
+    <section>
+        <p>**Red**</p>
+    </section>
+</div>
+```
 
 ## Web Components
 ```js
