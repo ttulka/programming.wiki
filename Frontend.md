@@ -174,4 +174,5 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Dive deeper into Pseudo Elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
 - [CSS Filters](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
 - [Styling images](https://www.w3schools.com/css/css3_images.asp)
+- [Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
 - https://caniuse.com
