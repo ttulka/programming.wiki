@@ -108,10 +108,23 @@ box-sizing: border-box; /* width/height = content + padding + border */
 +---------------------+
 ```
 
+### Units
+- `px` pixels
+- `%` percentages 
+- `rem` root em - relative to default font size
+- `em` em
+- `vw` viewport width
+- `vh` viewport height
+
+While em is relative to the font-size of its direct or nearest parent, rem is only relative to the html (root) font-size.
+
 ### CSS Tips & Tricks
 ```css
 :not(p) { color: blue; }
 a:not(.active) { color: blue; }
+
+background-size: cover; /* automatically finds out the ratio */
+background-size: contain; /* full picture in the container */
 ```
 
 ## Web Components
@@ -159,4 +172,6 @@ customElements.define('buy-button', class extends HTMLElement {
 - [CSS Box Model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Box_model)
 - [Pseudo Classes on the MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 - [Dive deeper into Pseudo Elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
+- [CSS Filters](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
+- [Styling images](https://www.w3schools.com/css/css3_images.asp)
 - https://caniuse.com
