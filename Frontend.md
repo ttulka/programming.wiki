@@ -113,8 +113,8 @@ box-sizing: border-box; /* width/height = content + padding + border */
 - `%` percentages 
 - `rem` root em - relative to default font size
 - `em` em
-- `vw` viewport width
-- `vh` viewport height
+- `vw` viewport width - percentages always related to vieport
+- `vh` viewport height - percentages always related to vieport
 
 While em is relative to the font-size of its direct or nearest parent, rem is only relative to the html (root) font-size.
 
