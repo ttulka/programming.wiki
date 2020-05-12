@@ -115,7 +115,8 @@ public Flux<Comment> querySingerComments(@PathVariable String singer) {
 ## References
 - Enríquez, Salazar: Software Architecture with Spring 5.0
 - https://www.javaworld.com/article/3288219/spring-framework/mastering-spring-framework-5-part-2-spring-webflux.amp.html
-- Multiple SpringBoot apps in the same JVM: https://github.com/spring-projects/spring-boot/issues/3300
-- How fast is Spring: https://www.youtube.com/watch?v=97UTDmonq7w
-- Modulithic applications with Spring: https://www.youtube.com/watch?v=0Sw4EthrT9E (https://github.com/odrotbohm/moduliths)
-- Spring repositories made OOP: https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/
+- [Multiple SpringBoot apps in the same JVM](https://github.com/spring-projects/spring-boot/issues/3300)
+- [How fast is Spring](https://www.youtube.com/watch?v=97UTDmonq7w)
+- [Modulithic applications with Spring](https://www.youtube.com/watch?v=0Sw4EthrT9E) (https://github.com/odrotbohm/moduliths)
+- [Spring repositories made OOP](https://www.vzurauskas.com/2019/04/07/two-layer-repositories-in-spring/)
+- [Application properties reference](https://docs.spring.io/spring-boot/docs/current/reference/html/appendix-application-properties.html)
