@@ -172,6 +172,8 @@ a:not(.active) { color: blue; }
 
 background-size: cover; /* automatically finds out the ratio */
 background-size: contain; /* full picture in the container */
+
+text-decoration: underline wavy red; /* for error highlights */
 ```
 
 #### Styling checkbox
