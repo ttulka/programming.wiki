@@ -91,6 +91,53 @@ div p { /* p anywhere inside div */
 </div>
 ```
 
+### Selectors
+#### Attribute selectors
+##### Element with attribute
+```css
+[type] { }
+```
+```html
+<input type="text">
+```
+##### Element with specific attribute value
+```css
+[type="email"] { }
+```
+```html
+<input type="email">
+```
+##### Element with specific attribute value in list
+```css
+[lang~="en"] { }
+```
+```html
+<p lang="en cs">
+```
+##### Element with specific attribute value prefix
+```css
+[href^="#"] { }
+```
+```html
+<a href="#index">link</a>
+```
+##### Element with specific attribute value suffix
+```css
+[href$=".com"] { }
+```
+```html
+<a href="http://example.com">link</a>
+```
+##### Element containing specific attribute value
+```css
+[href*="example"] { }
+[href*="example" i] { } /* case-insensitive */
+```
+```html
+<a href="http://example.com">link</a>
+<a href="http://EXAMPLE.com">link</a>
+```
+
 ### Box Model
 ```css
 box-sizing: content-box; /* width/height = content */
@@ -125,6 +172,51 @@ a:not(.active) { color: blue; }
 
 background-size: cover; /* automatically finds out the ratio */
 background-size: contain; /* full picture in the container */
+```
+
+#### Styling checkbox
+```css
+input[type="checkbox"] {
+    border: 1px solid gray;
+    background: white;
+    width: 1rem;
+    height: 1rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+input[type="checkbox"]:checked {
+    background: green;
+}
+input[type="checkbox"]:focus {
+    outline: none;
+}
+```
+#### Styling buttton
+```css
+button {
+    background: green;
+    color: white;
+    font: inherit;
+    border: 1.5px solid black;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover, button:active {
+    background: white;
+    color: green;
+}
+button:focus {
+    outline: none;
+}
+button[disabled] {
+    cursor: not-allowed;
+    border: gray;
+    background: silver;
+    color: gray;
+}
 ```
 
 ## Web Components
@@ -174,5 +266,6 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Dive deeper into Pseudo Elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
 - [CSS Filters](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
 - [Styling images](https://www.w3schools.com/css/css3_images.asp)
+- [Styling Form Elements](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Styling_HTML_forms)
 - [Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
 - https://caniuse.com
