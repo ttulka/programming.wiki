@@ -197,6 +197,48 @@ While em is relative to the font-size of its direct or nearest parent, rem is on
 }
 ```
 
+### Grid
+```
+[     el1    ]
+[el4][  el2  ]
+[  el5  ][el3]
+```
+```html
+<div class="grid">
+    <div class="el1"></div>
+    <div class="el2"></div>
+    <div class="el3"></div>
+    <div class="el4"></div>
+    <div class="el5"></div>
+</div>
+```
+```css
+.grid {
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: 1fr 20% 10rem;
+    grid-template-rows: repeat(3, 25%);
+    /* grid-auto-rows: minmax(5rm, auto); */
+    grid-template-areas: "header header header"
+                         ". main main"
+                         "footer footer side";
+}
+.el1 {
+    grid-area: header;
+}
+.el2 {
+    grid-area: main;
+}
+.el3 {
+    grid-area: side;
+}
+.el4 {
+}
+.el5 {
+    grid-area: footer;
+}
+```
+
 ### CSS Tips & Tricks
 ```css
 :not(p) { color: blue; }
@@ -206,6 +248,9 @@ background-size: cover; /* automatically finds out the ratio */
 background-size: contain; /* full picture in the container */
 
 text-decoration: underline wavy red; /* for error highlights */
+
+:nth-of-type(5) { }
+p:nth-of-type(odd) { }
 ```
 
 #### Styling checkbox
