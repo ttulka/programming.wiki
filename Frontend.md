@@ -289,6 +289,16 @@ text-decoration: underline wavy red; /* for error highlights */
 
 :nth-of-type(5) { }
 p:nth-of-type(odd) { }
+
+/** bottom-up arrow */
+:after {
+    content: "";
+    border: 1rem solid transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+    margin-left: 0.5em;
+    -webkit-transform: translateY(0.5em);
+    transform: translateY(0.5em);
+}
 ```
 
 #### Styling checkbox
