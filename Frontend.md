@@ -239,6 +239,44 @@ While em is relative to the font-size of its direct or nearest parent, rem is on
 }
 ```
 
+#### Grid a Form
+```html
+<form class="form">
+    <label>First name:</label>
+    <input name="firstname">
+    <label>Last name:</label>
+    <input name="lastname">
+    <div class="form__checkbox">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">Agree to <a href="">terms & conditions</a></label>
+    </div>
+    <button type="submit" class="button">Submit</button>
+</form>
+```
+```css
+.form {  /* mobile first */
+    display: grid;
+    grid-auto-rows: 2rem;
+    grid-row-gap: 0.5rem;
+    align-items: end;
+}
+@media (min-width: 40rem) {
+    .form {
+        margin: auto;
+        width: 40rem;
+        grid-template-columns: 10rem auto;
+        grid-row-gap: 1rem;
+        grid-column-gap: 0.5rem;
+    }
+    .form__checkbox {
+        grid-column: span 2;
+    }
+    .form .button {
+        grid-column: 2;
+    }
+}
+```
+
 ### CSS Tips & Tricks
 ```css
 :not(p) { color: blue; }
