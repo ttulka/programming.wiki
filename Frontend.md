@@ -291,7 +291,7 @@ text-decoration: underline wavy red; /* for error highlights */
 p:nth-of-type(odd) { }
 
 /** bottom-up arrow */
-:after {
+::after {
     content: "";
     border: 1rem solid transparent;
     border-bottom-color: rgba(255, 255, 255, 0.5);
