@@ -165,6 +165,38 @@ box-sizing: border-box; /* width/height = content + padding + border */
 
 While em is relative to the font-size of its direct or nearest parent, rem is only relative to the html (root) font-size.
 
+### Flexbox
+```css
+.flex-box {
+    display: flex;
+    height: 200px;
+    flex-direction: row; /* x is main axis, default */
+    /* flex-direction: column;  y is main axis */
+    flex-wrap: wrap;
+    align-items: center;     /* cross axis */
+    justify-content: center; /* main axis */ 
+    align-content: center; /* alignment for wrapping */
+}
+```
+#### Example of Menu with Flexbox
+```css
+/* menu
++----------------------------------------------------+
+| [menu1]        [menu2    [item]   [item]   [item]] |
++----------------------------------------------------+
+*/
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.menu2 {
+    display: flex;
+    flex-basis: 80%;
+    justify-content: space-around;
+}
+```
+
 ### CSS Tips & Tricks
 ```css
 :not(p) { color: blue; }
@@ -267,6 +299,7 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Pseudo Classes on the MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 - [Dive deeper into Pseudo Elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
 - [CSS Filters](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
+- [Basic Concepts of Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox)
 - [Styling images](https://www.w3schools.com/css/css3_images.asp)
 - [Styling Form Elements](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Styling_HTML_forms)
 - [Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
