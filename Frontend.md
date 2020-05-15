@@ -415,4 +415,5 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Styling Form Elements](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms/Styling_HTML_forms)
 - [Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
 - [Modern CSS Solutions](https://moderncss.dev)
+- [3D Transforms](https://desandro.github.io/3dtransforms/)
 - https://caniuse.com
