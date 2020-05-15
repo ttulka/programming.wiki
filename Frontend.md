@@ -416,4 +416,8 @@ customElements.define('buy-button', class extends HTMLElement {
 - [Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)
 - [Modern CSS Solutions](https://moderncss.dev)
 - [3D Transforms](https://desandro.github.io/3dtransforms/)
+- [CSS Transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Transitions/Using_CSS_transitions)
+- [CSS Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations)
+- [List of "transitionable" Properties](https://www.w3.org/TR/css-transitions-1/#animatable-properties)
+- [Easing Functions Cheat Sheet](https://easings.net/)
 - https://caniuse.com
