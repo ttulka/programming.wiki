@@ -346,6 +346,23 @@ button[disabled] {
 }
 ```
 
+#### Badge at corner
+```css
+.card__badge {
+    position: absolute;
+    width: 12rem;
+    top: 0;
+    right: 0;
+    margin: 0;
+    color: white;
+    background-color: red;
+    padding: 0.5rem;
+    text-align: center;
+    transform: rotate(45deg) translate(3.5rem, -1rem);
+    transform-origin: center;
+}
+```
+
 ## Web Components
 ```js
 const template = document.createElement('template');
