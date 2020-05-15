@@ -253,3 +253,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - [Fully encapsulated](https://blog.g4s8.wtf/fully-encapsulated/)
 - [Composition and Dependency Injection is OOP](https://youtu.be/OMPfEXIlTVE)
 - Joa Armstrong: [Why OO Sucks](http://harmful.cat-v.org/software/OO_programming/why_oo_sucks)
+- https://medium.com/hackernoon/inheritance-based-on-internal-structure-is-evil-7474cc8e64dc
