@@ -420,5 +420,6 @@ customElements.define('buy-button', class extends HTMLElement {
 - [CSS Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations)
 - [List of "transitionable" Properties](https://www.w3.org/TR/css-transitions-1/#animatable-properties)
 - [Easing Functions Cheat Sheet](https://easings.net/)
+- [CSS Counters](https://dev.to/eddyvinck/using-css-counters-is-easy-as-1-2-3-357k)
 - [Autoprefixer CSS](https://autoprefixer.github.io/)
 - https://caniuse.com
