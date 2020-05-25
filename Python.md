@@ -11,9 +11,9 @@
 - `bool`
 - `str`
 - `list`
+- `dict`
 - `tuple`
 - `set`
-- `dict`
 - `complex`
 
 #### Numbers
@@ -154,14 +154,61 @@ a,*other,b = [1,2,3,4]  # a==1, other==[2,3], b==4
 ```
 
 #### Dictionaries
+- Only hashable immutable keys are allowed.
+
 ```py
-di = {
-    'a': 1, 
-    'b': 'hello',
-    'c': True
-}
-di['b'] = 200
+di = {True: 1, 123: [], (1,2): 'x', 'abc': {}}
+
+di['abc']['a'] = 1
+di # {True: 1, 123: [], (1,2): 'x', 'abc': {'a': 1}}
 ```
+
+- `di.get('key')` gets value for key or `None`.
+- `di.get('key', default)` get value of default.
+- `key in dict` True if key exists in dictionary.
+- `di.keys()` keys of dictionary.
+- `di.values()` values of dictionary.
+- `di.items()` tuples of dictionary.
+- `di.clear()` clears disctionary.
+- `di.copy()` copy of disctionary.
+- `di.pop(key)` removes item with key.
+- `di.update({key:val})` modifies or add item.
+
+#### Tuples
+- Immutable lists.
+
+```py
+tu = (1,2,3,4,5)
+tu[0]   # 1
+tu[1:3] # (2,3)
+a,b,*x = tu     # a==1, b==2, x==[3,4,5] (list)
+
+tu = (2,)   # single element
+```
+
+- `tu.index(obj)` index of object.
+- `len(tu)` length of tuple.
+
+#### Sets
+- Unique objects with no order.
+- Doesn't support indexing.
+
+```py
+se = {1,2,3,3,3,3}      # {1,2,3}
+se = set([1,2,3,3,3])   # {1,2,3}
+```
+
+- `se.add(val)` add value.
+- `len(se)` length of set.
+- `se.copy()` copy of set.
+- `se.clear()` clears set.
+- `se.discart(val)` removes value from set if exists.
+- `val in se` True if value exists in set.
+- `se1.difference(se2)` set with differences.
+- `se1.intersection(se2)` or `se1 & se2` intersection set.
+- `se1.union(se2)` or `se1 | se2` union set.
+- `se1.issubset(se2)` True if se1 is subset of se2.
+- `se1.issuperset(se2)` True if se1 is superset of se2.
 
 ### Classes (Custom Types)
 
