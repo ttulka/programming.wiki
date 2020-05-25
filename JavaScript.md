@@ -1,5 +1,3 @@
-# Table of contents
-
 - [Basics](#basics)
   - [Variables, constants and scopes](#variables-constants-and-scopes)
   - [The Strict Mode (ES5)](#the-strict-mode-es5)
