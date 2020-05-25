@@ -1,3 +1,8 @@
+- `print(values..., separator=' ', end='\n')`
+```py
+print(1, 2, end='') # prints no new lines
+```
+
 ## Data Types
 
 `type(exp)` type of the expression.
@@ -86,6 +91,8 @@ print(f'Name is {len(name)} chars long.')
 
 #### Booleans
 - `True` or `False`
+- `not(bool)` negates.
+
 ```py
 bool(1)   # True
 bool(0)   # False
@@ -97,10 +104,56 @@ bool(0.0) # False
 bool(0.01)# True
 bool([])  # False
 bool([0]) # True
+bool('')  # False
 ```
 ```py
 2 - True  # 1
 2 - False # 2
+```
+
+##### Truthy and Falsey 
+```py
+if 5:
+    print('5 is truthy')
+```
+All values are considered "truthy" except for the following, which are "falsy":
+- `False`
+- `None`
+- `0`
+- `0.0`
+- `0j`
+- `Decimal(0)`
+- `Fraction(0, 1)`
+- `[]` - empty list
+- `{}` - empty dict
+- `()` - empty tuple
+- `''` - empty str
+- `b''` - empty bytes
+- `set()` - empty set
+- empty range, like `range(0)`
+- objects for which
+    - `obj.__bool__()` returns `False`
+    - `obj.__len__()` returns `0`
+
+##### `==` vs `is` Operator
+- `==` checks for equality
+- `is` checks for identity (in memory)
+
+```py
+True == 1       # True
+'' == 1         # False
+'1' == 1        # False
+10 == 10.0      # True
+[1,2] == [1,2]  # True
+```
+```py
+True is 1       # False
+'' is 1         # False
+'1' is 1        # False
+10 is 10.0      # False
+[1,2] is [1,2]  # False
+1 is 1          # True
+'1' is '1'      # True
 ```
 
 #### Lists
@@ -224,4 +277,86 @@ se = set([1,2,3,3,3])   # {1,2,3}
 
 ```py
 a,b,c = 1,2,3
+```
+
+## Conditions
+```py
+if condition:
+    command
+    command
+    ...
+elif condition:
+    command
+    command
+    ...
+elif condition:
+    command
+    command
+    ...
+else:
+    command
+    command
+    ...
+```
+```py
+# Short Circuiting applied for both
+
+if cond1 and cond2:
+    command
+
+if cond1 or cond2:
+    command
+```
+
+### Ternary Operator
+- `if_true if condition else if_false`
+```py
+allowed = True
+msg = 'is allowed' if allowed else 'not allowed'
+msg # 'is allowed'
+```
+
+## For Loops
+```py
+for i in iterable:
+    command
+    pass
+    break
+    continue
+    ...
+print(i)    # i still available
+```
+
+### Iterables
+- List, tuple, set, string (as chars), dictionary (as keys), ...
+- Range
+```py
+for num in range(0, 100):
+    print('number:', num)    # 100 times
+
+for num in range(0, 100, 2): # only even numbers
+    print('number:', num)    # 50 times
+
+for num in range(100, 0, -1): # 100 to 1
+    print('number:', num)     # 100 times
+```
+
+- `enumerate(iterable)` creates enumeration from iterable:
+```py
+for index,val in enumerate([1,2,3]):
+    print(index, val)
+```
+
+## While Loops
+```py
+while condition:
+    command
+    pass
+    break
+    continue
+    ...
+else:        # executes only when no break
+    command
+    command
+    ...
 ```
