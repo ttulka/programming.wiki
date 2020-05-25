@@ -153,6 +153,16 @@ a,b,*other = [1,2,3,4]  # a==1, b==2, c==[3,4]
 a,*other,b = [1,2,3,4]  # a==1, other==[2,3], b==4
 ```
 
+#### Dictionaries
+```py
+di = {
+    'a': 1, 
+    'b': 'hello',
+    'c': True
+}
+di['b'] = 200
+```
+
 ### Classes (Custom Types)
 
 ### Specialized Data Types
