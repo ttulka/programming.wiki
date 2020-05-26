@@ -416,6 +416,26 @@ myfunc('abc',1, 2, var1=True, var2=False)
 # {'var1': True, 'var2': False}
 ```
 
+### Scope
+1. Local
+2. Parent local
+3. Global
+4. Build-in functions
+
+```py
+if True:
+    x = 1
+
+def myfn():
+    x = 2
+    y = 2
+
+myfn()
+
+print(x)    # 1
+print(y)    # Error
+```
+
 ### Built-in Functions
 
 #### Object
@@ -478,4 +498,4 @@ myfunc('abc',1, 2, var1=True, var2=False)
 - `eval(expression[, globals[, locals]])` - evaluates expression.
 - `exec(object[, globals[, locals]])` - executes Python code.
 - `help([object])` - prints help info with docstring.
-- ``
+
