@@ -360,3 +360,122 @@ else:        # executes only when no break
     command
     ...
 ```
+
+## Functions
+```py
+def myfunc(param1=defval1, param2=defval2, ...):
+    '''
+    Docstring hints the users about this func.
+    '''
+    command
+    command
+    pass
+    def myfunc2(...):
+        ...
+    ...
+    return val
+
+myfunc(val1, val2, ...)
+myfunc(param2=val2, param1=val1)
+
+myfunc_ref = myfunc
+myfunc_ref(...)     # calls the referenced function
+```
+
+### *args and **kwargs
+- `func(params, *args, default params, **kwargs)`
+
+```py
+def myfunc(*args):
+    print(args)
+    return sum(args)
+
+myfunc(1, 2, 3)         # 6
+# prints tuple (1,2,3)
+```
+```py
+def myfunc(**kwargs):
+    print(kwargs)
+    return sum(kwargs.values())
+
+myfunc(var1=1, var2=2)  # 4
+# prints dict {'var1':1, 'var2':2}
+```
+```py
+def myfunc(first, *args, i='hi', **kwargs):
+    print(first)
+    print(args)
+    print(i)
+    print(kwargs)
+
+myfunc('abc',1, 2, var1=True, var2=False)
+# prints:
+# abc
+# (1, 2)
+# hi
+# {'var1': True, 'var2': False}
+```
+
+### Built-in Functions
+
+#### Object
+- `getattr(object, name[, default])` - gets object attribute.
+- `hasattr(object, name)` - `True` if object has attribute.
+- `setattr(object, name, value)` - sets attribute.
+- `delattr(object, name)` - deletes attribute from object.
+- `hash(object)` - integer hash value of object (if has any).
+- `id(object)` - unique integer object identity.
+- `vars([object])` - attributes as dictionary.
+
+#### Number
+- `abs(num)` - absolute value.
+- `max(iterable, *[, key, default])` - max value.
+- `min(iterable, *[, key, default])` - min value.
+- `sum(iterable, /, start=0)` - sum value.
+- `pow(base, exp[, mod])` - powers base to exp.
+- `round(num[, ndigits])` - rouned number.
+
+#### String
+- `format(value[, format_spec])` - formats value.
+- `ascii(object)` - sting with escaped non-ASCII literals.
+- `bin(num)` - string binary representation starting with `0b`.
+- `hex(x)` - string hexadecimal starting with `0x`.
+- `oct(x)` - string octal starting with `0o`.
+- `chr(int)` - string for Unicode character.
+- `ord(c)` - integer Unicode for character.
+- `repr(object)` - object as string. 
+
+#### Iterable
+- `len(seq)` - length of sequence (string, bytes, tuple, list, range).
+- `enumerate(iterable, start=0)` - enumerates object.
+- `range(stop)`, `range(start, stop[, step])` 
+- `next(iterator[, default])` - next value.
+- `all(iterable)` - `True` if all items are truthy.
+- `any(iterable)` - `True` if any item is truthy.
+- `filter(predicatefn, iterable)` - iterator from iterable matching predicate.
+- `map(func, iterable, ...)` - maps all items in iterable.
+- `sorted(iterable, *, key=None, reverse=False)` - sorted list.
+- `reversed(seq)` - reversed iterator.
+- `slice(stop)`, `slice(start, stop[, step])` - slice object.
+- `zip(*iterables)` - zip object (product).
+
+#### Function
+- `callable(object)` - `True` if object is callable.
+
+#### Classes
+- `type(object)`, `type(name, bases, dict)` - type of object.
+- `isinstance(object, classinfo)` - `True` if object is instance of class.
+- `issubclass(class, classinfo)` - `True` if object is subclass of class.
+- `super([type[, object-or-type]])` - proxy object.
+
+#### File
+- `open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)` - opens file.
+
+#### Other
+- `print(*objects, sep=' ', end='\n', file=sys.stdout, flush=False)` - prints.
+- `input([prompt])` - prompts user unput.
+- `dir([object])` - list of valid names in local scope, or object attributes.
+- `eval(expression[, globals[, locals]])` - evaluates expression.
+- `exec(object[, globals[, locals]])` - executes Python code.
+- `help([object])` - prints help info with docstring.
+- ``
