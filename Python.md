@@ -423,17 +423,29 @@ myfunc('abc',1, 2, var1=True, var2=False)
 4. Build-in functions
 
 ```py
+a = 1
+
 if True:
     x = 1
 
 def myfn():
+    global a
+    a = 2
     x = 2
     y = 2
+    z = 2
+    def myfn2():
+        nonlocal z
+        z = 3
+    myfn2()
+    return z
 
-myfn()
+z = myfn()
 
+print(a)    # 2
 print(x)    # 1
-print(y)    # Error
+# print(y)  # Error
+print(z)    # 3
 ```
 
 ### Built-in Functions
@@ -499,3 +511,42 @@ print(y)    # Error
 - `exec(object[, globals[, locals]])` - executes Python code.
 - `help([object])` - prints help info with docstring.
 
+## Objects and Classes
+- No access modificators.
+- By convention use `_` for private members.
+
+```py
+class MyObject:
+    
+    classobj = 1
+
+    def __init__(self, name):
+        self.name = name
+        MyObject.classobj = 2
+
+    def mymethod(self, hello):
+        print(f'{hello}, {self.name}!')
+
+    @classmethod
+    def staticmethod(cls, text):
+        classobj = False
+        return cls(text)
+
+myobj = MyObject('abc')
+myobj.mymethod('Hello')    # Hello, abc!
+
+myobj = MyObject.staticmethod('cde')
+myobj.mymethod('Hello')    # Hello, cde!
+```
+```py
+class SuperClass:
+    def mymethod(self):
+        pass
+
+class SubClass(SuperClass):
+    def mymethod2(self):
+        SuperClass.mymethod()
+
+sub = SubClass()
+sub.mymethod()
+```
