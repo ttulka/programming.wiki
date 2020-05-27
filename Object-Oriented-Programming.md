@@ -114,7 +114,7 @@ A **story**, as used in XP, is a synonym for business requirement.
 ### Abstraction, Generalization, Classification and Essentialism
 
 **Abstraction** is the act of separation characteristics into the *relevant* and *irrelevant* to facilitate focusing on the relevant without distraction or undue complexity. 
-- *"Keep things simple by not providing abstractions until the abstractions provide simplicity." -- Kent Beck
+- "Keep things simple by not providing abstractions until the abstractions provide simplicity." -- Kent Beck
 - The abstraction should arise from refactoring rather than from activities typically associated with the analysis and design.
 
 **Generalization** also involves separation but more in terms of *shared* and *not shared* characteristics.
