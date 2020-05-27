@@ -1,5 +1,23 @@
 *Good programmers write simple code.* (Yegor Bugayenko)
 
+- [Building Blocks](#building-blocks)
+- [Object Thinking](#object-thinking)
+  - [Four Presuppositions to Object Thinking](#four-presuppositions-to-object-thinking)
+  - [Encapsulation](#encapsulation)
+  - [Business Requirement](#business-requirement)
+  - [Abstraction, Generalization, Classification and Essentialism](#abstraction-generalization-classification-and-essentialism)
+  - [The Impedance Mismatch Problem](#the-impedance-mismatch-problem)
+- [Elegant Objects](#elegant-objects)
+  - [Printers instead of Getters](#printers-instead-of-getters)
+  - [Avoid Configurable Objects](#avoid-configurable-objects)
+  - [Avoid Annotations](#avoid-annotations)
+  - [Avoid MVC](#avoid-mvc)
+  - [Don't Use ORM](#dont-use-orm)
+  - [Fail Fast vs. Fail Safe](#fail-fast-vs-fail-safe)
+- [References](#references)
+
+## Building Blocks
+
 All existing OOP languages encourage us to treat objects as "data structures with attached procedures", which is a totally wrong and dangerous misconception.
 
 In an ideal OOP language we would have classes and functions inside them. Not Java methods as micro-procedures, which we have now, but true functions in a pure FP paradigm with a single exit point.
