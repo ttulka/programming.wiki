@@ -1,6 +1,23 @@
 *Object-oriented programming makes code understandable by encapsulating moving parts. Functional programming makes code understandable by minimizing moving parts. -- Michael Feathers*
 
+- [Building Blocks](#building-blocks)
+- [Functors](#functors)
+  - [Endofunctors](#endofunctors)
+  - [Example: Chain of Operations](#example-chain-of-operations)
+- [Monads](#monads)
+  - [Monad Examples](#monad-examples)
+- [Design Patterns in Functional Languages](#design-patterns-in-functional-languages)
+- [Origins](#origins)
+  - [Lambda calculus syntax](#lambda-calculus-syntax)
+- [Category Theory](#category-theory)
+  - [Monoids](#monoids)
+  - [Monads](#monads)
+- [Functional Java](#functional-java)
+  - [Java 9 Enhancements](#java-9-enhancements)
+  - [Functional Tree Structure Update](#functional-tree-structure-update)
+- [References](#references)
 
+## Building Blocks
 
 Functions are:
 
