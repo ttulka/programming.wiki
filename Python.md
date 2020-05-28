@@ -518,7 +518,7 @@ print(z)    # 3
 ```py
 class MyObject:
     
-    classobj = 1
+    classobj = 1    # static member
 
     def __init__(self, name):
         self.name = name
@@ -528,25 +528,133 @@ class MyObject:
         print(f'{hello}, {self.name}!')
 
     @classmethod
-    def staticmethod(cls, text):
-        classobj = False
+    def staticmethod1(cls, text):
+        classobj = 3
         return cls(text)
+
+    @staticmethod
+    def staticmethod2(val):
+        classobj = val
 
 myobj = MyObject('abc')
 myobj.mymethod('Hello')    # Hello, abc!
 
-myobj = MyObject.staticmethod('cde')
+myobj = MyObject.staticmethod1('cde')
 myobj.mymethod('Hello')    # Hello, cde!
+
+myobj = MyObject.staticmethod2(4)
 ```
+
+### Inheritance
 ```py
 class SuperClass:
-    def mymethod(self):
-        pass
+    def __init__(self, name):
+        self.name = name
+
+    def mymethod1(self):
+        print('super', self.name)
 
 class SubClass(SuperClass):
-    def mymethod2(self):
-        SuperClass.mymethod()
+    def __init__(self, name):
+        super().__init__(name)
+        # SuperClass.__init__(self, name)
 
-sub = SubClass()
-sub.mymethod()
+    def mymethod2(self):
+        print('sub', self.name)
+        super().mymethod1()
+        # SuperClass.mymethod1(self)
+
+sub = SubClass('my')
+sub.mymethod1() # super my
+sub.mymethod2() # sub my super my
+
+isinstance(sub, SubClass)   # true
+isinstance(sub, SuperClass) # true
+isinstance(sub, object)     # true
+```
+
+#### Multiple Inheritance
+Multiple inheritance is possible in Python.
+```py
+class Super1:
+    def __init__(self, name, s1):
+        self.name = name
+        self.s1 = s1
+    def method1(self):
+        print(self.name, self.s1)
+
+class Super2:
+    def __init__(self, name, s2):
+        self.name = name
+        self.s2 = s2
+    def method2(self):
+        print(self.name, self.s2)
+
+class Sub(Super1, Super2):
+    def __init__(self, name, s1, s2):
+        Super1.__init__(self, name, s1)
+        Super2.__init__(self, name, s2)
+
+sub = Sub('my','o1','o2')
+sub.method1()   # my o1
+sub.method2()   # my o2
+```
+
+### Method Resolution Order (MRO)
+Based on Depth First Search.
+```py
+#     A
+#    / \   
+#   C   B  X
+#    \ /  /
+#     D---
+
+class X:
+    name = 'x'
+
+class A:
+    name = 'a'
+
+class B(A):
+    pass
+
+class C(A):
+    name = 'c'
+
+class D(C, B, X):
+    pass
+
+D.mro() # D, C, B, A, X, object
+D.name  # 'c'
+```
+
+### Dunder Methods
+Special object methods `__method__`.
+```py
+str(myobj) == myobj.__str__();
+```
+```py
+class MyClass:
+    def __str__(self):
+        return 'my object'
+
+my = MyClass()
+str(my)     # 'my object'
+```
+```py
+class MyClass:
+    def __call__(self):
+        print('calling...')
+
+my = MyClass()
+my()     # calling...
+```
+```py
+class MyClass:
+    def __getitem__(self, i):
+        return f'{i}. item'
+
+my = MyClass()
+my[2]     # '2. item'
+my['xyz'] # 'xyz. item'
 ```
