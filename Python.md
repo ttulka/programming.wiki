@@ -466,6 +466,62 @@ print(x)    # 1
 print(z)    # 3
 ```
 
+### Higher Order Functions
+```py
+def run_func(fn):   # HOC
+    fn()
+
+def hello():
+    print('hello')
+
+run_func(hello)  # hello
+```
+
+### Decorators
+```py
+def my_decorater(func):
+    def wrap_func():
+        print('start')
+        func()
+        print('end')
+    return wrap_func
+
+@my_decorater
+def hello():
+    print('hello')
+
+hello()  # start hello end
+```
+```py
+def my_param_decorater(func):
+    def wrap_func(*args, **kwargs):
+        func(*args, **kwargs)
+    return wrap_func
+
+@my_param_decorater
+def hello(name):
+    print(f'hello, {name}!')
+
+hello('abc')
+```
+```py
+from time import time
+def performance(fn):
+    def wrap(*args, **kwargs):
+        t1 = time()
+        res = fn(*args, **kwargs)
+        t2 = time()
+        print(f'took {t2-t1} ms')
+        return res
+    return wrap
+
+@performance
+def do_something():
+    print('working...')
+
+do_something()
+```
+
 ### Built-in Functions
 
 #### Object
