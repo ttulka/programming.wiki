@@ -812,3 +812,22 @@ else:
 finally:
     print('Done')
 ```
+
+## Generators
+- For streaming values.
+- Iterable.
+- Don't hold items in memory.
+- Using `range` and `yield`.
+
+```py
+def my_generator(n):
+    for i in range(n):
+        yield i
+
+for i in my_generator(100):
+    print(i)    # 0 - 99
+
+g = my_generator(100)
+next(g)  # 0
+next(g)  # 1
+```
