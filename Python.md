@@ -347,6 +347,24 @@ for index,val in enumerate([1,2,3]):
     print(index, val)
 ```
 
+### Comprehensions (List, Set, Dictionary)
+```py
+li = [char for char in 'hello']     # ['h','e','l','l','o']
+li = [num for num in range(0,5)]    # [0, 1, 2, 3, 4]
+li = [num**2 for num in range(0,5)] # [0, 1, 4, 9, 16]
+li = [n**2 for n in range(0,5) if n%2==0] # [0, 4, 16]
+
+se = {n**2 for n in range(0,5) if n%2==0} # {0, 4, 16}
+
+di = {'a': 1, 'b': 2}
+di = {k:v**2 for k,v in di.items() if v%2==0}  # {'b': 4}
+```
+```py
+li = [1, 1, 2, 3, 4, 3]
+
+list({x for x in li if li.count(x) > 1})  # [1,3]
+```
+
 ## While Loops
 ```py
 while condition:
@@ -510,6 +528,70 @@ print(z)    # 3
 - `eval(expression[, globals[, locals]])` - evaluates expression.
 - `exec(object[, globals[, locals]])` - executes Python code.
 - `help([object])` - prints help info with docstring.
+
+### Pure Functins
+- `map`, `filter`, `zip` and `reduce`.
+
+```py
+def multiply_10(item):
+    return item * 10
+
+def is_odd(num):
+    return num % 2 != 0  
+
+li = [1, 2, 3]
+li2 = list(
+    map(multiply_10, 
+        filter(is_odd, li)))
+ 
+print(li2)  # [10, 30]
+
+zi1 = list(zip(li, li2))
+zi2 = list(zip(li2, li))
+
+print(zi1)  # [(1, 10), (2, 30)]
+print(zi2)  # [(10, 1), (30, 2)]
+
+def sum(a, c):
+    return a + c
+
+from functools import reduce
+
+r = reduce(sum, li, 0)
+
+print(r)   # 6
+
+print(li)   # [1, 2, 3]
+```
+
+#### Lambda Expressions
+One-time annonynous functions.
+
+```py
+(lambda x: x + 1)(2)    # 3
+
+add_one = lambda x: x + 1
+add_one(2)  # 3
+
+high_ord_func = lambda x, func: x + func(x)
+high_ord_func(2, lambda x: x * x)   # 6
+
+(lambda x, y, z=3: x + y + z)(1, 2)     # 6
+(lambda x, y, z=3: x + y + z)(1, y=2)   # 6
+```
+```py
+map(lambda i: i * 2, [1,2,3])   # [2,4,6]
+
+reduce(lambda a, c: a + c, [1,2,3], 0)  # 6
+```
+```py
+a = [(0,2), (4,3), (2,1)]
+
+# sorting by the second key
+a.sort(key=lambda x: x[1])
+
+print(a)    # [(2,1), (0,2), (4,3)]
+```
 
 ## Objects and Classes
 - No access modificators.
