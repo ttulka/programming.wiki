@@ -796,3 +796,19 @@ my = MyClass()
 my[2]     # '2. item'
 my['xyz'] # 'xyz. item'
 ```
+
+## Error Handling
+```py
+try:
+    raise Exception('boom')
+except (ValueError, IndexError) as e:
+    print(f'Error occured: {e}')
+except TypeError:
+    print('Type error occured')
+except:
+    print('Error occured')
+else:
+    print('Everything fine')
+finally:
+    print('Done')
+```
