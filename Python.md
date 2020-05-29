@@ -31,11 +31,6 @@
 - [Testing](#testing)
 - [References](#references)
 
-- `print(values..., separator=' ', end='\n')`
-```py
-print(1, 2, end='') # prints no new lines
-```
-
 ## Data Types
 
 `type(exp)` type of the expression.
