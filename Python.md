@@ -54,6 +54,9 @@ weather = "It's \"kind of\" sunny\n"
 ```py
 s = ' '.join(['a','b','c']) # 'a b c'
 ```
+```py
+contains = 'ab' in 'abc'  # True
+```
 
 ##### String slicing
 `string[start:stop:stepover]` creates slice from string. 
@@ -845,6 +848,143 @@ def fibonacci_generator(n):
         yield prev
         prev, next = next, prev+next
         
-for i in fibonacci_generator(6):
-    print(i)    # 0 1 1 2 3 5 8
+for i in fibonacci_generator(7):
+    print(i)    # 0 1 1 2 3 5 8 13
 ```
+
+## Modules
+- `__pycache__` directory contains compiled imports.
+- `__init__.py` file must be in every Python package.
+- `__name__` is always `__main__` for file being run.
+- `__name__` is filename for files being imported.
+
+```py
+# common/utility.py
+
+print(__name__)    # common/utility.py 
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    return a / b
+```
+```py
+# main.py
+
+print(__name__)    # __main__
+
+import common.utility
+
+common.utility.multiply(2, 3)
+
+from common import utility
+
+utility.multiply(2, 3)
+
+from common.utility import multiply, divide
+
+multiply(2, 3)
+divide(6, 2)
+
+from common.utility import *
+
+multiply(2, 3)
+divide(6, 2)
+```
+
+### pip
+TBD
+
+## Debugging
+```py
+import pdb
+
+def add(a, b):
+    pdb.set_trace()  # pauses here
+    return a + b
+
+add(1, 'abc')
+```
+
+## File I/O
+```py
+f = open('test.txt')
+
+content = f.read()  # content of file
+content = f.read()  # nothing 
+f.seek(0)
+content = f.read()  # content of file
+f.seek(0)
+
+line = f.readline() # next line
+f.seek(0)
+
+lines = f.readlines()   # list of lines
+
+f.close()
+```
+```py
+try:
+    with open('test.txt', mode='r+') as f:  # closes automatically
+        bytes_written = f.write('hello')    # 5
+        print(f.read())
+except FileNotFoundError as e:
+    print('file does not exist')
+    raise e
+except IOError as e:
+    print(f'IO Error: {e}'')
+    raise except
+```
+
+## Regular Expressions
+```py
+import re
+
+pattern = re.compile('this')
+string = 'search in this text'
+
+a = patter.match(string)    # True
+b = pattern.search(string)  # 'this'
+c = pattern.findall(string)
+c.group()   # ['this']
+```
+
+## Testing
+```py
+# main.py
+
+def add(a, b):
+    return a + b
+
+# test.py
+
+import unittest
+import main
+
+class TestMain(unittest.TestCase):
+    def setUp(self):
+        print('runs before each test')
+
+    def test_adding(self):
+        test_a = 2
+        test_b = 3
+        result = main.add(test_a, test_b)
+        self.assertEqual(result, 5)
+
+    def test_wrong_param(self):
+        test_a = 2
+        test_b = 'abc'
+        result = main.add(test_a, test_b)
+        self.assertIsInstance(result, TypeError)
+    
+    def tearDown(self):
+        print('run after every test')
+
+unittest.main()     # run all tests
+```
+
+## References
+- [Standard Library](https://docs.python.org/3/library/)
+- [PIP Package Index](https://pypi.org/)
+- https://regex101.com/
