@@ -277,6 +277,12 @@ se = set([1,2,3,3,3])   # {1,2,3}
 
 ```py
 a,b,c = 1,2,3
+
+x = 1
+y = 2
+x,y = y,x
+
+print(x, y) # 2 1
 ```
 
 ## Conditions
@@ -816,7 +822,7 @@ finally:
 ## Generators
 - For streaming values.
 - Iterable.
-- Don't hold items in memory.
+- Don't hold items in memory (reuse the same memory place for current item).
 - Using `range` and `yield`.
 
 ```py
@@ -830,4 +836,15 @@ for i in my_generator(100):
 g = my_generator(100)
 next(g)  # 0
 next(g)  # 1
+```
+```py
+def fibonacci_generator(n):
+    prev = 0
+    next = 1
+    for _ in range(n+1):
+        yield prev
+        prev, next = next, prev+next
+        
+for i in fibonacci_generator(6):
+    print(i)    # 0 1 1 2 3 5 8
 ```
