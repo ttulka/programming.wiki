@@ -55,6 +55,32 @@ import org.test.Message as testMessage // testMessage stands for 'org.test.Messa
 - `kotlin.js.*` (JS)
 
 ### Data Types
+Everything is a class (no primitive types).
+
+```kotlin
+var myInt = 2
+var myLong = 2L  // val myLong: Long = 2
+
+//myLong = myInt // Error
+myLong = myInt.toLong()
+
+val myByte: Byte = 2
+val myShort: Short = 2
+
+val myDouble = 2.0
+val myFloat = 2.0f
+
+//myDouble = myFloat // Error
+myDouble = myFloat.toDouble()
+
+val myChar = 'a'
+val myChar2 = 97.toChar()  // 'a'
+
+val myBoolean = true
+```
+- `Any` is basis for `toString()`, `hashCode()` and `equals()` (`==`)
+- `Unit` is a singleton object as void for functions returning nothing.
+- `Nothing` is a subclass of any class. For infinite loops, etc.
 
 #### Automatic Casts
 If an immutable local variable or property is checked for a specific type, there's no need to cast it explicitly:
@@ -68,19 +94,6 @@ if (obj is String) {
 if (obj is String && obj.length > 0) {
     return obj.length
 }
-```
-
-#### Strings
-
-##### String templates
-```kotlin
-var a = 1
-// simple name in template:
-val s1 = "a is $a" 
-
-a = 2
-// arbitrary expression in template:
-val s2 = "${s1.replace("is", "was")}, but now is $a"
 ```
 
 ### Nulls
@@ -99,6 +112,62 @@ val y = parseInt(arg2)
 if (x != null && y != null) {
     println(x * y)  // ok here
 }
+```
+
+#### Strings
+
+##### String templates
+```kotlin
+var a = 1
+// simple name in template:
+val s1 = "a is $a" 
+
+a = 2
+// arbitrary expression in template:
+val s2 = "${s1.replace("is", "was")}, but now is $a"
+```
+
+##### Raw strings
+```kotlin
+val filePath = """c:\dir\file"""
+val multiLine = """This is printed
+                  |on multiple
+                  |lines.""".trimMargin()
+
+```
+
+#### Arrays
+```kotlin
+val strings: Array<String> = arrayOf("a","b","c")
+val longs = arrayOf<Long>(1,2,3)
+longs[0]  // 1L
+
+val integers: Array<Int>
+integers = arrayOf(1,2,3)
+
+val mixed = arrayOf(1, "Abc", true)
+mixed is Array<Any>  // true
+```
+```kotlin
+val evenNumbers = Array(16) { i -> i * 2 }
+val allZeros = Array(16) { 0 }
+```
+
+##### Primitive Arrays
+- better performance
+- compatible with Java's arrays (eg. `int[]`)
+```kotlin
+val myIntArray = intArrayOf(1,2,3)
+
+val myIntArray2 = arrayOf(1,2,3).toIntArray()
+myIntArray2 is IntArray  // true
+
+val myIntArray3 = myIntArray2.toTypedArray()
+myIntArray3 is Array<Int>  // true
+```
+- constructor doesn't need the second init value:
+```kotlin
+val myIntArray = IntArray(16)
 ```
 
 ### Conditionals
@@ -123,6 +192,13 @@ fun describe(obj: Any): String =
         !is String -> "Not a string"
         else       -> "Unknown"
     }
+```
+Checking if a collection contains an object using in operator:
+```kotlin
+when {
+    "orange" in items -> println("juicy")
+    "apple" in items -> println("apple is fine too")
+}
 ```
 
 #### Ranges
@@ -159,6 +235,12 @@ for (x in 9 downTo 0 step 3) {
     print(x)
 }
 ```
+Iterating over a collection:
+```kotlin
+for (item in items) {
+    println(item)
+}
+```
 
 ### While Loop
 ```kotlin
@@ -167,6 +249,26 @@ var index = 0
 while (index < items.size) {
     println("item at $index is ${items[index]}")
     index++
+}
+```
+
+### Objects
+
+#### Equality
+```kotlin
+val employee1 = Employee("Mary", 33)
+val employee2 = Employee("Mary", 33)
+
+employee1 == employee2   // true, Structural Equality
+employee1 === employee2  // false, Referencial Equality
+```
+
+#### Smart Casting
+```kotlin
+val something: Any = ...
+if (something is Employee) {
+    var employee = something // as Employee // not necessary
+    println(emloyee.name)
 }
 ```
 
