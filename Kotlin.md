@@ -1013,6 +1013,7 @@ val containers = listOf(
 println(containers.flatMap { it.values })
 // [one, two, three, four, five]
 ```
+
 ## Compilation and Packaging
 ```sh
 kotlinc hello.kt -include-runtime -d hello.jar
