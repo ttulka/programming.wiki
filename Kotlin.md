@@ -18,6 +18,18 @@ c = 3       // deferred assignment
 var x = 5 // `Int` type is inferred
 x += 1
 ```
+Lazy property:
+```kotlin
+val p: String by lazy {
+    // compute the string
+}
+```
+Swapping two variables:
+```kotlin
+var a = 1
+var b = 2
+a = b.also { b = a }
+```
 
 ### Functions
 ```kotlin
@@ -111,6 +123,48 @@ val y = parseInt(arg2)
 // println(x * y) // Compilation Error
 if (x != null && y != null) {
     println(x * y)  // ok here
+}
+```
+
+If not null shorthand:
+```kotlin
+val files = File("Test").listFiles()
+
+println(files?.size)
+```
+If not null and else shorthand:
+```kotlin
+val files = File("Test").listFiles()
+
+println(files?.size ?: "empty")
+```
+Executing a statement if null:
+```kotlin
+val values = ...
+val email = values["email"] ?: throw Exception("Email is missing!")
+```
+Execute if not null:
+```kotlin
+val value = ...
+
+value?.let {
+    // execute this block if not null
+}
+```
+Map nullable value if not null:
+```kotlin
+val value = ...
+
+val mapped = value?.let { transformValue(it) } ?: defaultValue 
+// defaultValue is returned if the value or the transform result is null.
+```
+Consuming a nullable Boolean:
+```kotlin
+val b: Boolean? = ...
+if (b == true) {
+    ...
+} else {
+    // `b` is false or null
 }
 ```
 
@@ -224,6 +278,11 @@ for (index in items.indices) {
 }
 ```
 ```kotlin
+for ((k, v) in map) {
+    println("$k -> $v")
+}
+```
+```kotlin
 for (x in 1..5) {
     print(x)
 }
@@ -272,7 +331,68 @@ if (something is Employee) {
 }
 ```
 
+#### Singletons
+```kotlin
+object Resource {
+    val name = "Name"
+}
+```
+
 ### Exceptions
 Only unchecked exceptions exist in Kotlin.
 
+Try with resources:
+```kotlin
+val stream = Files.newInputStream(Paths.get("/some/file.txt"))
+stream.buffered().reader().use { reader ->
+    println(reader.readText())
+}
+```
+
+## Compilation and Packaging
+```sh
+kotlinc hello.kt -include-runtime -d hello.jar
+java -jar hello.jar
+
+# library (no Kotlin runtime included)
+kotlinc hello.kt -d hello.jar
+kotlin -classpath hello.jar HelloKt
+```
+
+### Maven
+```xml
+<properties>
+    <kotlin.version>1.3.72</kotlin.version>
+</properties>
+<dependencies>
+    <dependency>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-stdlib</artifactId>
+        <version>${kotlin.version}</version>
+    </dependency>
+</dependencies>
+<build>
+    <sourceDirectory>${project.basedir}/src/main/kotlin</sourceDirectory>
+    <testSourceDirectory>${project.basedir}/src/test/kotlin</testSourceDirectory>
+    <plugins>
+        <plugin>
+            <groupId>org.jetbrains.kotlin</groupId>
+            <artifactId>kotlin-maven-plugin</artifactId>
+            <version>${kotlin.version}</version>
+            <executions>
+                <execution>
+                    <id>compile</id>
+                    <goals><goal>compile</goal></goals>
+                </execution>
+                <execution>
+                    <id>test-compile</id>
+                    <goals><goal>test-compile</goal></goals>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
+```
+
 ## References
+- https://kotlinlang.org/docs/reference/idioms.html
