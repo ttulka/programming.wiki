@@ -294,12 +294,6 @@ for (x in 9 downTo 0 step 3) {
     print(x)
 }
 ```
-Iterating over a collection:
-```kotlin
-for (item in items) {
-    println(item)
-}
-```
 
 ### While Loop
 ```kotlin
@@ -311,7 +305,175 @@ while (index < items.size) {
 }
 ```
 
+#### Returns and Jumps
+- `return` by default returns from the nearest enclosing function or anonymous function.
+- `break` terminates the nearest enclosing loop.
+- `continue` proceeds to the next step of the nearest enclosing loop.
+
+```kotlin
+loop@ for (i in 1..100) {
+    for (j in 1..100) {
+        if (...) break@loop
+    }
+}
+```
+
 ### Objects
+
+#### Classes
+```kotlin
+class Invoice { /*...*/ }
+// or
+class Invoice
+```
+
+Classes can contain class members:
+- Constructors and initializer blocks
+- Functions
+- Properties
+- Nested and Inner Classes
+- Object Declarations
+
+##### Constructors
+
+A class in Kotlin can have a *primary constructor* and one or more *secondary constructors*:
+- The primary constructor cannot contain any code.
+```kotlin
+class Person constructor(val name: String) { /*...*/ }
+// or
+class Person constructor(name: String) { /*...*/ }
+// or
+class Person(name: String) { /*...*/ }
+```
+```kotlin
+class Person(val name: String) {
+    var children: MutableList<Person> = mutableListOf<>()
+    constructor(name: String, parent: Person) : this(name) {
+        parent.children.add(this)
+    }
+}
+```
+
+Initialization code can be placed in initializer blocks:
+- Initializer blocks are executed in the same order as they appear in the class body, interleaved with the property initializers.
+```kotlin
+class InitOrderDemo(name: String) {
+    val firstProperty = "First property: $name".also(::println) // 1
+    
+    init {
+        println("First initializer block that prints ${name}") // 2
+    }
+    
+    val secondProperty = "Second property: ${name.length}".also(::println) // 3
+    
+    init {
+        println("Second initializer block that prints ${name.length}") // 4
+    }
+}
+```
+```kotlin
+class Constructors {
+    constructor(i: Int) {
+        println("Constructor")  // 2
+    }
+    init {
+        println("Init block")   // 1
+    }
+}
+```
+
+If the constructor has annotations or visibility modifiers, the constructor keyword is required, and the modifiers go before it:
+```kotlin
+class Person public @Inject constructor(name: String) { /*...*/ }
+
+class DontCreateMe private constructor () { /*...*/ }
+```
+
+#### Instances
+Kotlin does not have a `new` keyword:
+```kotlin
+val invoice = Invoice()
+
+val person = Person("Joe Smith")
+```
+
+#### Inheritance
+```kotlin
+open class Base(p: Int)
+
+class Derived(p: Int) : Base(p)
+```
+- All classes in Kotlin have a common superclass `Any`.
+- By default, Kotlin classes are final: they can’t be inherited. 
+- To make a class inheritable, mark it with the `open` keyword:
+```kotlin
+open class Base  // open for inheritance
+```
+- Each secondary constructor has to initialize the base type using the `super` keyword:
+```kotlin
+class MyView : View {
+    constructor(ctx: Context) : super(ctx)
+
+    constructor(ctx: Context, attrs: AttributeSet) : super(ctx, attrs)
+}
+```
+
+##### Overriding methods
+Kotlin requires explicit modifiers for overridable members:
+```kotlin
+open class Shape {
+    open fun draw() { /*...*/ }
+    fun fill() { /*...*/ }
+}
+
+class Circle() : Shape() {
+    override fun draw() { /*...*/ }
+}
+```
+
+##### Calling the superclass implementation
+Code in a derived class can call its superclass functions and property accessors implementations using the `super` keyword:
+```kotlin
+open class Rectangle {
+    open fun draw() { println("Drawing a rectangle") }
+    val borderColor: String get() = "black"
+}
+
+class FilledRectangle : Rectangle() {
+    override fun draw() {
+        super.draw()
+        println("Filling the rectangle")
+    }
+    val fillColor: String get() = super.borderColor
+}
+```
+Inside an inner class, accessing the superclass of the outer class is done with the `super` keyword qualified with the outer class name: `super@Outer`:
+```
+class FilledRectangle: Rectangle() {
+    fun draw() { /* ... */ }
+    val borderColor: String get() = "black"
+    
+    inner class Filler {
+        fun fill() { /* ... */ }
+        fun drawAndFill() {
+            super@FilledRectangle.draw() // Calls Rectangle's implementation of draw()
+            fill()
+            println("Drawn with color ${super@FilledRectangle.borderColor}")
+        }
+    }
+}
+```
+
+##### Abstract classes
+A class and some of its members may be declared `abstract`:
+```kotlin
+open class Polygon {
+    open fun draw() {}
+}
+abstract class Rectangle : Polygon() {
+    abstract override fun draw()
+}
+```
 
 #### Equality
 ```kotlin
@@ -395,4 +557,5 @@ kotlin -classpath hello.jar HelloKt
 ```
 
 ## References
+- https://kotlinlang.org/docs/reference
 - https://kotlinlang.org/docs/reference/idioms.html
