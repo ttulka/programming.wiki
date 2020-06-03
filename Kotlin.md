@@ -55,6 +55,18 @@ foo(baz = 1) // The default value bar = 0 is used
 ```
 - Overriding methods always use the same default parameter values as the base method.
 
+#### Varargs
+```kotlin
+fun printAll(str: String, vararg nums: Int) {
+    for (n in nums) println(n)
+}
+
+printAll("abc", 1, 2, 3)
+
+val arr = intArrayOf(1, 2, 3)
+printAll("abc", *arr)
+```
+
 #### Infix notation
 Omitting the dot and the parentheses for the call.
 ```kotlin
@@ -187,6 +199,9 @@ fun parseInt(str: String): Int? {
     return null
 }
 ```
+- `==` operator does null check automatically.
+- `[]` array operator does null check automatically.
+
 Nullable values are automatically cast to non-nullable after null check:
 ```kotlin
 val x = parseInt(arg1)
@@ -239,6 +254,11 @@ if (b == true) {
     // `b` is false or null
 }
 ```
+If we do want `NullPointerException` to be thrown:
+```kotlin
+val str: String? = null
+str!!.toUpperCase()  // assertion !! thows when null
+``` 
 
 #### Strings
 
@@ -277,6 +297,13 @@ mixed is Array<Any>  // true
 ```kotlin
 val evenNumbers = Array(16) { i -> i * 2 }
 val allZeros = Array(16) { 0 }
+val nulls = arrayOfNulls<Int?>(5)
+```
+```kotlin
+val integers1 = arrayOf(1,2,3)
+val integers2 = arrayOf(4,5)
+val allIntegers = arrayOf(*integers1, *integers2, 6)
+// [1, 2, 3, 4, 5, 6]
 ```
 
 ##### Primitive Arrays
@@ -550,6 +577,15 @@ abstract class Rectangle : Polygon() {
 #### Properties and Fields
 
 ##### Getters and Setters
+```kotlin
+class Person(name: String) {
+    var name = name
+    get() { return field }
+    set(value) { field = value }
+}
+// is equivalent to
+class Person(var name: String)
+```
 ```kotlin
 var stringRepresentation: String
     get() = this.toString()
