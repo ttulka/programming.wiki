@@ -475,6 +475,109 @@ abstract class Rectangle : Polygon() {
 }
 ```
 
+#### Properties and Fields
+
+##### Getters and Setters
+```kotlin
+var stringRepresentation: String
+    get() = this.toString()
+    set(value) {
+        setDataFromString(value) // parses the string and assigns values to other properties
+    }
+```
+```kotlin
+val isEmpty get() = this.size == 0
+```
+```kotlin
+var setterVisibility: String = "abc"
+    private set 
+
+var setterWithAnnotation: Any? = null
+    @Inject set
+```
+
+##### Late-Initialized Properties and Variables
+When you cannot supply a non-null initializer in the constructor, but you still want to avoid null checks when referencing the property inside the body of a class:
+```kotlin
+public class MyTest {
+    lateinit var subject: TestSubject
+
+    @SetUp fun setup() {
+        subject = TestSubject()
+    }
+
+    @Test fun test() {
+        subject.method()  // dereference directly
+    }
+}
+```
+
+##### Package Visibility Modifiers
+- `public` (default) - visible everywhere,
+- `private` - only be visible inside the file containing the declaration, 
+- `protected` - not available for top-level declarations, 
+- `internal` - visible everywhere in the same module.
+
+```kotlin
+// file name: example.kt
+package foo
+
+private fun foo() { ... } // visible inside example.kt
+
+public var bar: Int = 5 // property is visible everywhere
+    private set         // setter is visible only in example.kt
+    
+internal val baz = 6    // visible inside the same module
+```
+##### Classes and Interfaces Visibility Modifiers
+- `public` (default) - any client who sees the declaring class sees its public members,
+- `private` - means visible inside this class only (including all its members), 
+- `protected` - same as private + visible in subclasses too, 
+- `internal` - any client inside this module who sees the declaring class sees its internal members.
+
+```kotlin
+open class Outer {
+    private val a = 1
+    protected open val b = 2
+    internal val c = 3
+    val d = 4  // public by default
+    
+    protected class Nested {
+        public val e: Int = 5
+    }
+}
+
+class Subclass : Outer() {
+    // a is not visible
+    // b, c and d are visible
+    // Nested and e are visible
+
+    override val b = 5   // 'b' is protected
+}
+
+class Unrelated(o: Outer) {
+    // o.a, o.b are not visible
+    // o.c and o.d are visible (same module)
+    // Outer.Nested is not visible, and Nested::e is not visible either 
+}
+```
+
+#### Delegation
+```kotlin
+interface Base {
+    fun print()
+}
+class BaseImpl(val x: Int) : Base {
+    override fun print() { print(x) }
+}
+class Derived(b: Base) : Base by b
+
+fun main() {
+    val b = BaseImpl(10)
+    Derived(b).print()
+}
+```
+
 #### Equality
 ```kotlin
 val employee1 = Employee("Mary", 33)
@@ -493,10 +596,203 @@ if (something is Employee) {
 }
 ```
 
+#### Companion Objects
+```kotlin
+class MyClass {
+    companion object Factory {
+        fun create(): MyClass = MyClass()
+    }
+}
+val instance = MyClass.create()
+```
+```kotlin
+interface Factory<T> {
+    fun create(): T
+}
+class MyClass {
+    companion object : Factory<MyClass> {
+        override fun create(): MyClass = MyClass()
+    }
+}
+val f: Factory<MyClass> = MyClass
+```
+
+### Interfaces
+```kotlin
+interface MyInterface {
+    val prop: Int // abstract
+    val propertyWithImplementation: String
+        get() = "foo"
+
+    fun bar()
+    fun foo() {
+      // optional body
+    }
+}
+class Child : MyInterface {
+    override val prop: Int = 29
+    override fun bar() {
+        // body
+    }
+}
+```
+
+### Extensions
+Kotlin provides the ability to extend a class with new functionality without having to inherit from the class.
+- Extensions are resolved statically
+
+```kotlin
+// The following adds a swap function to MutableList<Int>:
+fun <T> MutableList<T>.swap(index1: Int, index2: Int) {
+    val tmp = this[index1] // 'this' corresponds to the list
+    this[index1] = this[index2]
+    this[index2] = tmp
+}
+
+val list = mutableListOf(1, 2, 3)
+list.swap(0, 2)
+```
+
+### Data Classes
+Classes whose main purpose is to hold data.
+- The primary constructor needs to have at least one parameter.
+- All primary constructor parameters need to be marked as `val` or `var`.
+- Data classes cannot be abstract, open, sealed or inner.
+- Data classes may only implement interfaces.
+
+```kotlin
+data class Person(val name: String, val age: Int)
+```
+Following members from all properties declared in the primary constructor:
+- `equals()` / `hashCode()` pair;
+- `toString()` of the form "User(name=John, age=42)";
+- `componentN()` functions corresponding to the properties in their order of declaration;
+- `copy()` function
+```kotlin
+val jack = Person(name = "Jack", age = 1)
+val olderJack = jack.copy(age = 2)
+```
+
+#### Destructuring Declarations
+```kotlin
+val jane = User("Jane", 35) 
+val (name, age) = jane
+println("$name, $age years of age") // prints "Jane, 35 years of age"
+```
+
+### Sealed Classes
+Sealed classes are used for representing restricted class hierarchies, when a value can have one of the types from a limited set, but cannot have any other type.
+- They are, in a sense, an extension of enum classes.
+
+```kotlin
+sealed class Expr
+data class Const(val number: Double) : Expr()
+data class Sum(val e1: Expr, val e2: Expr) : Expr()
+object NotANumber : Expr()
+
+fun eval(expr: Expr): Double = when(expr) {
+    is Const -> expr.number
+    is Sum -> eval(expr.e1) + eval(expr.e2)
+    NotANumber -> Double.NaN
+    // the `else` clause is not required because we've covered all the cases
+}
+```
+
+### Generics
+```kotlin
+class Box<T>(t: T) {
+    var value = t
+}
+val box: Box<Int> = Box<Int>(1)
+// or
+val box = Box(1)
+```
+
+#### Declaration-site variance
+```kotlin
+interface Source<out T> {
+    fun nextT(): T
+}
+fun demo(strs: Source<String>) {
+    val objects: Source<Any> = strs // This is OK, since T is an out-parameter
+    // ...
+}
+```
+```kotlin
+interface Comparable<in T> {
+    operator fun compareTo(other: T): Int
+}
+fun demo(x: Comparable<Number>) {
+    x.compareTo(1.0) // 1.0 has type Double, which is a subtype of Number
+    // Thus, we can assign x to a variable of type Comparable<Double>
+    val y: Comparable<Double> = x // OK!
+}
+```
+
+### Enum Classes
+```kotlin
+enum class Direction {
+    NORTH, SOUTH, WEST, EAST
+}
+
+enum class Color(val rgb: Int) {
+    RED(0xFF0000),
+    GREEN(0x00FF00),
+    BLUE(0x0000FF)
+}
+```
+
+### Object Expressions
+When we need to create an object of a slight modification of some class, without explicitly declaring a new subclass for it.
+```kotlin
+window.addMouseListener(object : MouseAdapter() {
+    override fun mouseClicked(e: MouseEvent) { /*...*/ }
+    override fun mouseEntered(e: MouseEvent) { /*...*/ }
+})
+```
+```kotlin
+open class A(x: Int) {
+    public open val y: Int = x
+}
+
+interface B { /*...*/ }
+
+val ab: A = object : A(1), B {
+    override val y = 15
+}
+```
+```kotlin
+fun foo() {
+    val adHoc = object {
+        var x: Int = 0
+        var y: Int = 0
+    }
+    print(adHoc.x + adHoc.y)
+}
+```
+
 #### Singletons
 ```kotlin
 object Resource {
     val name = "Name"
+}
+```
+
+### Type aliases
+```kotlin
+typealias FileTable<K> = MutableMap<K, MutableList<File>>
+```
+```kotlin
+typealias Predicate<T> = (T) -> Boolean
+
+fun foo(p: Predicate<Int>) = p(42)
+
+fun main() {
+    val f: (Int) -> Boolean = { it > 0 }
+    println(foo(f)) // prints "true"
+
+    val p: Predicate<Int> = { it > 0 }
+    println(listOf(1, -2).filter(p)) // prints "[1]"
 }
 ```
 
