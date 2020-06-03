@@ -44,6 +44,78 @@ fun printSum(a: Int, b: Int)/*: Unit*/ {
 }
 ```
 
+#### Default arguments
+```kotlin
+fun read(b: Array<Byte>, off: Int = 0, len: Int = b.size) { /*...*/ }
+```
+```kotlin
+fun foo(bar: Int = 0, baz: Int) { /*...*/ }
+
+foo(baz = 1) // The default value bar = 0 is used
+```
+- Overriding methods always use the same default parameter values as the base method.
+
+#### Infix notation
+Omitting the dot and the parentheses for the call.
+```kotlin
+infix fun Int.shl(x: Int): Int { ... }
+
+1 shl 2  // infix notation
+// is the same as:
+1.shl(2)
+```
+Lower precedence than the arithmetic operators, type casts, and the rangeTo operator:
+- `1 shl 2 + 3` is equivalent to `1 shl (2 + 3)`
+
+#### Tail recursive functions
+Kotlin supports a style of functional programming known as tail recursion. 
+```kotlin
+val eps = 1E-10 // "good enough", could be 10^-15
+
+tailrec fun findFixPoint(x: Double = 1.0): Double
+    = if (Math.abs(x - Math.cos(x)) < eps) x else findFixPoint(Math.cos(x))
+```
+
+#### Higher-Order Functions
+```kotlin
+val repeatFun: String.(Int) -> String = { times -> this.repeat(times) }
+val twoParameters: (String, Int) -> String = repeatFun 
+
+fun runTransformation(f: (String, Int) -> String): String {
+    return f("hello", 3)
+}
+val result = runTransformation(repeatFun) // hellohellohello
+```
+
+#### Anonymous Functions
+```kotlin
+max(strings, { a, b -> a.length < b.length })
+```
+```kotlin
+ints.filter {
+    val shouldFilter = it > 0 
+    shouldFilter
+}
+
+ints.filter(fun(item) = item > 0)
+```
+
+#### Closures
+```kotlin
+var sum = 0
+ints.filter { it > 0 }.forEach {
+    sum += it
+}
+print(sum)
+```
+
+#### Inline Functions
+Overhead can be eliminated by inlining the lambda expressions.
+- Inlining may cause the generated code to grow.
+```kotlin
+inline fun <T> lock(lock: Lock, body: () -> T): T { ... }
+```
+
 ### Imports
 ```kotlin
 import org.example.Message // Message is now accessible without qualification
@@ -807,6 +879,140 @@ stream.buffered().reader().use { reader ->
 }
 ```
 
+## Collections
+
+### Collection and MutableCollection 
+
+### List and MutableList
+```kotlin
+val bob = Person("Bob", 31)
+val people = listOf<Person>(Person("Adam", 20), bob, bob)
+val people2 = listOf<Person>(Person("Adam", 20), Person("Bob", 31), bob)
+println(people == people2)
+bob.age = 32
+println(people == people2)
+```
+```kotlin
+val numbers = mutableListOf(1, 2, 3, 4)
+numbers.add(5)
+numbers.removeAt(1)
+numbers[0] = 0
+numbers.shuffle()
+println(numbers)
+```
+
+### Set and MutableSet
+```kotlin
+val numbers = setOf(1, 2, 3, 4)
+println("Number of elements: ${numbers.size}")
+if (numbers.contains(1)) println("1 is in the set")
+```
+
+### Map and MutableMap
+```kotlin
+val numbersMap = mapOf("key1" to 1, "key2" to 2, "key3" to 3, "key4" to 1)
+
+println("All keys: ${numbersMap.keys}")
+println("All values: ${numbersMap.values}")
+if ("key2" in numbersMap) println("Value by key \"key2\": ${numbersMap["key2"]}")    
+if (1 in numbersMap.values) println("The value 1 is in the map")
+if (numbersMap.containsValue(1)) println("The value 1 is in the map") // same as previous
+```
+
+### Sequences
+Sequences offer the same functions as `Iterable` but implement another approach to multi-step collection processing.
+- Multi-step processing of sequences is executed lazily when possible.
+- Performs all the processing steps one-by-one for every single element.
+  - Iterable completes each step for the whole collection and then proceeds to the next step.
+
+```kotlin
+val numbersSequence = sequenceOf("four", "three", "two", "one")
+
+val numbers = listOf("one", "two", "three", "four")
+val numbersSequence = numbers.asSequence() 
+
+val oddNumbers = generateSequence(1) { it + 2 } // `it` is the previous element
+println(oddNumbers.take(5).toList()) // [1, 3, 5, 7, 9]
+```
+
+To create a finite sequence, provide a function that returns null after the last element you need:
+```kotlin
+val oddNumbersLessThan10 = generateSequence(1) { if (it < 10) it + 2 else null }
+println(oddNumbersLessThan10.count())  // 6
+```
+```kotlin
+val oddNumbers = sequence {
+    yield(1)
+    yieldAll(listOf(3, 5))
+    yieldAll(generateSequence(7) { it + 2 })
+}
+println(oddNumbers.take(5).toList()) // [1, 3, 5, 7, 9]
+```
+
+### Constructing Collections
+```kotlin
+val empty = emptyList<String>()
+```
+```kotlin
+val doubled = List(3, { it * 2 })
+```
+```kotlin
+val linkedList = LinkedList<String>(listOf("one", "two", "three"))
+```
+```kotlin
+val sourceList = mutableListOf(1, 2, 3)
+val copyList = sourceList.toMutableList()
+val readOnlyCopyList = sourceList.toList()
+sourceList.add(4)
+println("Copy size: ${copyList.size}")   
+
+//readOnlyCopyList.add(4)             // compilation error
+println("Read-only copy size: ${readOnlyCopyList.size}")
+```
+
+### Collection Operations
+
+#### Mapping
+```kotlin
+val numbers = setOf(1, 2, 3)
+println(numbers.map { it * 3 })  // [3, 6, 9]
+println(numbers.mapIndexed { idx, value -> value * idx })  // [0, 2, 6]
+```
+
+#### Zipping
+Zipping transformation is building pairs from elements with the same positions in both collections. 
+
+```kotlin
+val colors = listOf("red", "brown", "grey")
+val animals = listOf("fox", "bear")
+println(colors.zip(animals))  
+// [(red, fox), (brown, bear)]
+```
+
+#### Association
+Association transformations allow building maps from the collection elements and certain values associated with them.
+
+```kotlin
+val numbers = listOf("one", "two", "three", "four")
+println(numbers.associateWith { it.length })
+// {one=3, two=3, three=5, four=4}
+```
+
+#### Flattening
+`flatten`:
+```kotlin
+val numberSets = listOf(setOf(1, 2, 3), setOf(4, 5))
+println(numberSets.flatten())  // [1, 2, 3, 4, 5]
+```
+`flatMap`:
+```kotlin
+val containers = listOf(
+    StringContainer(listOf("one", "two", "three")),
+    StringContainer(listOf("four", "five"))
+)
+println(containers.flatMap { it.values })
+// [one, two, three, four, five]
+```
 ## Compilation and Packaging
 ```sh
 kotlinc hello.kt -include-runtime -d hello.jar
