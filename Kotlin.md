@@ -1006,6 +1006,58 @@ println("Copy size: ${copyList.size}")
 println("Read-only copy size: ${readOnlyCopyList.size}")
 ```
 
+#### `plus` and `minus`
+```kotlin
+val numbers = listOf(1, 2, 3)
+
+val plusList = numbers + 4    // [1, 2, 3, 4]
+val minusList1 = numbers - listOf(1, 3)  // [2]
+val minusList2 = numbers - 3  // [1, 2]
+```
+
+### Retrieving Single Elements
+```kotlin
+val numbers = listOf("one", "two", "three")
+
+numbers.elementAt(2)          // three
+numbers.elementAtOrNull(9)    // null
+numbers.elementAtOrElse(9) {  // value for 9 undefined
+    index -> "value for $index undefined"}
+
+numbers.first()  // one
+numbers.last()   // three
+numbers.first { it.startsWith("t") }  // two
+numbers.last { it.startsWith("t") }   // three
+numbers.firstOrNull { it.length > 9 } // null
+
+numbers.find { it.startsWith("t") }      // two
+numbers.findLast { it.startsWith("t") }  // three
+
+numbers.random() // one or two or three
+
+numbers.contains("four")  // false
+"zero" in numbers         // false
+
+numbers.containsAll(listOf("four", "two")) // false
+numbers.containsAll(listOf("one", "zero")) // false
+
+numbers.isEmpty()    // false
+numbers.isNotEmpty() // true
+```
+
+#### Checking existence
+```kotlin
+println(numbers.contains("four"))
+println("zero" in numbers)
+
+println(numbers.containsAll(listOf("four", "two")))
+println(numbers.containsAll(listOf("one", "zero")))
+```
+```kotlin
+println(numbers.isEmpty())
+println(numbers.isNotEmpty())
+```
+
 ### Collection Operations
 
 #### Mapping
@@ -1048,6 +1100,94 @@ val containers = listOf(
 )
 println(containers.flatMap { it.values })
 // [one, two, three, four, five]
+```
+
+#### Filtering
+```kotlin
+val numbers = listOf("one", "two", "three", "four")  
+val longerThan3 = numbers.filter { it.length > 3 }
+println(longerThan3) // [three, four]
+
+val numbersMap = mapOf("key1" to 1, "key2" to 2, "key11" to 11)
+val filteredMap = numbersMap.filter { (key, value) -> key.endsWith("1") }
+println(filteredMap) // {key1=1, key11=11}
+```
+```kotlin
+val numbers = listOf("one", "two", "three", "four")
+
+val filteredIdx = numbers.filterIndexed { 
+   index, s -> index != 0 && s.length < 5 }
+// [two, four]
+
+val filteredNot = numbers.filterNot { it.length <= 3 }
+// [three, four]
+```
+```kotlin
+val numbers = listOf(null, "one", "two", null)
+numbers.filterNotNull().forEach {
+    println(it.length)   // length is unavailable for nullable Strings
+}
+```
+
+#### Partitioning
+```kotlin
+val numbers = listOf("one", "two", "three", "four")
+val (match, rest) = numbers.partition { it.length > 3 }
+
+println(match)  // [three, four]
+println(rest)   // [one, two]
+```
+
+#### Testing predicates
+```kotlin
+val numbers = listOf("one", "two", "three", "four")
+
+numbers.any { it.endsWith("e") }  // true
+numbers.none { it.endsWith("a") } // true
+numbers.all { it.endsWith("e") }  // false
+
+emptyList<Int>().all { it > 5 }   // true, vacuous truth
+```
+
+#### Grouping
+```kotlin
+val numbers = listOf("one", "two", "three", "four", "five")
+
+numbers.groupBy { it.first().toUpperCase() }
+// {O=[one], T=[two, three], F=[four, five]}
+
+numbers.groupBy(keySelector = { it.first() }, 
+                valueTransform = { it.toUpperCase() })
+// {o=[ONE], t=[TWO, THREE], f=[FOUR, FIVE]}
+```
+
+#### Slicing
+```kotlin
+val numbers = listOf(1, 2, 3, 4, 5, 6)
+
+numbers.slice(1..3)            // [2, 3, 4]
+numbers.slice(0..4 step 2)     // [1, 3, 5]
+numbers.slice(setOf(3, 5, 0))  // [4, 6, 1]
+```
+
+#### Take and drop
+```kotlin
+val numbers = listOf(1, 2, 3, 4, 5, 6)
+
+numbers.take(3)      // [1, 2, 3]
+numbers.takeLast(3)  // [4, 5, 6]
+numbers.drop(1)      // [2, 3, 4, 5, 6]
+numbers.dropLast(5)  // [1]
+```
+
+#### Chunked and Windowed
+- Chunked - to break a collection onto parts of a given size.
+- Windowed - to retrieve all possible ranges of the collection elements of a given size.
+```kotlin
+val numbers = (1..5).toList()
+
+numbers.chunked(2)  // [[1, 2], [3, 4], [5]]
+numbers.windowed(2) // [[1, 2], [2, 3], [3, 4], [4, 5]]
 ```
 
 ## Compilation and Packaging
