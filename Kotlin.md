@@ -1242,6 +1242,71 @@ numbers.reduce { sum, element -> sum + element }  // 6
 numbers.fold(1) { sum, element -> sum + element } // 7
 ```
 
+## Coroutines
+Coroutines are light-weight threads.
+
+```kotlin
+import kotlinx.coroutines.*
+
+fun main() {
+    GlobalScope.launch { // launch a new coroutine in background and continue
+        delay(1000L) // non-blocking delay for 1 second (default time unit is ms)
+        println("World!") // print after delay
+    }
+    println("Hello,") // main thread continues while coroutine is delayed
+    Thread.sleep(2000L) // block main thread for 2 seconds to keep JVM alive
+}
+```
+
+### Waiting for a job
+```kotlin
+val job = GlobalScope.launch { // launch a new coroutine
+    delay(1000L)
+    println("World!")
+}
+println("Hello,")
+job.join() // wait until child coroutine completes
+```
+
+### Cancellation
+```kotlin
+val job = launch {
+    repeat(1000) { i ->
+        println("job: I'm sleeping $i ...")
+        delay(500L)
+    }
+}
+delay(1300L) // delay a bit
+println("main: I'm tired of waiting!")
+job.cancel() // cancels the job
+job.join() // waits for job's completion 
+// or job.cancelAndJoin()
+println("main: Now I can quit.")
+``
+
+### Timeout
+```kotlin
+withTimeout(1300L) {
+    repeat(1000) { i ->
+        println("I'm sleeping $i ...")
+        delay(500L)
+    }
+}
+```
+
+### Suspending Functions
+```kotlin
+suspend fun doSomethingOne(): Int {
+    delay(1000L)
+    return 13
+}
+suspend fun doSomethingTwo(): Int {
+    delay(1000L) 
+    return 29
+}
+
+
+
 ## Compilation and Packaging
 ```sh
 kotlinc hello.kt -include-runtime -d hello.jar
