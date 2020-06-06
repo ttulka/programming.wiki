@@ -1014,6 +1014,13 @@ val plusList = numbers + 4    // [1, 2, 3, 4]
 val minusList1 = numbers - listOf(1, 3)  // [2]
 val minusList2 = numbers - 3  // [1, 2]
 ```
+```kotlin
+val numbersMap = mapOf("one" to 1, "two" to 2, "three" to 3)
+
+numbersMap + Pair("four", 4)  // {one=1, two=2, three=3, four=4}
+numbersMap - "one"                  // {two=2, three=3}
+numbersMap - listOf("two", "four")  // {one=1, three=3}
+```
 
 ### Retrieving Single Elements
 ```kotlin
@@ -1056,6 +1063,29 @@ println(numbers.containsAll(listOf("one", "zero")))
 ```kotlin
 println(numbers.isEmpty())
 println(numbers.isNotEmpty())
+```
+
+### Ordering
+```kotlin
+class Version(val version: Int) : Comparable<Version> {
+    override fun compareTo(other: Version): Int = 
+        when {
+            other.version > this.version -> -1
+            other.version < this.version -> 1
+            else                         -> 0
+        }
+}
+val v1 = Version(1)
+val v2 = Version(2)
+
+println(v1 > v2)  // false
+println(v1 <= v2) // true
+
+val list1 = listOf(v1, v2)
+val list2 = listOf(v2, v1)
+    
+println(list1 == list2)	         // false
+println(list1 == list2.sorted()) // true
 ```
 
 ### Collection Operations
@@ -1188,6 +1218,28 @@ val numbers = (1..5).toList()
 
 numbers.chunked(2)  // [[1, 2], [3, 4], [5]]
 numbers.windowed(2) // [[1, 2], [2, 3], [3, 4], [4, 5]]
+```
+
+#### Aggregating
+- `min`, `max`, `average`, `sum`, `count`.
+- `minBy`, `maxBy` take a selector function.
+- `minWith`, `maxWith` take a Comparator.
+- `sumBy`, `sumByDouble` apply functions that return Int / Double.
+
+```kotlin
+val numbers = listOf(1, 2, 3)
+
+println(numbers.sumBy { it * 2 })  // 12
+println(numbers.sumByDouble { it.toDouble() / 2 })  // 3
+```
+
+- `reduce`, `fold` (takes an initial value)
+
+```kotlin
+val numbers = listOf(1, 2, 3)
+
+numbers.reduce { sum, element -> sum + element }  // 6
+numbers.fold(1) { sum, element -> sum + element } // 7
 ```
 
 ## Compilation and Packaging
