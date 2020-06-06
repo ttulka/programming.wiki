@@ -1305,7 +1305,210 @@ suspend fun doSomethingTwo(): Int {
     return 29
 }
 
+val time = measureTimeMillis {
+    val one = doSomethingOne()
+    val two = doSomethingTwo()
+    println("The answer is ${one + two}")
+}
+println("Completed in $time ms")
+// The answer is 42
+// Completed in 2013 ms
 
+val time = measureTimeMillis {
+    val one = async { doSomethingOne() }
+    val two = async { doSomethingTwo() }
+    println("The answer is ${one.await() + two.await()}")
+}
+println("Completed in $time ms")
+// The answer is 42
+// Completed in 1017 ms
+```
+
+### Async-style functions
+Async functions are not suspending functions. 
+- They can be used from anywhere. 
+- Their use always implies asynchronous (here meaning concurrent) execution.
+
+```kotlin
+// The result type is Deferred<Int>
+fun somethingOneAsync() = GlobalScope.async {
+    doSomethingOne()
+}
+// The result type is Deferred<Int>
+fun somethingTwoAsync() = GlobalScope.async {
+    doSomethingTwo()
+}
+
+// note that we don't have `runBlocking` to the right of `main` in this example
+fun main() {
+    val time = measureTimeMillis {
+        // we can initiate async actions outside of a coroutine
+        val one = somethingOneAsync()
+        val two = somethingTwoAsync()
+        // but waiting for a result must involve either suspending or blocking.
+        // here we use `runBlocking { ... }` to block the main thread while waiting for the result
+        runBlocking {
+            println("The answer is ${one.await() + two.await()}")
+        }
+    }
+    println("Completed in $time ms")
+}
+// The answer is 42
+// Completed in 1120 ms
+```
+
+### Dispatchers and threads
+Dispatcher determines what thread or threads the corresponding coroutine uses for its execution.
+```kotlin
+launch { // context of the parent, main runBlocking coroutine
+    println("main runBlocking      : I'm working in thread ${Thread.currentThread().name}")
+}
+launch(Dispatchers.Unconfined) { // not confined -- will work with main thread
+    println("Unconfined            : I'm working in thread ${Thread.currentThread().name}")
+}
+launch(Dispatchers.Default) { // will get dispatched to DefaultDispatcher 
+    println("Default               : I'm working in thread ${Thread.currentThread().name}")
+}
+launch(newSingleThreadContext("MyOwnThread")) { // will get its own new thread
+    println("newSingleThreadContext: I'm working in thread ${Thread.currentThread().name}")
+}
+// Unconfined            : I'm working in thread main @coroutine#3
+// Default               : I'm working in thread DefaultDispatcher-worker-1 @coroutine#4
+// newSingleThreadContext: I'm working in thread MyOwnThread @coroutine#5
+// main runBlocking      : I'm working in thread main @coroutine#2
+```
+When `launch { ... }` is used without parameters, it inherits the context (and thus dispatcher) from the CoroutineScope it is being launched from.
+
+### Flows
+To represent the stream of values that are being asynchronously computed.
+
+```kotlin
+fun foo(): Flow<Int> = flow { // flow builder
+    for (i in 1..3) {
+        delay(100) // pretend we are doing something useful here
+        emit(i) // emit next value
+    }
+}
+fun main() = runBlocking<Unit> {
+    // Collect the flow
+    foo().collect { value -> println(value) } 
+}
+```
+Flows are cold streams similar to sequences — the code inside a flow builder does not run until the flow is collected.
+
+### Channels
+Channels provide a way to transfer a stream of values.
+
+```kotlin
+val channel = Channel<Int>()
+launch {
+    // this might be heavy CPU-consuming computation or async logic, we'll just send five squares
+    for (x in 1..3) channel.send(x * x)
+}
+// here we print five received integers:
+repeat(3) { println(channel.receive()) }
+println("Done!")
+// 1
+// 4
+// 9
+// Done!
+```
+```kotlin
+val channel = Channel<Int>()
+launch {
+    for (x in 1..3) channel.send(x * x)
+    channel.close() // we're done sending
+}
+// here we print received values using `for` loop (until the channel is closed)
+for (y in channel) println(y)
+println("Done!")
+// 1
+// 4
+// 9
+// Done!
+```
+
+#### Pipelines
+A pipeline is a pattern where one coroutine is producing, possibly infinite, stream of values, and another coroutine or coroutines are consuming that stream, doing some processing, and producing some other results.
+```kotlin
+fun CoroutineScope.produceNumbers() = produce<Int> {
+    var x = 1
+    while (true) send(x++) // infinite stream of integers starting from 1
+}
+fun CoroutineScope.square(numbers: ReceiveChannel<Int>): ReceiveChannel<Int> = produce {
+    for (x in numbers) send(x * x)
+}
+val numbers = produceNumbers() // produces integers from 1 and on
+val squares = square(numbers) // squares integers
+repeat(3) {
+    println(squares.receive()) // print first five
+}
+println("Done!") // we are done
+coroutineContext.cancelChildren() // cancel children coroutines
+// 1
+// 4
+// 9
+// Done!
+```
+
+### Actors
+An actor is an entity made up of a combination of a coroutine, the state that is confined and encapsulated into this coroutine, and a channel to communicate with other coroutines.
+
+```kotlin
+// Message types for counterActor
+sealed class CounterMsg
+object IncCounter : CounterMsg() // one-way message to increment counter
+class GetCounter(val response: CompletableDeferred<Int>) : CounterMsg() // a request with reply
+
+// This function launches a new counter actor
+fun CoroutineScope.counterActor() = actor<CounterMsg> {
+    var counter = 0 // actor state
+    for (msg in channel) { // iterate over incoming messages
+        when (msg) {
+            is IncCounter -> counter++
+            is GetCounter -> msg.response.complete(counter)
+        }
+    }
+}
+
+fun main() = runBlocking<Unit> {
+    val counter = counterActor() // create the actor
+    withContext(Dispatchers.Default) {
+        massiveRun {
+            counter.send(IncCounter)
+        }
+    }
+    // send a message to get a counter value from an actor
+    val response = CompletableDeferred<Int>()
+    counter.send(GetCounter(response))
+    println("Counter = ${response.await()}")
+    counter.close() // shutdown the actor
+}
+// Completed 100000 actions in 973 ms
+// Counter = 100000
+```
+
+### Select Expression
+Select expression makes it possible to await multiple suspending functions simultaneously and select the first one that becomes available.
+
+```kotlin
+suspend fun selectFizzBuzz(fizz: ReceiveChannel<String>, buzz: ReceiveChannel<String>) {
+    select<Unit> { // <Unit> means that this select expression does not produce any result 
+        fizz.onReceive { value ->  // this is the first select clause
+            println("fizz -> '$value'")
+        }
+        buzz.onReceive { value ->  // this is the second select clause
+            println("buzz -> '$value'")
+        }
+    }
+}
+val fizz = fizz()
+val buzz = buzz()
+repeat(7) {
+    selectFizzBuzz(fizz, buzz)
+}
+coroutineContext.cancelChildren() // cancel fizz & buzz coroutines
+```
 
 ## Compilation and Packaging
 ```sh
