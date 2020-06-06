@@ -30,6 +30,17 @@ var a = 1
 var b = 2
 a = b.also { b = a }
 ```
+Destructuring:
+```kotlin
+val (name, age) = person
+
+for ((key, value) in map) {
+}
+```
+Underscore for unused variables:
+```kotlin
+val (_, status) = getResult()
+```
 
 ### Functions
 ```kotlin
@@ -126,6 +137,135 @@ Overhead can be eliminated by inlining the lambda expressions.
 - Inlining may cause the generated code to grow.
 ```kotlin
 inline fun <T> lock(lock: Lock, body: () -> T): T { ... }
+```
+
+#### Scope Functions
+To execute a block of code within the context of an object.
+- `let`, `run`, `with`, `apply`, and `also`.
+- `let` and `` use `it` as available context object argument.
+- `apply` and `also` return the context object.
+- `let`, `run`, and `with` return the lambda result.
+
+```kotlin
+val numbers = mutableListOf("one", "two", "three")
+val countEndsWithE = numbers.run { 
+    add("four")
+    add("five")
+    count { it.endsWith("e") }
+}
+println("There are $countEndsWithE elements that end with e.")
+```
+```kotlin
+val numbers = mutableListOf("one", "two", "three")
+with(numbers) {
+    val firstItem = first()
+    val lastItem = last()        
+    println("First item: $firstItem, last item: $lastItem")
+}
+```
+
+##### `let`
+- can be used to invoke one or more functions on results of call chains.
+- is often used for executing a code block only with non-null values.
+```kotlin
+val str: String? = "Hello"   
+//processNonNullString(str)  // compilation error: str can be null
+val length = str?.let { 
+    println("let() called on $it")        
+    processNonNullString(it) // OK: 'it' is not null inside '?.let { }'
+    it.length
+}
+```
+
+##### `with`
+- recommended for calling functions on the context object without providing the lambda result. 
+- or as a helper object whose properties or functions will be used for calculating a value.
+- can be read as “with this object, do the following.”
+```kotlin
+val numbers = mutableListOf("one", "two", "three")
+val firstAndLast = with(numbers) {
+    "The first element is ${first()}," +
+    " the last element is ${last()}"
+}
+println(firstAndLast)
+```
+
+##### `run`
+- useful when your lambda contains both the object initialization and the computation of the return value.
+- lets you execute a block of several statements where an expression is required.
+```kotlin
+val hexNumberRegex = run {
+    val digits = "0-9"
+    val hexDigits = "A-Fa-f"
+    val sign = "+-"
+
+    Regex("[$sign]?[$digits$hexDigits]+")
+}
+for (match in hexNumberRegex.findAll("+1234 -FFFF not-a-number")) {
+    println(match.value)
+}
+// +1234
+// -FFFF
+// -a
+// be
+```
+
+##### `apply`
+- for code blocks that don't return a value and mainly operate on the members of the receiver object. 
+- common case is the object configuration.
+- can be read as “apply the following assignments to the object.”
+```kotlin
+val adam = Person("Adam").apply {
+    age = 32
+    city = "London"        
+}
+```
+
+##### `also`
+-  for performing some actions that take the context object as an argument.
+- for actions that need a reference rather to the object than to its properties and functions, or when you don't want to shadow this reference from an outer scope.
+- can read it as “and also do the following with the object.”
+```kotlin
+val numbers = mutableListOf("one", "two", "three")
+numbers
+    .also { println("The list elements before adding new one: $it") }
+    .add("four")
+```
+
+##### `takeIf and takeUnless`
+These functions let you embed checks of the object state in call chains.
+- `takeIf` returns this object if it matches the predicate. 
+- `takeUnless` returns the object if it doesn't match the predicate and null if it does.
+```kotlin
+val number = Random.nextInt(100)
+
+val evenOrNull = number.takeIf { it % 2 == 0 }
+val oddOrNull = number.takeUnless { it % 2 == 0 }
+```
+
+### Operator overloading
+https://kotlinlang.org/docs/reference/operator-overloading.html
+
+| Expression | Translated to    |
+| ---------- | ---------------- |
+| `+a`       | `a.unaryPlus()`  |
+| `-a`       | `a.unaryMinus()` |
+| `!a`       | `a.not()`        |
+| `a++       | `a.inc()`        |
+| `a--`      | `a.dec()`        |
+| `a + b`    | `a.plus(b)`      |
+| `a - b`    | `a.minus(b)`     |
+
+```kotlin
+data class Point(val x: Int, val y: Int)
+
+operator fun Point.unaryMinus() = Point(-x, -y)
+
+val point = Point(10, 20)
+
+fun main() {
+   println(-point)  // prints "Point(x=-10, y=-20)"
+}
 ```
 
 ### Imports
@@ -1558,3 +1698,4 @@ kotlin -classpath hello.jar HelloKt
 ## References
 - https://kotlinlang.org/docs/reference
 - https://kotlinlang.org/docs/reference/idioms.html
+- https://kotlinlang.org/docs/reference/grammar.html
