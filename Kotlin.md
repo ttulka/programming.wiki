@@ -237,7 +237,7 @@ print(sum)
 ```
 
 #### Inline Functions
-Overhead can be eliminated by inlining the lambda expressions.
+Overhead can be eliminated by inlining the lambda expressions. Inlining means the body is copied into the bytecode instead of making a call.
 - Inlining may cause the generated code to grow.
 ```kotlin
 inline fun <T> lock(lock: Lock, body: () -> T): T { ... }
@@ -584,6 +584,8 @@ fun maxOf(a: Int, b: Int) = if (a > b) a else b
 fun describe(obj: Any): String =
     when (obj) {
         1          -> "One"
+        2, 3       -> "Two or Three"
+        in 10..99  -> "Between 10 and 99"
         "Hello"    -> "Greeting"
         is Long    -> "Long"
         !is String -> "Not a string"
@@ -599,6 +601,15 @@ when {
 ```
 
 #### Ranges
+```kotlin
+val r1 = 1..5
+val r2 = 'a'..'z'
+val r3 = "ABC".."XYZ"
+
+3 in r1     // true
+'c' in r2   // true
+"DFC" in r3 // true
+```
 Check if a number is within a range using in operator:
 ```kotlin
 val x = 10
@@ -791,7 +802,7 @@ class FilledRectangle : Rectangle() {
 }
 ```
 Inside an inner class, accessing the superclass of the outer class is done with the `super` keyword qualified with the outer class name: `super@Outer`:
-```
+```kotlin
 class FilledRectangle: Rectangle() {
     fun draw() { /* ... */ }
     val borderColor: String get() = "black"
@@ -950,11 +961,12 @@ if (something is Employee) {
 
 #### Companion Objects
 ```kotlin
-class MyClass {
-    companion object Factory {
+class MyClass private constructor() {
+    companion object Factory { /* name is optional */
         fun create(): MyClass = MyClass()
     }
 }
+//val instance = MyClass() // Error, private constructor
 val instance = MyClass.create()
 ```
 ```kotlin
@@ -967,6 +979,7 @@ class MyClass {
     }
 }
 val f: Factory<MyClass> = MyClass
+val instance = f.create()
 ```
 
 ### Interfaces
@@ -1123,10 +1136,21 @@ fun foo() {
 }
 ```
 
-#### Singletons
+#### Singletons and Anonymous Instances
 ```kotlin
 object Resource {
     val name = "Name"
+    fun printName() = println("Resource $name")
+}
+Resource.name
+Resource.printName()
+```
+```kotlin
+interface MyInterface
+
+fun myfun(o: MyInterface) {}
+
+myfun(object: MyInterface {}) // anonymous instance of MyInterface
 }
 ```
 
@@ -1151,7 +1175,19 @@ fun main() {
 ### Exceptions
 Only unchecked exceptions exist in Kotlin.
 
-Try with resources:
+```kotlin
+fun getNumber(str: String): Int {
+    return try {
+        Integer.parseInt(str)
+    } catch (e: NumberFormatException) {
+        -1
+    } finally {
+        println("We're done.")
+    }
+}
+```
+
+#### Try with resources
 ```kotlin
 val stream = Files.newInputStream(Paths.get("/some/file.txt"))
 stream.buffered().reader().use { reader ->
@@ -1800,6 +1836,7 @@ kotlin -classpath hello.jar HelloKt
 ```
 
 ## References
+- https://play.kotlinlang.org
 - https://kotlinlang.org/docs/reference
 - https://kotlinlang.org/docs/reference/idioms.html
 - https://kotlinlang.org/docs/reference/grammar.html
