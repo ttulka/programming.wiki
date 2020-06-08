@@ -16,6 +16,7 @@
       - [apply](#apply)
       - [also](#also)
       - [`takeIf` and `takeUnless`](#takeif-and-takeunless)
+  - [Lambdas](#lambdas)
   - [Operator overloading](#operator-overloading)
   - [Imports](#imports)
     - [Default Imports](#default-imports)
@@ -345,6 +346,43 @@ val number = Random.nextInt(100)
 
 val evenOrNull = number.takeIf { it % 2 == 0 }
 val oddOrNull = number.takeUnless { it % 2 == 0 }
+```
+
+### Lambdas
+One can move lambdas out of the parenthesis if the lambda is the last parameter:
+```kotlin
+run { println("I'm in a lambda") }
+// is a shortcut for: run({ println("I'm in a lambda") })
+```
+If a lambda has only one parameter, `it` can be used instead:
+```kotlin
+val lambda: (Int) -> String = { "Value: $it" }
+// is a shortcut for: val lambda: (Int) -> String = { v -> "Value: $v" }
+```
+
+```kotlin
+typealias IntToString = (Int) -> String
+
+val lambda1: IntToString = { i -> "$i" }
+val lambda2: IntToString = { "$it" }
+val lambda3: IntToString = Int::toString  // callable reference to an existing declaration
+val lambda4: IntToString = fun (i) = "$i"
+```
+```kotlin
+interface IntToString: (Int) -> String
+
+val lambda1: IntToString = object: IntToString { 
+    override operator fun invoke(i: Int) = "$i"
+}
+val lambda2: (Int) -> String = object: IntToString { 
+    override operator fun invoke(i: Int) = "$i"
+}
+```
+```kotlin
+class IntToString: (Int) -> String {
+    override operator fun invoke(i: Int): String = "$i"
+}
+val lambda: (Int) -> String = IntToString()
 ```
 
 ### Operator overloading
