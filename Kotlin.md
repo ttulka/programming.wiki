@@ -100,7 +100,7 @@
     - [Pipelines](#pipelines)
   - [Actors](#actors)
   - [Select Expression](#select-expression)
-- [I/O](#i-o)
+- [I/O](#io)
 - [Compilation and Packaging](#compilation-and-packaging)
   - [Maven](#maven)
 - [References](#references)
