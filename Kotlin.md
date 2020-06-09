@@ -100,6 +100,7 @@
     - [Pipelines](#pipelines)
   - [Actors](#actors)
   - [Select Expression](#select-expression)
+- [I/O](#i-o)
 - [Compilation and Packaging](#compilation-and-packaging)
   - [Maven](#maven)
 - [References](#references)
@@ -1918,6 +1919,14 @@ repeat(7) {
     selectFizzBuzz(fizz, buzz)
 }
 coroutineContext.cancelChildren() // cancel fizz & buzz coroutines
+```
+
+## I/O
+`use` close the closable automatically:
+```kotlin
+Files.newBufferedReader(path).use {
+    it.read()
+}
 ```
 
 ## Compilation and Packaging
