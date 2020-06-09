@@ -58,6 +58,7 @@
   - [Sealed Classes](#sealed-classes)
   - [Generics](#generics)
     - [Declaration-site variance](#declaration-site-variance)
+    - [Reified parameters](#reified-parameters)
   - [Enum Classes](#enum-classes)
   - [Object Expressions](#object-expressions)
     - [Singletons](#singletons)
@@ -1162,11 +1163,48 @@ val box: Box<Int> = Box<Int>(1)
 // or
 val box = Box(1)
 ```
+```kotlin
+val list: ArrayList<Int> = arrayListOf(1, 2, 3)
+
+// List is covariant: List<out E>
+val li2: List<Int> = list
+val li3: List<Number> = list
+val li4: List<Any> = list
+val li5: List<*> = list
+
+// ArrayList is invariant, not covariant
+//val li6: ArrayList<Number> = list  // Error
+```
+```kotlin
+fun <T> processList(list: List<T>) { } 
+// equivalent to
+fun <T: Any?> processList(list: List<T>) { } 
+
+// only non-nullable values:
+fun <T: Any> processList(list: List<T>) { } 
+
+fun <T: String> upperList(list: List<T>) =
+    list.map { it.toUpperCase() }
+
+fun <T> appendList(list: List<T>)
+	where T: CharSequence, T: Appendable =
+    list.map { it.append(",") }
+```
+
+#### Reified parameters
+- As JVM removes generics in the runtime, one cannot check generic type `T`.
+- In Kotlin this is possible with `inline` function and `reified` parameters:
+```kotlin
+inline fun <reified T> getElementOfType(list: List<Any>): List<T> =
+    list.filter { it is T } as List<T>
+
+val integers: List<Int> = getElementOfType(listOf("abc", 1, true, 5)) // [1, 5]
+```
 
 #### Declaration-site variance
 ```kotlin
-interface Source<out T> {
-    fun nextT(): T
+interface Source<out T> {  // covariance, T can be only used as return type
+    fun nextT(): T         // we can only read, not write
 }
 fun demo(strs: Source<String>) {
     val objects: Source<Any> = strs // This is OK, since T is an out-parameter
@@ -1174,8 +1212,8 @@ fun demo(strs: Source<String>) {
 }
 ```
 ```kotlin
-interface Comparable<in T> {
-    operator fun compareTo(other: T): Int
+interface Comparable<in T> {  // contravariance, T can be only used as parameter type
+    operator fun compareTo(other: T): Int  // we can only write, not read
 }
 fun demo(x: Comparable<Number>) {
     x.compareTo(1.0) // 1.0 has type Double, which is a subtype of Number
@@ -1330,6 +1368,8 @@ Sequences offer the same functions as `Iterable` but implement another approach 
 - Multi-step processing of sequences is executed lazily when possible.
 - Performs all the processing steps one-by-one for every single element.
   - Iterable completes each step for the whole collection and then proceeds to the next step.
+- Similar to Stream in Java.
+- Itermediate and terminal operations.
 
 ```kotlin
 val numbersSequence = sequenceOf("four", "three", "two", "one")
