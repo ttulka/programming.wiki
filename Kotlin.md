@@ -247,7 +247,7 @@ inline fun <T> lock(lock: Lock, body: () -> T): T { ... }
 #### Scope Functions
 To execute a block of code within the context of an object.
 - `let`, `run`, `with`, `apply`, and `also`.
-- `let` and `` use `it` as available context object argument.
+- `let` and `run` use `it` as available context object argument.
 - `apply` and `also` return the context object.
 - `let`, `run`, and `with` return the lambda result.
 
@@ -383,6 +383,58 @@ class IntToString: (Int) -> String {
     override operator fun invoke(i: Int): String = "$i"
 }
 val lambda: (Int) -> String = IntToString()
+```
+
+#### Lambdas with receivers
+```kotlin
+fun countTo100(): String {
+    val sb = StringBuilder()
+    return with(sb) {
+         for (i in 1..100) {
+             append(i)
+             append(", ")
+         }
+         toString()  // last expression is returned
+    }
+}
+// or even:
+fun countTo100() =
+    with(StringBuilder()) {
+         for (i in 1..100) {
+             append(i)
+             append(", ")
+         }
+         toString()
+    }
+// or:
+fun countTo100() =
+    StringBuilder().apply {
+         for (i in 1..100) {
+             append(i)
+             append(", ")
+         }         
+    }.toString()
+```
+
+#### Local returns with labels
+```kotlin
+fun findByName(people: List<Person>, name: String) {
+    people.forEach myReturnLabel@ {
+        if (it.name == name) {
+            println("Person $name found.")
+            return@myReturnLabel  // otherwise the whole function would return
+        }
+    }
+    println("Finding a person finished.")
+}
+```
+```kotlin
+"Some string".apply somestr@ {
+    "Other string".apply {
+        println(this.toUpperCase())  // OTHER STRING
+        println(this@somestr.toUpperCase())  // SOME STRING
+    }
+}
 ```
 
 ### Operator overloading
