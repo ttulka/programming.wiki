@@ -355,6 +355,7 @@ One can move lambdas out of the parenthesis if the lambda is the last parameter:
 ```kotlin
 run { println("I'm in a lambda") }
 // is a shortcut for: run({ println("I'm in a lambda") })
+// or { println("I'm in a lambda") }()
 ```
 If a lambda has only one parameter, `it` can be used instead:
 ```kotlin
