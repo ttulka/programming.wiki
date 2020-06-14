@@ -1344,3 +1344,4 @@ asyncFuncPromise1()
 - Equality Coercion Table: https://dorey.github.io/JavaScript-Equality-Table/
 - [JavaScript Visualized Serie](https://dev.to/lydiahallie/javascript-visualized-event-loop-3dif)
 - [Can (a== 1 && a ==2 && a==3) ever evaluate to true?](https://stackoverflow.com/questions/48270127/can-a-1-a-2-a-3-ever-evaluate-to-true)
+- https://medium.com/@cramforce/designing-very-large-javascript-applications-6e013a3291a3
