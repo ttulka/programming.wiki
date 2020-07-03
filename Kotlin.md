@@ -1238,6 +1238,8 @@ fun demo(x: Comparable<Number>) {
 }
 ```
 
+Use-site variance declarations in Kotlin correspond directly to Java bounded wildcards. `MutableList<out T>` means the same as `MutableList<? extends T>` and `MutableList<in T>` corresponds to `MutableList<? super T>`.
+
 ### Enum Classes
 ```kotlin
 enum class Direction {
