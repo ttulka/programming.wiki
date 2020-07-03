@@ -125,12 +125,15 @@ c = 3       // deferred assignment
 var x = 5 // `Int` type is inferred
 x += 1
 ```
+
 Lazy property:
 ```kotlin
 val p: String by lazy {
     // compute the string
 }
 ```
+The `lazy` function return an object that has a method called `getValue` with the proper signature, so you can use it together with the `by` keyword to create a delegated property. The argument of `lazy` is a lambda that is calls to initialize the value. The `lazy` function is thread-safe by default.
+
 Swapping two variables:
 ```kotlin
 var a = 1
@@ -514,6 +517,8 @@ val myBoolean = true
 - `Any` is basis for `toString()`, `hashCode()` and `equals()` (`==`)
 - `Unit` is a singleton object as void for functions returning nothing.
 - `Nothing` is a subclass of any class. For infinite loops, etc.
+
+Terms *type* and *class* are not equivalent. For example, a class can be used to declare a nullable type: `var x: Int?`, that means each Kotlin class can be used to construct at least two types.
 
 #### Automatic Casts
 If an immutable local variable or property is checked for a specific type, there's no need to cast it explicitly:
@@ -1156,6 +1161,10 @@ fun eval(expr: Expr): Double = when(expr) {
 }
 ```
 
+Marking a superclass with the `sealed` modifier restricts creating subclasses. All the direct subclasses must be nested in the superclass.
+
+If you handle all subclasses of a `sealed` class in a `when` expression, you don't need to provide the default branch.
+
 ### Generics
 ```kotlin
 class Box<T>(t: T) {
@@ -1204,6 +1213,9 @@ val integers: List<Int> = getElementOfType(listOf("abc", 1, true, 5)) // [1, 5]
 ```
 
 #### Declaration-site variance
+A generic class, eg. `MutableList`, is called *invariant* on the type parameter if, for any two different types `A` and `B`, `MutableList<A>` isn't a subtype of `MutableList<B>`. In Java, all classes are invariant.
+
+A *covariant* class is a generic class (eg. `Producer<T>`) for which holds: `Producer<A>` is a subtype of `Producer<B>` if `A` is a subtype of `B`, subtyping is preserved. For example, `Producer<Cat>` is a subtype of `Producer<Animal>`.
 ```kotlin
 interface Source<out T> {  // covariance, T can be only used as return type
     fun nextT(): T         // we can only read, not write
@@ -1213,6 +1225,8 @@ fun demo(strs: Source<String>) {
     // ...
 }
 ```
+
+A class that is *contravariant* on the type parameter is a generic class (eg. `Consumer<T>`) for which holds: `Consumer<A>` is a subtype of `Consumer<B>` if `B` is a subtype of `A`, subtyping is reversed. For example, `Consumer<Animal>` is a subtype of `Consumer<Cat>`.
 ```kotlin
 interface Comparable<in T> {  // contravariance, T can be only used as parameter type
     operator fun compareTo(other: T): Int  // we can only write, not read
