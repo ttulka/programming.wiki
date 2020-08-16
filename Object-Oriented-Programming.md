@@ -64,6 +64,8 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 - If decomposition is based on a "natural" partitioning of the domain, the resultant models and software components will be simpler to implement. If, instead, decomposition is based "artificial", or computer-derived, abstractions such as memory structures, operations, or functions, the opposite results will accrue.
 - Only if performance mandates cannot be satisfied with effective design is it appropriate to consider selecting a language based on whether it provides more direct access to and control of hardware.
 
+A bottle is a thing, while a number is an idea. The power of OOP is that it lets you model ideas.
+
 ### Four Presuppositions to Object Thinking
 1. Everything is an object.
 2. Simulation of a problem domain drives object discovery and definition.
@@ -257,6 +259,7 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 ## References
 - David West: Object Thinking
 - Yegor Bugayenko: Elegant Objects
+- Sandi Metz: 99 Bottles of OOP
 - [Why getter and setter methods are evil](https://www.javaworld.com/article/2073723/why-getter-and-setter-methods-are-evil.html)
 - [Why extend is evil](https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html)
 - [Constructors or Static Factory Methods?](https://www.yegor256.com/2017/11/14/static-factory-methods.html)
