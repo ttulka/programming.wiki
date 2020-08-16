@@ -101,6 +101,8 @@ Any decomposition, however complicated the domain, will result in the identifica
 - Eliminating centralized control is one of the hardest lessons to be learned by objects developers.
 
 ### Encapsulation
+One of the most fundamental concepts in OO is to isolate the behavior you want to vary.
+
 Encapsulation defines the "insides" (structural definition and enabling mechanism) of an object as private space to or of which no one except the object itself should have access or knowledge.
 
 Encapsulation implies more than respecting the public/private boundary. Object users should not make assumptions about what is behind the barrier either.
