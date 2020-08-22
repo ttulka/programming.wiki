@@ -100,9 +100,9 @@ THE BIG BALLS OF: https://thedailywtf.com/articles/the-big-balls-of
 
 Dependency Injection Boundaries: https://advancedweb.hu/2018/03/06/dependency-injection-boundaries
 
-- Making Modern Web Content Discoverable for Search (Chrome Dev Summit 2018): https://www.youtube.com/watch?v=YP2tMBhyU0I
+Making Modern Web Content Discoverable for Search (Chrome Dev Summit 2018): https://www.youtube.com/watch?v=YP2tMBhyU0I
 
-- Separating concepts in React: https://www.youtube.com/watch?v=x7cQ3mrcKaY
+Separating concepts in React: https://www.youtube.com/watch?v=x7cQ3mrcKaY
 
 Passing Objects vs. Primitives: https://softwareengineering.stackexchange.com/questions/387870/passing-objects-vs-primitives
 
@@ -111,6 +111,8 @@ DDD meets OOP: How to implement an object-oriented repository https://softwareen
 At the Boundaries, Applications are Not Object-Oriented: https://blog.ploeh.dk/2011/05/31/AttheBoundaries,ApplicationsareNotObject-Oriented/
 
 The Dehumanisation of Agile and Objects - James Coplien: https://m.youtube.com/watch?v=ZrBQmIDdls4
+
+Easy Rust: https://github.com/Dhghomon/easy_rust
 
 Design Colors: https://coolors.co/app
 
