@@ -84,5 +84,6 @@ JVM 64bit can run with either client and server compiler.
 - GraalVM: https://www.graalvm.org
 - Dynamic Languages Support: https://www.oracle.com/technical-resources/articles/javase/dyntypelang.html
 - Serialization: [better](https://cr.openjdk.java.net/~briangoetz/amber/serialization.html), [problems](https://m.youtube.com/watch?v=dOgfWXw9VrI)
-- JVM internals: http://blog.jamesdbloom.com/JVMInternals.html
-- JVM anatomy quarks: https://shipilev.net/jvm/anatomy-quarks/
+- [JVM internals](http://blog.jamesdbloom.com/JVMInternals.html)
+- [JVM anatomy quarks](https://shipilev.net/jvm/anatomy-quarks/)
+- [Java Version Almanac](https://javaalmanac.io/)
