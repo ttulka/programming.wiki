@@ -37,6 +37,21 @@ Types of collector:
         - handles memory allocation but doesn't recycle it when objects are no longer used
         - allow the application to run out of memory and crash
 
+#### Weak, Soft, and Phantom References
+- **Strong References** (default) are not eligible for garbage collection.
+- **Soft references** try to keep the reference.
+  - cleared at the discretion of the garbage collector in response to memory demand
+  - used to implement memory-sensitive caches
+  - guaranteed to have been cleared before the virtual machine throws an `OutOfMemoryError`
+- **Weak references** don’t try to keep the reference.
+  - used to implement canonicalizing mappings (of only reachable instances)
+  - used in `WeakHashMap`
+- **Phantom references** don’t free the reference until cleared.
+  - eligible for garbage collection, but, before removing them from the memory, JVM puts them in a queue called ‘reference queue’
+  - used for scheduling pre-mortem cleanup actions, improve the finalization process.
+  - used to determine when an object was removed from the memory
+    - For example, we can wait for a large object to be removed before loading another one.
+
 #### Memory leaks
 - **Soft Leak** - no longer needed objects remains referenced
 - **Heap Dump** - file containing info about the heap at any moment of time
