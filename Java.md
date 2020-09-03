@@ -13,6 +13,42 @@
 - `-Xms6m` or `-XX:InitialHeapSize=6m` sets the initial heap size capacity
 - **Metaspace** contains general metadata and serves as a stack for static variables.
 
+### Stack
+Each thread has its own stack that holds a frame for each method executing on that thread.
+- Last In First Out (LIFO) data structure, so the currently executing method is at the top of the stack.
+- The frame is removed (popped) when the method returns normally or if an uncaught exception is thrown
+
+Each **frame** contains:
+- local variable array,
+- return value,
+- operand stack
+- reference to runtime constant pool for class of the current method
+
+**Local Variables Array** contains all the variables used during the execution of the method, including a reference to this, all method parameters and other locally defined variables.
+- boolean, byte, char, long, short, int, float, double
+- reference (point to objects or arrays on the heap)
+- returnAddress
+
+All types take a single slot in the local variable array except long and double which both take two consecutive slots because these types are double width (64-bit instead of 32-bit).
+
+### Heap
+Heap is used to allocate class instances and arrays at runtime.
+- Arrays and objects can never be stored on the stack because a frame is not designed to change in size after it has been created.
+- Objects stored on the heap are not removed when a method ends. Instead, only by the garbage collector.
+
+To support garbage collection the heap is divided into three sections:
+- Young Generation
+  - Often split between Eden and Survivor
+- Old Generation (also called Tenured Generation)
+- Permanent Generation
+
+#### Non-Heap Memory
+Objects that are logically considered as part of the JVM mechanics are not created on the Heap.
+- Permanent Generation that contains
+  - the method area
+  - interned strings
+- Code Cache used for compilation and storage of methods that have been compiled to native code by the JIT compiler
+
 ### Garbage Collection
 Any objects which is not reachable through a reference from the stack is eligible for garbage collection.
 - Java Troubleshooting Tool: https://visualvm.github.io 
