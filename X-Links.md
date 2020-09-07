@@ -147,3 +147,5 @@ Udi Dahan on Microservices: http://azuredevopspodcast.clear-measure.com/udi-daha
 Finding Service Boundaries – illustrated in healthcare by Udi Dahan https://vimeo.com/113515335
 
 Jak vytvořit podcast - https://dantrzil.cz/jak-vytvorit-podcast/
+
+Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly/
