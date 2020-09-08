@@ -1046,3 +1046,4 @@ gofmt $GOPATH/src/github.com/ttulka/golang-samples
 - [Building Microservices with Go](https://m.youtube.com/playlist?list=PLmD8u-IFdreyh6EUfevBcbiuCKzFk0EW_)
 - [GoPacket Tutorial](https://www.devdungeon.com/content/packet-capture-injection-and-analysis-gopacket)
 - [Build TCP in Go](https://ieftimov.com/post/understanding-bytes-golang-build-tcp-protocol/)
+- [Clean architecture in Go](https://threedots.tech/post/introducing-clean-architecture/)
