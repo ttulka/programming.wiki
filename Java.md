@@ -133,6 +133,7 @@ JVM 64bit can run with either client and server compiler.
 - Microbenchmark Harness Java Benchmarking: https://openjdk.java.net/projects/code-tools/jmh/
 - OpenJ9: https://www.eclipse.org/openj9
 - GraalVM: https://www.graalvm.org
+- ASM library for manipulating JVM bytecode: https://asm.ow2.io
 - Dynamic Languages Support: https://www.oracle.com/technical-resources/articles/javase/dyntypelang.html
 - Serialization: [better](https://cr.openjdk.java.net/~briangoetz/amber/serialization.html), [problems](https://m.youtube.com/watch?v=dOgfWXw9VrI)
 - [JVM internals](http://blog.jamesdbloom.com/JVMInternals.html)
