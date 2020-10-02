@@ -446,3 +446,4 @@ Tree fupdate(String key, int newval, Tree tree) {
 - Understanding Transducers in JavaScript: https://medium.com/@roman01la/understanding-transducers-in-javascript-3500d3bd9624
 - Monads in pictures: http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html
 - Algebraic structures in Fantasy Land: http://www.tomharding.me/fantasy-land/
+- [Liskov Substitution Principle is Contravariance](https://apocalisp.wordpress.com/2010/10/06/liskov-substitution-principle-is-contravariance/amp/)
