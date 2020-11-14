@@ -149,3 +149,5 @@ Finding Service Boundaries – illustrated in healthcare by Udi Dahan https://vi
 Jak vytvořit podcast - https://dantrzil.cz/jak-vytvorit-podcast/
 
 Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly/
+
+[Writing my own boot loader](https://dev.to/frosnerd/writing-my-own-boot-loader-3mld)
