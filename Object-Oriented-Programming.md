@@ -184,6 +184,15 @@ class Document {
 }
 ```
 
+*S. Kapralov on EO:*
+
+The impure world is for side effects. Files. Databases. RAM regions (mutable data structures). In the declarative paradigm, for the impure world, there are monads in general, and IO in particular. In imperative paradigm - you have just a sequence of statements, going one-by-one, classics.
+
+The pure world is for business logic and rules. It consists of artifacts, that are free of all side effects. In the declarative world - purity is enforced by default: in functional languages, functions are always pure. In the imperative world - one needs to make certain efforts to achieve purity. 
+The bridge between pure and impure world is artifacts composition and applying them on side effects. In the declarative paradigm, it's functional composition and monad binding correspondingly. In the imperative paradigm, it's just side-effect references substitution in a call, trivial as it sounds.
+
+I see EO as a simple thinking model for designing the code, that is easy to maintain, on mainstream languages, like Java, which are not functional and will never be. FP fans see their imperative side-effects-full nature as a flaw, but I see it as an inevitability, embrace it and seek ways of how to deal with it gracefully. That's the niche EO covers. Answering "why EO if there is FP" - well, I personally don't believe FP languages will ever become mainstream or conquer enterprise, and I don't believe switching to FP will solve anything in the industry. Java, C++, Python, and others will be with us for long, and it's childish to say that they must die and be replaced with FP. Mainstream languages have the largest ecosystems and community, refusing it is way to nowhere. That's why for me it's more interesting to seek ways of how to deal with what we have, instead of dreaming about ivory towers.
+
 ### Printers instead of Getters
 No matter what the meaning of the object is and what he really does, it must not have any getters. It must not look like a data container to its users.
 - Instead of getting attributes out of it in order to process them later, the user must rely on the object and its behavior.
