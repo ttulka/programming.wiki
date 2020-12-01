@@ -126,6 +126,10 @@ JVM 64bit can run with either client and server compiler.
     - might be faster with `long` and `double`
     - necessary for heap > 4GB
 
+## Collections
+
+![Java Collections](https://raw.githubusercontent.com/ttulka/programming/master/asserts/java-collections.jpg)
+
 ## References
 - Java Specification: https://docs.oracle.com/javase/specs/
 - http://jdk.java.net/archive/
