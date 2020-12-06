@@ -3,6 +3,7 @@
 - [Building Blocks](#building-blocks)
 - [Object Thinking](#object-thinking)
   - [Four Presuppositions to Object Thinking](#four-presuppositions-to-object-thinking)
+  - [Objects vs Data](#objects-vs-data)
   - [Encapsulation](#encapsulation)
   - [Business Requirement](#business-requirement)
   - [Abstraction, Generalization, Classification and Essentialism](#abstraction-generalization-classification-and-essentialism)
@@ -99,6 +100,14 @@ Any decomposition, however complicated the domain, will result in the identifica
 #### Distributed Cooperation and Communication
 - Unlike puppet modules, **objects are autonomous**.
 - Eliminating centralized control is one of the hardest lessons to be learned by objects developers.
+
+### Objects vs Data
+
+There are two kinds of reusable things. Each have unique traits when it comes to reusability and encapsulation, and each require unique approach. 
+
+**Data** tend to provide as much as possible to the outside, hiding only those details, that compromise it's consistency. 
+
+**Objects** strive to solve certain single problem, hiding all the details and internals of how the problem is solved. 
 
 ### Encapsulation
 One of the most fundamental concepts in OO is to isolate the behavior you want to vary.
