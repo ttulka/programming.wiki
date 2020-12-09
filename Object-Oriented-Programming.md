@@ -8,6 +8,7 @@
   - [Business Requirement](#business-requirement)
   - [Abstraction, Generalization, Classification and Essentialism](#abstraction-generalization-classification-and-essentialism)
   - [The Impedance Mismatch Problem](#the-impedance-mismatch-problem)
+  - [Null References](#null-references)
 - [Elegant Objects](#elegant-objects)
   - [Printers instead of Getters](#printers-instead-of-getters)
   - [Avoid Configurable Objects](#avoid-configurable-objects)
@@ -144,6 +145,12 @@ A **story**, as used in XP, is a synonym for business requirement.
 - Objects have variables that can contain arbitrarily complex objects, including collections and multivalued  constructs. Databases can store only a defined, and limited, set of primitive types.
 - There is no assurance that an object's value in the application is consistent with its value in the database.
 - Databases do not preserve the encapsulation of an object.
+
+### Null References
+
+All hatred towards `null` is driven by the fact, that it's a huge hole in the type system, that detonates trust in a reference you accept. 
+
+From that perspective, `Optional` doesn't violate anything. It's not the same as `null`, because if you, for instance, state `Optional` argument in your method, you will be forced by the type system to handle the optional nature of it. With plain reference and `null` support, you can omit the "handle" part and bump into the NPE.
 
 ## Elegant Objects
 - Never use -er names
