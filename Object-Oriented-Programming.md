@@ -286,6 +286,7 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 ## References
 - David West: Object Thinking
 - Yegor Bugayenko: Elegant Objects
+- [Pragmatic Objects by S. Kapralov](https://www.pragmaticobjects.com)
 - Sandi Metz: 99 Bottles of OOP
 - [Why getter and setter methods are evil](https://www.javaworld.com/article/2073723/why-getter-and-setter-methods-are-evil.html)
 - [Why extend is evil](https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html)
