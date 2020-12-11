@@ -306,3 +306,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - [Interfaces are not abstractions](https://blog.ploeh.dk/2010/12/02/Interfacesarenotabstractions/)
 - [API Design Myth: Interface as Contract](https://docs.microsoft.com/de-de/archive/blogs/kcwalina/api-design-myth-interface-as-contract)
 - [Reused Abstractions Principle (RAP)](http://www.codemanship.co.uk/parlezuml/blog/?postid=934)
+- [Objects in Functional Languages](https://journal.infinitenegativeutility.com/objects-in-functional-languages)
