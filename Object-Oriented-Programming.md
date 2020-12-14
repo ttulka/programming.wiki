@@ -278,6 +278,8 @@ The traditional MVC design pattern is all about horizontal decomposition of resp
 ### Don't Use ORM
 The very idea of matching a relational model with an object-oriented one is wrong. Rows from relational databases must never be mapped to objects simply because objects are not containers and their attributes are not data. We must use SQL.
 
+While NoSQL databases are technically schemaless meaning that they allow us to store documents in any shape we want, the notion of schema itself doesn’t vanish from our domain model.
+
 ### Fail Fast vs. Fail Safe
 Stability and robustness can only be achieved if errors are revealed and immediately reported. The sooner we find the problem and the faster we crash, the better the overall quality will eventually be.
 - Prefer to fail fast.
