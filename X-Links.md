@@ -153,3 +153,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [Writing my own boot loader](https://dev.to/frosnerd/writing-my-own-boot-loader-3mld)
 
 [Alice 3 - Learning Programming in Java](https://www.alice.org/)
+
+[WAT - funny things in Ruby and JS](https://www.destroyallsoftware.com/talks/wat)
