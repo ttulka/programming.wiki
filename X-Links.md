@@ -155,3 +155,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [Alice 3 - Learning Programming in Java](https://www.alice.org/)
 
 [WAT - funny things in Ruby and JS](https://www.destroyallsoftware.com/talks/wat)
+
+[Michaela Greiler: blogging successfully](https://www.youtube.com/watch?v=YVt2EavpTbw)
