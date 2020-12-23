@@ -143,3 +143,4 @@ JVM 64bit can run with either client and server compiler.
 - [JVM internals](http://blog.jamesdbloom.com/JVMInternals.html)
 - [JVM anatomy quarks](https://shipilev.net/jvm/anatomy-quarks/)
 - [Java Version Almanac](https://javaalmanac.io/)
+- [Java Concurrency and Multithreading Videos](https://m.youtube.com/playlist?list=PLL8woMHwr36EDxjUoCzboZjedsnhLP1j4)
