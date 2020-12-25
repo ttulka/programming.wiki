@@ -157,3 +157,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [WAT - funny things in Ruby and JS](https://www.destroyallsoftware.com/talks/wat)
 
 [Michaela Greiler: blogging successfully](https://www.youtube.com/watch?v=YVt2EavpTbw)
+
+[Notes on structured concurrency, or: Go statement considered harmful](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/)
