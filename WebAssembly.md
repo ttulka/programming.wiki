@@ -1,6 +1,6 @@
 ## References
 
-- https://webassembly.org/
+- https://webassembly.org
 - https://developer.mozilla.org/en-US/docs/WebAssembly 
 - [WebAssembly specification](https://webassembly.github.io/spec/core/)
 - [wasmtime: A standalone runtime for WebAssembly](https://github.com/bytecodealliance/wasmtime)
