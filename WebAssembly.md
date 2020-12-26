@@ -8,3 +8,4 @@
 - [WASI: A system interface to run WebAssembly outside the web](https://hacks.mozilla.org/2019/03/standardizing-wasi-a-webassembly-system-interface/)
 - http://asmjs.org
 - https://emscripten.org
+- https://www.assemblyscript.org
