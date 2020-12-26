@@ -159,3 +159,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [Michaela Greiler: blogging successfully](https://www.youtube.com/watch?v=YVt2EavpTbw)
 
 [Notes on structured concurrency, or: Go statement considered harmful](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/)
+
+[Developer as a service](https://devaas.now.sh/?fbclid=IwAR3-1ifZPMj6u_R2-zQ-g9e3DOrTIkTj3UDvz5zXKLhHUf1WqF2q8M1vrZY)
