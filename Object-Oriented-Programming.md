@@ -310,3 +310,4 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 - [Reused Abstractions Principle (RAP)](http://www.codemanship.co.uk/parlezuml/blog/?postid=934)
 - [Objects in Functional Languages](https://journal.infinitenegativeutility.com/objects-in-functional-languages)
 - [The Object Equality Problem in Java](https://hackernoon.com/java-the-object-equality-problem-mmv3wj9)
+- [Enum Objects](https://www.g4s8.wtf/posts/2020-12-26-enum-objects)
