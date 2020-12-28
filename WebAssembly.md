@@ -110,8 +110,8 @@ For example, local.get is defined to push the value of the local it read onto th
 (module
   (func (param $p i32) (result i32)
     local.get $p
-	local.get $p
-	i32.add))
+    local.get $p
+    i32.add))
 ```
 
 The return value of a function is just the final value left on the stack.
@@ -158,8 +158,8 @@ The `call` instruction calls a single function, given its index or name:
   (func $getAnswer (result i32)
     i32.const 42)
   (func 
-  	  (export "getAnswerPlus1")  ;; shorthand for exporting the function as it is
-  	  (result i32)
+      (export "getAnswerPlus1")  ;; shorthand for exporting the function as it is
+      (result i32)
     call $getAnswer
     i32.const 1
     i32.add))
