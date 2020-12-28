@@ -477,10 +477,10 @@ A WebAssembly Table is a resizable typed array of references that can be accesse
 ```js
 WebAssembly.instantiateStreaming(fetch('table.wasm'))
   .then(obj => {
-	// access the data in the tables
-	var tbl = obj.instance.exports.tbl;
-	console.log(tbl.get(0)());  // 13
-	console.log(tbl.get(1)());  // 42
+    // access the data in the tables
+    var tbl = obj.instance.exports.tbl;
+    console.log(tbl.get(0)());  // 13
+    console.log(tbl.get(1)());  // 42
   });
 ```
 
@@ -492,10 +492,10 @@ WebAssembly has the ability to create global variable instances, accessible from
 (module
    (global $g (import "js" "global") (mut i32))
    (func (export "getGlobal") (result i32)
-        (global.get $g))
+      (global.get $g))
    (func (export "incGlobal")
-        (global.set $g
-            (i32.add (global.get $g) (i32.const 1))))
+      (global.set $g
+        (i32.add (global.get $g) (i32.const 1))))
 )
 ```
 
