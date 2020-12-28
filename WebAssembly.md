@@ -24,6 +24,322 @@ Right now, there are four main entry points:
 
 ## Wat
 
+https://webassembly.github.io/spec/core/exec
+
+Wat is a textual representation of the wasm binary format to enable WebAssembly to be read and edited by humans.
+
+### S-expressions
+
+S-expressions are simple textual format for representing trees.
+
+```wat
+;; a tree with the root node “module” and two child nodes
+;; a "memory" node with the attribute "1" and a "func" node:
+(module (memory 1) (func))
+```
+
+### Modules
+
+In both the binary and textual formats, the fundamental unit of code in WebAssembly is a module; represented as one big S-expression `( ... )`.
+
+```wat
+(module)
+```
+
+```wasm
+0000000: 0061 736d  ; WASM_BINARY_MAGIC
+0000004: 0100 0000  ; WASM_BINARY_VERSION
+```
+
+### Functions
+
+All code in a webassembly module is grouped into functions:
+
+```wat
+( func <signature> <locals> <body> )
+```
+
+- `signature` declares what the function takes (parameters) and returns (return values).
+- `locals` are like vars in JavaScript, but with explicit types declared.
+- `body` is just a linear list of low-level instructions.
+
+#### Signature
+
+The signature is a sequence of parameter type declarations followed by a list of return type declarations.
+
+```wat
+(func (param i32) (param i32) (result f64) ... )
+```
+
+- `i32`: 32-bit integer
+- `i64`: 64-bit integer
+- `f32`: 32-bit float
+- `f64`: 64-bit float
+
+Parameters are basically just locals that are initialized with the value of the corresponding argument passed by the caller.
+
+The absence of a `(result)` means the function doesn’t return anything.
+
+#### Locals
+
+Locals/parameters can be read and written by the body of the function with the `local.get` and `local.set` instructions.
+
+```wat
+(func (param i32) (local f64)
+  local.get 0
+  local.get 1)
+```
+
+Text format allows you to name parameters, locals, and most other items by including a name prefixed by a dollar symbol `$` just before the type declaration:
+
+```wat
+(func (param $p1 i32) (param $p2 f32) (local $loc f64)
+  local.get $p1
+  local.get $p2
+  local.get $loc)
+```
+
+#### Function body
+
+Although the browser compiles it to something more efficient, wasm execution is defined in terms of a **stack machine** where the basic idea is that every type of instruction pushes and/or pops a certain number of i32/i64/f32/f64 values to/from a stack.
+
+
+For example, local.get is defined to push the value of the local it read onto the stack, and i32.add pops two i32 values, computes their sum and pushes the resulting i32 value:
+
+```wat
+(module
+  (func (param $p i32) (result i32)
+    local.get $p
+	local.get $p
+	i32.add))
+```
+
+The return value of a function is just the final value left on the stack.
+
+#### Calling the function from JavaScript
+
+Wasm functions must be explicitly exported by an export statement inside the module:
+
+```wat
+(export "multiply" (func $multiply))
+```
+
+Like locals, functions are identified by an index by default, but for convenience, they can be named:
+
+```wat
+(func $multiply … )
+```
+
+After been compiled into Wasm, the fuction can be called by the name:
+
+```wat
+(module
+  (func $multiply (param $p i32) (result i32)
+    local.get $p
+    local.get $p
+    i32.add)
+  (export "multiply" (func $multiply))
+)
+```
+
+```js
+WebAssembly.instantiateStreaming(fetch('multiply.wasm'))
+  .then((obj) => {
+    console.log(obj.instance.exports.multiply(2));  // 4
+  });
+```
+
+#### Calling the function from the same module
+
+The `call` instruction calls a single function, given its index or name:
+
+```wat
+(module
+  (func $getAnswer (result i32)
+    i32.const 42)
+  (func 
+  	  (export "getAnswerPlus1")  ;; shorthand for exporting the function as it is
+  	  (result i32)
+    call $getAnswer
+    i32.const 1
+    i32.add))
+```
+
+#### Importing functions from JavaScript
+
+WebAssembly has a general way to import functions that can accept either JavaScript or wasm functions:
+
+```wat
+(module
+  ;; import the `log` function from the `console` module:
+  (import "console" "log" (func $log (param i32)))
+  (func (export "logIt")
+    i32.const 13
+    call $log))
+```
+
+```js
+var importObject = {
+  console: {
+    log: function(arg) {
+      console.log(arg);
+    }
+  }
+};
+
+WebAssembly.instantiateStreaming(fetch('logger.wasm'), importObject)
+  .then(obj => obj.instance.exports.logIt());
+```
+
+#### Declaring globals
+
+WebAssembly has the ability to create global variable instances, accessible from both JavaScript and importable/exportable across one or more `WebAssembly.Module` instances:
+
+```wat
+(module
+  (global $g (import "js" "global") (mut i32))
+  (func (export "getGlobal") (result i32)
+    (global.get $g))
+  (func (export "incGlobal")
+    (global.set $g
+      (i32.add (global.get $g) (i32.const 1))))
+)
+```
+
+```js
+const global = new WebAssembly.Global({value: "i32", mutable: true}, 0);
+```
+
+#### Memory
+
+To deal with strings and other more complex data types, WebAssembly provides memory and Reference Types.
+
+Memory is just a large array of bytes that can grow over time. WebAssembly contains instructions like `i32.load` and `i32.store` for reading and writing from linear memory.
+
+From JavaScript’s point of view, it’s as though memory is all inside one big (resizable) `ArrayBuffer`.
+
+We encode a string so that a string’s length in the string itself; we just pass both offset and length as parameters:
+
+```
+(import "console" "log" (func $log (param i32) (param i32)))
+```
+
+On the JavaScript side, we can use the TextDecoder API to easily decode our bytes into a JavaScript string:
+
+```js
+function stringFromMemory(memory, offset, length) {
+  var bytes = new Uint8Array(memory.buffer, offset, length);
+  var str = new TextDecoder('utf8').decode(bytes);
+  return str;
+}
+```
+
+We can have the WebAssembly module create the memory and export it to JavaScript, or we can either create a Memory object in JavaScript and have the WebAssembly module import the memory:
+
+```wat
+(import "js" "mem" (memory 1))
+```
+
+```wat
+(module
+  (import "console" "log" (func $log (param i32 i32)))
+  (import "js" "mem" (memory 1))
+  (data (i32.const 0) "Hi")  ;; write the string contents into global memory
+  (func (export "writeHi")
+    i32.const 0  ;; pass offset 0 to log
+    i32.const 2  ;; pass length 2 to log
+    call $log))
+```
+
+```js
+var memory = new WebAssembly.Memory({initial:1});
+
+var importObject = { 
+  	console: { log: (off, len) => console.log(stringFromMemory(memory, off, len)) }, 
+	js: { mem: memory } 
+};
+
+WebAssembly.instantiateStreaming(fetch('logger.wasm'), importObject)
+  .then(obj => obj.instance.exports.writeHi());
+```
+
+#### Tables
+
+Tables are basically resizable arrays of references that can be accessed by index from WebAssembly code.
+
+Tables store function references which are of type `anyfunc` (and not any of i32/i64/f32/f64 that are stored by memory).
+
+`anyfunc` type couldn’t be stored in linear memory for security reasons: raw function addresses could be corrupted, which is something that cannot be allowed on the web.
+
+```wat
+(module
+  ;; 2 is the initial size,
+  ;; `funcref` declares that the element type is function reference:
+  (table 2 funcref)  
+  ;; `(i32.const 0)` is an offset at what index references start to be populated,
+  ;; `$f1 $f2` initializes regions of tables with functions:
+  (elem (i32.const 0) $f1 $f2)
+  
+  (func $f1 (result i32)
+    i32.const 42)
+  (func $f2 (result i32)
+    i32.const 13)
+  ...
+)
+```
+
+Equivalent calls to create such a table instance in JavaScript:
+
+```js
+var tbl = new WebAssembly.Table({initial:2, element:"funcref"});
+
+// function sections:
+var f1 = ... /* some imported WebAssembly function */
+var f2 = ... /* some imported WebAssembly function */
+
+// elem section
+tbl.set(0, f1);
+tbl.set(1, f2);
+```
+
+Now, we can call a function dynamically with the `call_indirect` instruction:
+
+```wat
+(type $return_i32 (func (result i32)))
+(func (export "callByIndex") (param $i i32) (result i32)
+  ;; `call_indirect` calls the table implicitely: 
+  call_indirect (type $return_i32) (local.get $i))
+```
+
+```js
+WebAssembly.instantiateStreaming(fetch('wasm-table.wasm'))
+  .then(({obj.instance.exports.callByIndex}) => {
+    console.log(callByIndex(0)); // returns 42
+    console.log(callByIndex(1)); // returns 13
+    console.log(callByIndex(2)); // error, because there is no index position 2 in the table
+  });
+```
+
+Table object can be mutated from JavaScript using the `grow()`, `get()` and `set()` methods to implement sophisticated load-time and run-time **dynamic linking** schemes.
+
+#### Shared memories
+
+WebAssembly Memory objects to be shared across multiple WebAssembly instances running in separate Web Workers, in the same fashion as `SharedArrayBuffers` in JavaScript.
+
+This allows very fast communication between Workers, and significant performance gains in web applications.
+
+```wat
+(memory 1 2 shared)
+```
+
+```js
+var memory = new WebAssembly.Memory({initial:10, maximum:100, shared:true});
+
+memory.buffer // returns SharedArrayBuffer
+```
+
+### Wat to Wasm
+
 TBD
 
 ## Emscripten
