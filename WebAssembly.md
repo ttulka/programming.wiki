@@ -356,6 +356,12 @@ wasm-objdump -xs test.wasm
 wasm-interp -v --run-all-exports test.wasm
 ``` 
 
+https://github.com/bytecodealliance/wasmtime
+
+```sh
+wasmtime run test.wasm --invoke main
+```
+
 ## Emscripten
 
 https://emscripten.org
@@ -532,11 +538,14 @@ TBD
 
 ## WASI
 
+https://wasi.dev
+
 TBD
 
 ## References
 
 - https://webassembly.org
+- https://bytecodealliance.org
 - https://developer.mozilla.org/en-US/docs/WebAssembly 
 - [WebAssembly specification](https://webassembly.github.io/spec/core/)
 - [WebAssembly JavaScript API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly)
@@ -547,5 +556,6 @@ TBD
 - http://asmjs.org
 - https://emscripten.org
 - https://www.assemblyscript.org
+- https://www.npmjs.com/package/inline-webassembly
 - [WasmFiddle](https://wasdk.github.io/WasmFiddle/)
 - [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/)
