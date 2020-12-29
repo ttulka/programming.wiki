@@ -340,7 +340,21 @@ memory.buffer // returns SharedArrayBuffer
 
 ### Wat to Wasm
 
-TBD
+https://github.com/webassembly/wabt
+
+```sh
+# compile wat text into wasm binary:
+~/wabt/bin/wat2wasm -v test.wat -o test.wasm
+
+# validate binary:
+wasm-validate -v test.wasm
+
+# print info about binary:
+wasm-objdump -xs test.wasm
+
+# run it using a stack-based interpreter:
+wasm-interp -v --run-all-exports test.wasm
+``` 
 
 ## Emscripten
 
@@ -526,6 +540,7 @@ TBD
 - https://developer.mozilla.org/en-US/docs/WebAssembly 
 - [WebAssembly specification](https://webassembly.github.io/spec/core/)
 - [WebAssembly JavaScript API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly)
+- [WebAssembly Binary Toolkit](https://github.com/webassembly/wabt)
 - https://github.com/mdn/webassembly-examples
 - [wasmtime: A standalone runtime for WebAssembly](https://github.com/bytecodealliance/wasmtime)
 - [WASI: A system interface to run WebAssembly outside the web](https://hacks.mozilla.org/2019/03/standardizing-wasi-a-webassembly-system-interface/)
