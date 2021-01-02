@@ -313,7 +313,7 @@ Now, we can call a function dynamically with the `call_indirect` instruction:
 
 ```js
 WebAssembly.instantiateStreaming(fetch('wasm-table.wasm'))
-  .then(({obj.instance.exports.callByIndex}) => {
+  .then(({instance:{exports:{callByIndex}}}) => {
     console.log(callByIndex(0)); // returns 42
     console.log(callByIndex(1)); // returns 13
     console.log(callByIndex(2)); // error, because there is no index position 2 in the table
@@ -547,6 +547,7 @@ TBD
 - https://webassembly.org
 - https://bytecodealliance.org
 - https://developer.mozilla.org/en-US/docs/WebAssembly 
+- [WebAssembly W3C Core Specification](https://www.w3.org/TR/wasm-core-1)
 - [WebAssembly specification](https://webassembly.github.io/spec/core/)
 - [WebAssembly JavaScript API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly)
 - [WebAssembly Binary Toolkit](https://github.com/webassembly/wabt)
