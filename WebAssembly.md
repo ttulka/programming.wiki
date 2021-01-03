@@ -220,7 +220,7 @@ From JavaScript’s point of view, it’s as though memory is all inside one big
 
 We encode a string so that a string’s length in the string itself; we just pass both offset and length as parameters:
 
-```
+```wat
 (import "console" "log" (func $log (param i32) (param i32)))
 ```
 
@@ -337,6 +337,57 @@ var memory = new WebAssembly.Memory({initial:10, maximum:100, shared:true});
 
 memory.buffer // returns SharedArrayBuffer
 ```
+
+#### Control Flow
+
+##### If-Else 
+```wat
+local.get $x
+if (result i32)
+  ; value of $x > 0
+else
+  ; value of $x <= 0
+end
+```
+
+##### Loops
+```wat
+i32.const 0
+    local.set $i
+    
+    i32.const 42
+    local.set $n
+
+    loop
+      local.get $i
+      i32.const 1
+      i32.add
+      local.set $i
+
+      local.get $n
+      local.get $i
+      i32.gt_s
+      br_if 0
+    end
+
+    local.get $i  ; 42
+```
+
+
+##### Calling functions
+```wat
+(func $caller
+      (export "control2")
+      (result i32)
+  i32.const 42
+  call $callie)
+
+(func $callie
+      (param $x i32)
+      (result i32)
+  local.get $x
+  i32.const 1
+  i32.add)
 
 ### Wat to Wasm
 
