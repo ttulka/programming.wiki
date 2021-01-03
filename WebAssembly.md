@@ -370,9 +370,8 @@ i32.const 0
       br_if 0
     end
 
-    local.get $i  ; 42
+    local.get $i  ;; 42
 ```
-
 
 ##### Calling functions
 ```wat
