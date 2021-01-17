@@ -374,6 +374,7 @@ i32.const 0
 ```
 
 ##### Calling functions
+
 ```wat
 (func $caller
       (export "control2")
@@ -387,6 +388,7 @@ i32.const 0
   local.get $x
   i32.const 1
   i32.add)
+```
 
 ### Wat to Wasm
 
