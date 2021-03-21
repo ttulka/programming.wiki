@@ -612,3 +612,4 @@ TBD
 - https://www.npmjs.com/package/inline-webassembly
 - [WasmFiddle](https://wasdk.github.io/WasmFiddle/)
 - [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/)
+- [A practical guide to WebAssembly memory](https://radu-matei.com/blog/practical-guide-to-wasm-memory/)
