@@ -607,6 +607,7 @@ TBD
 - https://github.com/mdn/webassembly-examples
 - [wasmtime: A standalone runtime for WebAssembly](https://github.com/bytecodealliance/wasmtime)
 - [WASI: A system interface to run WebAssembly outside the web](https://hacks.mozilla.org/2019/03/standardizing-wasi-a-webassembly-system-interface/)
+- [WAVM - WebAssembly Virtual Machine](https://github.com/WAVM/WAVM)
 - http://asmjs.org
 - https://emscripten.org
 - https://www.assemblyscript.org
