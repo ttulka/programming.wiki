@@ -209,6 +209,25 @@ The bridge between pure and impure world is artifacts composition and applying t
 
 I see EO as a simple thinking model for designing the code, that is easy to maintain, on mainstream languages, like Java, which are not functional and will never be. FP fans see their imperative side-effects-full nature as a flaw, but I see it as an inevitability, embrace it and seek ways of how to deal with it gracefully. That's the niche EO covers. Answering "why EO if there is FP" - well, I personally don't believe FP languages will ever become mainstream or conquer enterprise, and I don't believe switching to FP will solve anything in the industry. Java, C++, Python, and others will be with us for long, and it's childish to say that they must die and be replaced with FP. Mainstream languages have the largest ecosystems and community, refusing it is way to nowhere. That's why for me it's more interesting to seek ways of how to deal with what we have, instead of dreaming about ivory towers.
 
+*S. Kapralov on mutability:*
+
+Mutability is hated because it brings temporal coupling: if A and B operate over C, and C is stateful, then the actual behavior of B depends on actions made on A, and vice versa. 
+But there are certain places in the program where no matter how big and severe coupling is, it never means harm. These places are entry points, like the main method.
+
+Conclusion: in order to survive, we must move actual temporal coupling to the place, where it won't bring harm. To entry points.
+
+Actually, if we check FP, it already does the same. In Haskell, the entry point to the program is IO main, where IO means "stateful" (simply saying). Moreover, Haskell explicitly restricts referring to IO functions inside non-IO (stateless) ones, which literally means: in Haskell, the only place where you can bind IO to non-IO is IO main.
+
+Now, the same we can make in Java. I separate all classes into two types. Those, who have only final attributes (the type of attributes doesn't matter) - are objects. The rest are data, the state, the source of mutations. I strive to model the logic with objects but can use data structures for data that I want to keep and mutate in memory. In the end, in the entry point, I compose the objects, giving them a reference to the data structures they need. 
+
+However, I don't advocate using data structures anywhere we want. They have certain limits of applicability: usually, they are handy for keeping data between transactions in memory. Like, game score in some game: it just exists on a screen and changes over time, modeling it with immutable objects only will cause pollution for GCs to dig through and extra meaningless allocations, placing it to files or databases will slow things down without a reason.
+
+A class that forms a data structure, is modeled completely differently than typical EO objects. For data structures, EO is harmful, they just don't fit into the picture (that's probably why EO hates them that much), so if you need to design a mutable object, forget everything you know from cactoos book: 
+- For data structures, term maintainability is inapplicable. They are never designed to be maintainable, instead. they are designed to be consistent. That's crucial.
+- Encapsulation means a completely different thing for data structures. For objects, encapsulation is used to hide the details, on which the clients should never couple. For data structures, encapsulation is used for keeping inner data consistent. An example is Java’s hashmap, which encapsulates its buckets.
+- In object classes, there are typically no more than 4 methods - it's so because objects are designed with the single responsibility principle in mind. They serve a single business purpose, which is rarely expressed in an enormous set of methods. For data structures, this limitation doesn't make any sense: data structures' purpose is to struct data, bringing you as many possibilities to work with it, as it is possible without sacrificing consistency. If you start limiting them, it'll only make the data structure unusable. Typical examples are Java structures - they all have a large number of methods.
+- Don't bother with interfaces and subtyping when it comes to data structures, at least until you know for sure. Most probably you'll fail with it. Like in Java, there is a Map contract, and IdentityHashMap, that violates it.
+
 ### Printers instead of Getters
 No matter what the meaning of the object is and what he really does, it must not have any getters. It must not look like a data container to its users.
 - Instead of getting attributes out of it in order to process them later, the user must rely on the object and its behavior.
