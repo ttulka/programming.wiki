@@ -36,6 +36,7 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 - *Data structures vs. objects*: Data structures are transparent, while objects are solid. Data structures are glass boxes, while objects are black boxes. Data structures are passive, while objects are active.
 - An object should not do too much or know too much.
 - Objects are not and should not be aware of their clients.
+- Looking at an object from the outside, you should have no idea how it's implemented. *[a]*
 
 **Method** is the name given to the block of code that is executed in response to a specific message. Each message in an object's protocol must have a corresponding method.
 
@@ -45,12 +46,17 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 
 **Application** is a community of objects focused on accomplishing a well-defined set of collective responsibilities.
 
-**Factory Pattern**, in Java, works like an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language this functionality would be available in the `new` operator.
+**Factory Pattern**, in Java, works as an extension to the `new` operator. In the end, we still use the `new` operator, but conceptually, there is not much difference. In a perfect OOP language, this functionality would be available in the `new` operator.
 
 - You don't need OO encapsulation with immutability, OO encapsulation is a feature for mutability.
 - You only need to encapsulate whatever is changing.
 
 ## Object Thinking
+
+The main disadvantage of procedural systems is in debugging and maintenance. The shared data creates "coupling" relationships (undesirable dependencies) between subroutines. When you change one subroutine, you affect others. *[a]*
+
+Object-oriented systems are networks of intercooperating agents that communicate by means of some messaging system. The objects are peers - there's no one object that's clearly in charge, issuing directives to the other objects. *[a]*
+
 - Objects are not something you do; objects are a way that you think.
 - People are a harder problem to address than tools, techniques, and process.
 - It is no longer possible to believe that either method or process (or both) is an adequate substitute for better people.
