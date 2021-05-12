@@ -36,7 +36,12 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 - *Data structures vs. objects*: Data structures are transparent, while objects are solid. Data structures are glass boxes, while objects are black boxes. Data structures are passive, while objects are active.
 - An object should not do too much or know too much.
 - Objects are not and should not be aware of their clients.
-- Looking at an object from the outside, you should have no idea how it's implemented. *[a]*
+- Objects are defined by "contract". They don't violate their contract. *[a]*
+- All data is private. If it's not private, that it's part of the contract and can't be changed. *[a]* 
+- An object is defined by what it can do, not by how it does. *[a]*
+  - Looking at an object from the outside, you should have no idea how it's implemented. *[a]*
+- Never ask an object for information that you need to do something; rather, ask the object that has the information to do the work for you. *[a]*
+- It must be possible to make any change to the way an object is implemented, no matter how significant that change, by modifying the single class that defines that object. *[a]*
 
 **Method** is the name given to the block of code that is executed in response to a specific message. Each message in an object's protocol must have a corresponding method.
 
@@ -56,6 +61,8 @@ In pure OOP we don't need operators inherited from procedural languages like C. 
 The main disadvantage of procedural systems is in debugging and maintenance. The shared data creates "coupling" relationships (undesirable dependencies) between subroutines. When you change one subroutine, you affect others. *[a]*
 
 Object-oriented systems are networks of intercooperating agents that communicate by means of some messaging system. The objects are peers - there's no one object that's clearly in charge, issuing directives to the other objects. *[a]*
+
+OO systems are usually more complex than procedural systems but easier to maintain. The idea is to organize the inevitable complexity inherent in real computer programs, not to eliminate it. *[a]*
 
 - Objects are not something you do; objects are a way that you think.
 - People are a harder problem to address than tools, techniques, and process.
@@ -116,6 +123,9 @@ There are two kinds of reusable things. Each have unique traits when it comes to
 
 **Objects** strive to solve certain single problem, hiding all the details and internals of how the problem is solved. 
 
+The maintainability of a program is inversely proportional to the amount of data that flows between objects. *[a]*
+- You can't get rid of all data movement, particularly in an environment where several objects have to collaborate to accomplish some task, but you should try to minimize data flow as much as possible. *[a]*
+
 ### Encapsulation
 One of the most fundamental concepts in OO is to isolate the behavior you want to vary.
 
@@ -123,6 +133,9 @@ Encapsulation defines the "insides" (structural definition and enabling mechanis
 
 Encapsulation implies more than respecting the public/private boundary. Object users should not make assumptions about what is behind the barrier either.
 - Integrity of objects should not be violated.
+
+Extra flexibility is unavoidable in boundary APIs, so the boundary-layer classes are loaded with accessor and mutator methods. *[a]*
+- The closer you get to the procedural boundary of an OO system (database, UI, etc), the harder it is to hide implementation. The judicious use of accessors and mutators has a place in this boundary layer. *[a]*
 
 ### Business Requirement
 A business requirement might be satisfied by an individual object or by a group of cooperating objects. Those objects can be human, mechanical, or software based. 
