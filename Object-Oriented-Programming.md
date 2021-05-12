@@ -307,10 +307,11 @@ Stability and robustness can only be achieved if errors are revealed and immedia
 ## References
 - David West: Object Thinking
 - Yegor Bugayenko: Elegant Objects
-- [Pragmatic Objects by S. Kapralov](https://www.pragmaticobjects.com)
 - Sandi Metz: 99 Bottles of OOP
+- Allen Holub: Holub on Patterns *[a]*
+- [Pragmatic Objects by S. Kapralov](https://www.pragmaticobjects.com)
 - [Why getter and setter methods are evil](https://www.javaworld.com/article/2073723/why-getter-and-setter-methods-are-evil.html)
-- [Why extend is evil](https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html)
+- [Why `extend` is evil](https://www.javaworld.com/article/2073649/core-java/why-extends-is-evil.html)
 - [Constructors or Static Factory Methods?](https://www.yegor256.com/2017/11/14/static-factory-methods.html)
 - [OOP Alternative to Utility Classes](https://www.yegor256.com/2014/05/05/oop-alternative-to-utility-classes.html)
 - [Immutability and Pure Functions (for OOP)](http://sidburn.github.io/blog/2016/03/14/immutability-and-pure-functions)
