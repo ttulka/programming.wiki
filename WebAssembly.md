@@ -611,6 +611,7 @@ TBD
 - http://asmjs.org
 - https://emscripten.org
 - https://www.assemblyscript.org
+- https://wascc.dev
 - https://www.npmjs.com/package/inline-webassembly
 - [WasmFiddle](https://wasdk.github.io/WasmFiddle/)
 - [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/)
