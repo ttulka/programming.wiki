@@ -163,3 +163,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [Developer as a service](https://devaas.now.sh)
 
 [Project from hell](https://projectfailures.wordpress.com/2008/06/24/project-from-hell/)
+
+[HATETRIS: Tetris which always gives you the worst piece](https://qntm.org/hatetris)
