@@ -4,6 +4,8 @@ https://codeburst.io/the-sneakiest-coding-interview-question-that-made-me-fail-7
 
 HTTP/2 Demo: https://http2.akamai.com/demo https://imagekit.io/demo/http2-vs-http1
 
+Web Optimization: https://web.dev/fast/
+
 Oracle Datavase Horror: https://news.ycombinator.com/item?id=18442941
 
 Java Design Patterns: https://java-design-patterns.com/patterns/
