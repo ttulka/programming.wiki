@@ -168,3 +168,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 
 [HATETRIS: Tetris which always gives you the worst piece](https://qntm.org/hatetris)
 [You can't win TETRIS](https://open.library.ubc.ca/cIRcle/collections/ubctheses/831/items/1.0079748)
+
+[DOOM rendered via checkboxes](https://healeycodes.com/doom-rendered-via-checkboxes)
