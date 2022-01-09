@@ -618,6 +618,7 @@ TBD
 - https://www.npmjs.com/package/inline-webassembly
 - [WasmFiddle](https://wasdk.github.io/WasmFiddle/)
 - [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/)
+- [WebAssembly Code Explorer](https://wasdk.github.io/wasmcodeexplorer/)
 - [A practical guide to WebAssembly memory](https://radu-matei.com/blog/practical-guide-to-wasm-memory/)
 - [Binary Security of WebAssembly](https://www.usenix.org/system/files/sec20-lehmann.pdf)
 - [WebAssembly, Unicode and the Web Platform](https://www.youtube.com/watch?v=Ri2NMnSQo4o)
