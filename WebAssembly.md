@@ -603,6 +603,7 @@ TBD
 - [WebAssembly specification](https://webassembly.github.io/spec/core/)
 - [WebAssembly instruction set](https://webassembly.github.io/spec/core/appendix/index-instructions.html#index-instr)
 - [WebAssembly JavaScript API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly)
+- [WebAssembly  CNCF Cloud Native Interactive Landscape](https://landscape.cncf.io/wasm)
 - [WebAssembly Binary Toolkit](https://github.com/webassembly/wabt)
 - https://github.com/mdn/webassembly-examples
 - [wasmtime: A standalone runtime for WebAssembly](https://github.com/bytecodealliance/wasmtime)
