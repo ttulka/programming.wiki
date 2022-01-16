@@ -147,5 +147,6 @@ JVM 64bit can run with either client and server compiler.
 - [Containerizing apps with jlink](https://blogs.oracle.com/javamagazine/containerizing-apps-with-jlink)
 - [Awesome Java resources](https://github.com/akullpp/awesome-java)
 - [How the JVM Locates, Loads, and Runs Libraries](https://blogs.oracle.com/javamagazine/post/how-the-jvm-locates-loads-and-runs-libraries)
+- [Time zones in a Java web application](https://vladmihalcea.com/time-zones-java-web-application)
 - [Primitive data types in Java are a matter of precision](https://blogs.oracle.com/javamagazine/post/java-primitive-datatypes-int-float-double)
 - [SimpleLanguage on GraalVM](https://www.graalvm.org/graalvm-as-a-platform/implement-language/)
