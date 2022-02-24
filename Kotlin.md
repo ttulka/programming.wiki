@@ -1996,3 +1996,4 @@ kotlin -classpath hello.jar HelloKt
 - https://kotlinlang.org/docs/reference
 - https://kotlinlang.org/docs/reference/idioms.html
 - https://kotlinlang.org/docs/reference/grammar.html
+- [JPA pitfalls & best practices](https://www.jpa-buddy.com/blog/best-practices-and-common-pitfalls/)
