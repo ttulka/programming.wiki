@@ -172,3 +172,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [DOOM rendered via checkboxes](https://healeycodes.com/doom-rendered-via-checkboxes)
 
 [Minimator](https://minimator.app/)
+
+[Pixel Art Tools](https://github.com/collections/pixel-art-tools)
