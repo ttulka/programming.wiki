@@ -174,3 +174,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [Minimator](https://minimator.app/)
 
 [Pixel Art Tools](https://github.com/collections/pixel-art-tools)
+
+[Hacker Jargon](http://www.catb.org/jargon/html/go01.html)
