@@ -150,3 +150,4 @@ JVM 64bit can run with either client and server compiler.
 - [Time zones in a Java web application](https://vladmihalcea.com/time-zones-java-web-application)
 - [Primitive data types in Java are a matter of precision](https://blogs.oracle.com/javamagazine/post/java-primitive-datatypes-int-float-double)
 - [SimpleLanguage on GraalVM](https://www.graalvm.org/graalvm-as-a-platform/implement-language/)
+- [HotSpot Disassembler to see what’s happening to your code](https://blogs.oracle.com/javamagazine/post/java-hotspot-hsdis-disassembler)
