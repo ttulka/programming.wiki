@@ -178,3 +178,5 @@ Web Assembly Small Compiler - https://blog.jfo.click/wat-is-up-with-web-assembly
 [Hacker Jargon](http://www.catb.org/jargon/html/go01.html)
 
 [Series: Work Sample Tests](https://jacobian.org/series/work-sample-tests/)
+
+[How QR codes work](https://typefully.com/DanHollick/qr-codes-T7tLlNi)
