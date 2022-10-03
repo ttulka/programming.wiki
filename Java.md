@@ -153,3 +153,4 @@ JVM 64bit can run with either client and server compiler.
 - [HotSpot Disassembler to see what’s happening to your code](https://blogs.oracle.com/javamagazine/post/java-hotspot-hsdis-disassembler)
 - [Data Oriented Programming in Java with records, sealed classes, and pattern matching](https://www.infoq.com/articles/data-oriented-programming-java/)
 - [Composition over inheritance](https://blogs.oracle.com/javamagazine/post/java-inheritance-composition)
+- [Virtual Threads: New Foundations for High-Scale Java Applications](https://www.infoq.com/articles/java-virtual-threads/)
