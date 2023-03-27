@@ -623,3 +623,4 @@ TBD
 - [A practical guide to WebAssembly memory](https://radu-matei.com/blog/practical-guide-to-wasm-memory/)
 - [Binary Security of WebAssembly](https://www.usenix.org/system/files/sec20-lehmann.pdf)
 - [WebAssembly, Unicode and the Web Platform](https://www.youtube.com/watch?v=Ri2NMnSQo4o)
+- [WebAssembly for the rest of us](https://www.wingolog.org/archives/2023/03/20/a-world-to-win-webassembly-for-the-rest-of-us)
