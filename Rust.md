@@ -400,15 +400,37 @@ for number in (1..4).rev() {
 }
 ```
 
-## `String` Type
+## Strings
+
+### `String` Type
 ```rust
 let s1 = String::from("hello");
 let s2 = s1.clone();
 
 println!("s1 = {s1}, s2 = {s2}");
 ```
+```rust
+let data: &str = "hello";
+let s: String = data.to_string();
+```
+```rust
+let mut s = String::from("he");
+s.push_str("ll");
+s.push('o');
+```
+```rust
+let s1 = String::from("Hello, ");
+let s2 = String::from("world!");
+let s3 = s1 + &s2; // note s1 has been moved here and can no longer be used
+```
+```rust
+let s1 = String::from("tic");
+let s2 = String::from("tac");
+let s3 = String::from("toe");
+let s = format!("{s1}-{s2}-{s3}");
+```
 
-## Slices
+### Slices
 ```rust
 let s = String::from("hello world");
 
