@@ -531,5 +531,25 @@ if let Some(max) = config_max {
 }
 ```
 
+## Collections
+
+### Vectors
+```rust
+let v: Vec<i32> = Vec::new();
+v.push(1);
+
+let v = vec![1, 2, 3];
+let third: &i32 = &v[2];
+let third: Option<&i32> = v.get(2);
+
+for i in &v {
+  println!("{i}");
+}
+
+let mut v = vec![100, 32, 57];
+for i in &mut v {
+  *i += 50;
+}
+```
 
 
