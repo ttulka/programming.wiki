@@ -8,11 +8,46 @@ fn main() {
 ```sh
 cargo --version
 cargo new hello
+cargo new hello --lib
 cargo check
 cargo run
 cargo build
 cargo build --release
 cargo update
+```
+
+### Modules
+```rust
+mod front_of_house {
+  pub mod hosting {
+    pub fn add_to_waitlist() {}
+  }
+}
+pub fn eat_at_restaurant() {
+  // Absolute path
+  crate::front_of_house::hosting::add_to_waitlist();
+  // Relative path
+  front_of_house::hosting::add_to_waitlist();
+}
+```
+```rust
+fn deliver_order() {}
+
+mod back_of_house {
+  fn fix_incorrect_order() {
+    cook_order();
+    super::deliver_order();
+  }
+
+  fn cook_order() {}
+}
+```
+```rust
+use crate::front_of_house::hosting as host;
+
+pub fn eat_at_restaurant() {
+  host::add_to_waitlist();
+}
 ```
 
 ## I/O
