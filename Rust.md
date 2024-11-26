@@ -108,6 +108,32 @@ let x = x + 1;
 println!("x is: {x}"); // 6
 ```
 
+### Ownership
+```rust
+fn main() {
+  let s = String::from("hello");  // s comes into scope
+
+  takes_ownership(s);             // s's value moves into the function...
+                                  // ... and so is no longer valid here
+
+  let x = 5;                      // x comes into scope
+
+  makes_copy(x);                  // x would move into the function,
+                                  // but i32 is Copy, so it's okay to still
+                                  // use x afterward
+} // Here, x goes out of scope, then s. But because s's value was moved, nothing
+  // special happens.
+
+fn takes_ownership(some_string: String) { // some_string comes into scope
+  println!("{some_string}");
+} // Here, some_string goes out of scope and `drop` is called. The backing
+  // memory is freed.
+
+fn makes_copy(some_integer: i32) { // some_integer comes into scope
+  println!("{some_integer}");
+} // Here, some_integer goes out of scope. Nothing special happens.
+```
+
 ## Functions
 
 ```rust 
@@ -118,6 +144,53 @@ fn my_function(x: i32) -> i32 {
   println!("The value of x is: {x}");
   x
 }
+```
+
+```rust
+fn main() {
+  let s1 = String::from("hello");
+  let (s2, len) = calculate_length(s1);
+  println!("The length of '{s2}' is {len}.");
+}
+fn calculate_length(s: String) -> (String, usize) {
+  let length = s.len(); // len() returns the length of a String
+  (s, length)
+}
+```
+
+### [References and Borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#references-and-borrowing)
+```rust
+fn main() {
+  let s1 = String::from("hello");
+  let len = calculate_length(&s1);
+  println!("The length of '{s1}' is {len}.");
+}
+fn calculate_length(s: &String) -> usize {
+  s.len()
+}
+```
+
+### [Mutable References](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#mutable-references)
+```rust
+fn main() {
+  let mut s = String::from("hello");
+  change(&mut s);
+}
+fn change(some_string: &mut String) {
+  some_string.push_str(", world");
+}
+```
+
+```rust
+let mut s = String::from("hello");
+
+let r1 = &s; // no problem
+let r2 = &s; // no problem
+println!("{r1} and {r2}");
+// variables r1 and r2 will not be used after this point
+
+let r3 = &mut s; // no problem
+println!("{r3}");
 ```
 
 ## Conditionals
@@ -197,5 +270,44 @@ for element in a {
 ```rust
 for number in (1..4).rev() {
   println!("{number}!"); // 3! 2! 1!
+}
+```
+
+## `String` Type
+```rust
+let s1 = String::from("hello");
+let s2 = s1.clone();
+
+println!("s1 = {s1}, s2 = {s2}");
+```
+
+## Slices
+```rust
+let s = String::from("hello world");
+
+let hello = &s[0..5];
+let world = &s[6..11];
+```
+
+```rust
+let s = String::from("abcde");
+
+let slice = &s[3..len];  // de
+let slice = &s[3..];     // de
+let slice = &s[0..len];  // abcde
+let slice = &s[..];      // abcde
+```
+
+```rust
+fn main() {
+    let s1 = String::from("s1");
+    let s2 = "s2";
+
+    print_slice(&s1);
+    print_slice(s2);
+}
+
+fn print_slice(s: &str) {
+    println!("slice: {s}");
 }
 ```
