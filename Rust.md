@@ -84,6 +84,42 @@ let first = a[0];
 let second = a[1];
 ```
 
+### [Structs](https://doc.rust-lang.org/book/ch05-01-defining-structs.html#defining-and-instantiating-structs)
+```rust
+struct User {
+  active: bool,
+  email: String,
+}
+
+let mut user1 = User {
+  active: true,
+  email: String::from("a@example.com"),
+};
+user1.email = String::from("b@example.com");
+let email = user1.email;
+
+let user2 = User {
+  active: false,
+  email
+}
+let user3 = User {
+  active: false,
+  ..user1
+}
+```
+
+```rust
+struct Point(i32, i32, i32);
+
+let origin = Point(0, 0, 0);
+```
+
+```rust
+struct AlwaysEqual;
+
+let subject = AlwaysEqual;
+```
+
 ## Variables
 
 ### Mutable variables
