@@ -403,3 +403,98 @@ fn print_slice(s: &str) {
     println!("slice: {s}");
 }
 ```
+
+## Enums
+
+```rust
+enum IpAddrKind {
+  V4,
+  V6,
+}
+let four = IpAddrKind::V4;
+fn route(ip_kind: IpAddrKind) {}
+```
+
+```rust
+enum IpAddr {
+  V4(String),
+  V6(String),
+}
+let home = IpAddr::V4(String::from("127.0.0.1"));
+```
+
+```rust
+enum IpAddr {
+  V4(u8, u8, u8, u8),
+  V6(String),
+}
+let home = IpAddr::V4(127, 0, 0, 1);
+let loopback = IpAddr::V6(String::from("::1"));
+```
+
+```rust
+struct Ipv4Addr { ... }
+struct Ipv6Addr { ... }
+enum IpAddr {
+    V4(Ipv4Addr),
+    V6(Ipv6Addr),
+}
+```
+
+### `Option` Enum
+Defined by the standard library:
+```rust
+enum Option<T> {
+    None,
+    Some(T),
+}
+```
+
+```rust
+let some_number = Some(5);
+let some_char = Some('e');
+let absent_number: Option<i32> = None;
+```
+### Pattern Matching
+```rust
+let dice_roll = 9;
+match dice_roll {
+  3 => add_fancy_hat(),
+  7 => remove_fancy_hat(),
+  _ => reroll(),  // or `_ => ()`
+}
+```
+
+```rust
+enum Coin { Penny, Nickel, Quarter, }
+
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => { println!("Lucky penny!"); 1 }
+        Coin::Nickel => 5,
+        Coin::Quarter => 25,
+    }
+}
+```
+
+```rust
+fn plus_one(x: Option<i32>) -> Option<i32> {
+  match x {
+    None => None,
+    Some(i) => Some(i + 1),
+  }
+}
+let five = Some(5);
+let six = plus_one(five);
+let none = plus_one(None);
+```
+
+```rust
+let config_max = Some(3u8);
+if let Some(max) = config_max {
+  println!("The maximum is configured to be {max}");
+}
+```
+
+
+
