@@ -36,6 +36,32 @@ let y = 10;
 println!("x = {x} and y + 2 = {}", y + 2);
 ```
 
+## Debugging
+```rust
+#[derive(Debug)]
+struct Rectangle {
+  width: u32,
+  height: u32,
+}
+fn main() {
+  let rect1 = Rectangle {
+    width: 30,
+    height: 50,
+  };
+  println!("rect1 is {rect1:?}"); // or {:#?}
+}
+```
+```rust
+fn main() {
+  let scale = 2;
+  let rect1 = Rectangle {
+    width: dbg!(30 * scale),
+    height: 50,
+  };
+  dbg!(&rect1);
+}
+```
+
 ## Data Types
 
 ### Integers
@@ -118,6 +144,36 @@ let origin = Point(0, 0, 0);
 struct AlwaysEqual;
 
 let subject = AlwaysEqual;
+```
+
+#### Struct Methods
+```rust
+struct Rectangle {
+  width: u32,
+  height: u32,
+}
+impl Rectangle {
+  fn area(&self) -> u32 {
+    self.width * self.height
+  }
+}
+
+let rect1 = Rectangle {
+  width: 30,
+  height: 50,
+};
+rect1.area()
+```
+
+```rust
+impl Rectangle {
+  fn square(size: u32) -> Self {
+    Self {
+      width: size,
+      height: size,
+    }
+  }
+}
 ```
 
 ## Variables
