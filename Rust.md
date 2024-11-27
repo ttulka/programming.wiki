@@ -241,6 +241,18 @@ impl Rectangle {
 }
 ```
 
+### [Advanced Types](https://doc.rust-lang.org/book/ch19-04-advanced-types.html#advanced-types)
+
+```rust
+type Kilometers = i32;
+```
+```rust
+// The never type that never returns
+fn bar() -> ! {
+    ...
+}
+```
+
 ## Variables
 
 ### Mutable variables
@@ -647,6 +659,23 @@ for i in &mut v {
   *i += 50;
 }
 ```
+```rust
+let mut stack = Vec::new();
+stack.push(1);
+stack.push(2);
+stack.push(3);
+
+while let Some(top) = stack.pop() {
+  println!("{top}");
+}
+```
+```rust
+let v = vec!['a', 'b', 'c'];
+
+for (index, value) in v.iter().enumerate() {
+  println!("{value} is at index {index}");
+}
+```
 
 ### Hash Map
 
@@ -864,4 +893,49 @@ thread::spawn(move || {
 
 let received = rx.recv().unwrap();
 println!("Got: {received}");
+```
+
+## Pattern Matching
+
+```rust
+if let Some(x) = some_option_value {
+  println!("{x}");
+}
+```
+```rust
+fn print_coordinates(&(x, y): &(i32, i32)) {
+    println!("Current location: ({x}, {y})");
+}
+
+let point = (3, 5);
+print_coordinates(&point);
+```
+```rust
+let x = 1;
+match x {
+  1 | 2 => println!("one or two"),
+  3 => println!("three"),
+  _ => println!("anything"),
+}
+```
+```rust
+let x = 5;
+match x {
+  1..=5 => println!("one through five"),
+  _ => println!("something else"),
+}
+```
+```rust
+let origin = Point { x: 0, y: 0, z: 0 };
+match origin {
+  Point { x, .. } => println!("x is {x}"),
+}
+```
+```rust
+let num = Some(4);
+match num {
+  Some(x) if x % 2 == 0 => println!("The number {x} is even"),  // a match guard
+  Some(x) => println!("The number {x} is odd"),
+  None => (),
+}
 ```
