@@ -621,3 +621,33 @@ fn read_username_from_file() -> Result<String, io::Error> {
 }
 ```
 
+## [Generics]
+
+```rust
+struct Point<T> {
+  x: T,
+  y: T,
+}
+let integer = Point { x: 5, y: 10 };
+let float = Point { x: 1.0, y: 4.0 };
+```
+```rust 
+struct Point<X1, Y1> {
+  x: X1,
+  y: Y1,
+}
+impl<X1, Y1> Point<X1, Y1> {
+  fn mixup<X2, Y2>(self, other: Point<X2, Y2>) -> Point<X1, Y2> {
+    Point {
+      x: self.x,
+      y: other.y,
+    }
+  }
+}
+impl Point<f32> {
+  fn distance_from_origin(&self) -> f32 {
+    (self.x.powi(2) + self.y.powi(2)).sqrt()
+  }
+}
+```
+
