@@ -402,7 +402,6 @@ for number in (1..4).rev() {
 
 ## Strings
 
-### `String` Type
 ```rust
 let s1 = String::from("hello");
 let s2 = s1.clone();
@@ -621,7 +620,7 @@ fn read_username_from_file() -> Result<String, io::Error> {
 }
 ```
 
-## [Generics]
+## Generics
 
 ```rust
 struct Point<T> {
