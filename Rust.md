@@ -261,6 +261,37 @@ fn makes_copy(some_integer: i32) { // some_integer comes into scope
 } // Here, some_integer goes out of scope. Nothing special happens.
 ```
 
+### [Lifetime](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-function-signatures)
+```rust
+&i32        // a reference
+&'a i32     // a reference with an explicit lifetime
+&'a mut i32 // a mutable reference with an explicit lifetime
+```
+```rust
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+  if x.len() > y.len() {
+    x
+  } else {
+    y
+  }
+}
+```
+```rust
+struct Excerpt<'a> {
+    part: &'a str,
+}
+```
+```rust
+impl<'a> Excerpt<'a> {
+  fn level(&self) -> i32 {
+    3
+  }
+}
+```
+```rust
+let s: &'static str = "I have a static lifetime.";
+```
+
 ## Functions
 
 ```rust 
