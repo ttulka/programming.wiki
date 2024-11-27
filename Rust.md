@@ -1,3 +1,7 @@
+- https://doc.rust-lang.org/reference/
+- https://doc.rust-lang.org/book/
+- https://doc.rust-lang.org/cargo/
+
 ```rust
 fn main() {
     println!("Hello, world!");
@@ -11,6 +15,7 @@ cargo new hello
 cargo new hello --lib
 cargo check
 cargo run
+cargo run -- arg1 arg2
 cargo build
 cargo build --release
 cargo update
@@ -70,6 +75,29 @@ let parsed_num: u32 = match input.trim().parse() {
 let x = 5;
 let y = 10;
 println!("x = {x} and y + 2 = {}", y + 2);
+```
+
+### Command Line
+```rust
+// cargo run -- first second
+let args: Vec<String> = env::args().collect();
+let first = &args[1];
+let second = &args[2];
+```
+
+### Files
+```rust
+use std::fs;
+
+let contents = fs::read_to_string(file_path)
+  .expect("Cannot read the file");
+```
+
+### Envvars
+```rust
+use std::env;
+
+let myvar = env::var("MYVAR").unwrap_or_else("default")
 ```
 
 ## Debugging
@@ -350,6 +378,20 @@ println!("{r1} and {r2}");
 
 let r3 = &mut s; // no problem
 println!("{r3}");
+```
+
+### Lambdas 
+```rust
+fn  add_one_v1   (x: u32) -> u32 { x + 1 }
+let add_one_v2 = |x: u32| -> u32 { x + 1 };
+let add_one_v3 = |x|             { x + 1 };
+let add_one_v4 = |x|               x + 1  ;
+```
+Closures:
+```rust
+let list = vec![1, 2, 3];
+let only_borrows = || println!("From closure: {list:?}");
+only_borrows();
 ```
 
 ## Conditionals
