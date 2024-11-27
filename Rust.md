@@ -1,6 +1,7 @@
 - https://doc.rust-lang.org/reference/
 - https://doc.rust-lang.org/book/
 - https://doc.rust-lang.org/cargo/
+- https://crates.io
 
 ```rust
 fn main() {
@@ -828,3 +829,39 @@ mod tests {
     ...
   }
 }
+```
+
+## Concurrency
+
+```rust
+use std::thread;
+use std::time::Duration;
+
+let handle = thread::spawn(|| {
+  for i in 1..10 {
+    println!("hi number {i} from the spawned thread!");
+    thread::sleep(Duration::from_millis(1));
+  }
+});
+
+for i in 1..5 {
+  println!("hi number {i} from the main thread!");
+  thread::sleep(Duration::from_millis(1));
+}
+
+handle.join().unwrap();
+```
+```rust
+use std::sync::mpsc;
+use std::thread;
+
+let (tx, rx) = mpsc::channel();
+
+thread::spawn(move || {
+  let val = String::from("hi");
+  tx.send(val).unwrap();
+});
+
+let received = rx.recv().unwrap();
+println!("Got: {received}");
+```
