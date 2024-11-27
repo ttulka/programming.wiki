@@ -14,6 +14,7 @@ cargo run
 cargo build
 cargo build --release
 cargo update
+cargo test
 ```
 
 ### Modules
@@ -748,3 +749,40 @@ impl<T: Display> ToString for T {
 }
 let s = 3.to_string();
 ```
+
+## Testing
+
+```sh
+cargo test --help
+cargo test -- --help
+cargo test -- --test-threads=1
+cargo test -- --show-output
+cargo test <test>
+cargo test --test <test-in-"tests"-dir>
+cargo test -- --ignored
+```
+
+```rust
+pub fn add(left: usize, right: usize) -> usize {
+  left + right
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  #[test]
+  fn it_works() {
+    let result = add(2, 2);
+    assert_eq!(result, 4);
+  }
+  #[test]
+  #[should_panic]
+  fn it_fails() {
+    ...
+  }
+  #[test]
+  #[ignore]
+  fn it_is_ignored() {
+    ...
+  }
+}
