@@ -406,6 +406,21 @@ let list = vec![1, 2, 3];
 let only_borrows = || println!("From closure: {list:?}");
 only_borrows();
 ```
+```rust
+fn returns_closure() -> Box<dyn Fn(i32) -> i32> {
+  Box::new(|x| x + 1)
+}
+```
+Function pointers:
+```rust
+fn add_one(x: i32) -> i32 {
+    x + 1
+}
+fn do_twice(f: fn(i32) -> i32, arg: i32) -> i32 {
+    f(arg) + f(arg)
+}
+let answer = do_twice(add_one, 5);
+```
 
 ## Conditionals
 
@@ -937,5 +952,23 @@ match num {
   Some(x) if x % 2 == 0 => println!("The number {x} is even"),  // a match guard
   Some(x) => println!("The number {x} is odd"),
   None => (),
+}
+```
+
+## [Macros](https://doc.rust-lang.org/book/ch19-06-macros.html#macros)
+Macros are a way of writing code that writes other code, which is known as metaprogramming.
+
+```rust
+#[macro_export]
+macro_rules! vec {
+  ( $( $x:expr ),* ) => {
+    {
+      let mut temp_vec = Vec::new();
+      $(
+        temp_vec.push($x);
+      )*
+      temp_vec
+    }
+  };
 }
 ```
