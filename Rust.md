@@ -511,8 +511,8 @@ let s2 = s1.clone();
 println!("s1 = {s1}, s2 = {s2}");
 ```
 ```rust
-let data: &str = "hello";
-let s: String = data.to_string();
+let data: &str = "hello"; // string slice
+let s: String = data.to_string(); // string box
 ```
 ```rust
 let mut s = String::from("he");
@@ -972,3 +972,6 @@ macro_rules! vec {
   };
 }
 ```
+
+## References
+- https://chrismorgan.info/blog/rust-fizzbuzz/
