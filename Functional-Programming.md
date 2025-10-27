@@ -438,12 +438,13 @@ Tree fupdate(String key, int newval, Tree tree) {
 - http://ebencowley.com/resources/docs/articles/monadsInMinutes.html
 - https://www.javacodegeeks.com/2018/11/functional-java-example-move-outside.html
 - https://itnext.io/pros-and-cons-of-functional-programming-32cdf527e1c2
-- Functional Programming Patterns with Java 8: https://www.youtube.com/watch?v=YnzisJh-ZNI
-- Using Optional in Java: https://medium.freecodecamp.org/optional-in-java-and-anti-patterns-using-it-7d87038362ba
-- Java Streams Master Class: https://www.youtube.com/watch?v=2c_KNH3s2S0
+- [Programming with SKI calculus](https://joshmoody.org/blog/programming-with-less-than-nothing/)
+- [Functional Programming Patterns with Java 8 (video)](https://www.youtube.com/watch?v=YnzisJh-ZNI)
+- [Using Optional in Java](https://medium.freecodecamp.org/optional-in-java-and-anti-patterns-using-it-7d87038362ba)
+- [Java Streams Master Class](https://www.youtube.com/watch?v=2c_KNH3s2S0)
 - Urma, Fusco, Mycroft: Modern Java in Action
-- So you want to be a functional programmer?: https://medium.com/@cscalfani/so-you-want-to-be-a-functional-programmer-part-1-1f15e387e536
-- Understanding Transducers in JavaScript: https://medium.com/@roman01la/understanding-transducers-in-javascript-3500d3bd9624
-- Monads in pictures: http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html
-- Algebraic structures in Fantasy Land: http://www.tomharding.me/fantasy-land/
+- [So you want to be a functional programmer?](https://medium.com/@cscalfani/so-you-want-to-be-a-functional-programmer-part-1-1f15e387e536)
+- [Understanding Transducers in JavaScript](https://medium.com/@roman01la/understanding-transducers-in-javascript-3500d3bd9624)
+- [Monads in pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
+- [Algebraic structures in Fantasy Land](http://www.tomharding.me/fantasy-land/)
 - [Liskov Substitution Principle is Contravariance](https://apocalisp.wordpress.com/2010/10/06/liskov-substitution-principle-is-contravariance/amp/)
